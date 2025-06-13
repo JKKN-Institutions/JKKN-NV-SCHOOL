@@ -85,7 +85,7 @@ const HeroSection = () => {
   };
 
   const stats = [
-    { icon: Users, label: "Students", value: "1,200+" },
+    { icon: Users, label: "Student", value: "1,200+" },
     { icon: Award, label: "Awards", value: "50+" },
     { icon: BookOpen, label: "Programs", value: "25+" },
     { icon: Star, label: "Rating", value: "4.9/5" },
