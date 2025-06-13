@@ -180,7 +180,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="block text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl mb-4"
+              className="block text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-4"
             >
               Nattaraj Vidyalaya
             </motion.span>
@@ -190,7 +190,7 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.6 }}
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight"
+              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight"
             >
               
             </motion.div>
@@ -200,7 +200,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-sm sm:text-base md:text-lg text-gray-300 max-w-4xl mx-auto leading-relaxed px-4"
+            className="text-base sm:text-lg md:text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed px-4"
           >
             Empowering students with innovative education, cutting-edge technology, 
             and personalized learning experiences that prepare them for a bright future.
@@ -217,7 +217,7 @@ const HeroSection = () => {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)" }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-sm md:text-sm shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
+            className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-base md:text-base shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
           >
             Apply for Online Admission Form 2025-2026
           </motion.button>
@@ -242,8 +242,8 @@ const HeroSection = () => {
               <div className="w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
                 <stat.icon className="w-4 h-4 md:w-6 md:h-6 text-white" />
               </div>
-              <div className="text-base md:text-xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="text-gray-300 text-xs md:text-xs">{stat.label}</div>
+              <div className="text-lg md:text-2xl font-bold text-white mb-1">{stat.value}</div>
+              <div className="text-gray-300 text-sm md:text-sm">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
