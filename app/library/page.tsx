@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { motion, AnimatePresence, LayoutGroup, easeOut, easeInOut } from 'framer-motion';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
@@ -18,7 +18,7 @@ const LibraryPage = () => {
       opacity: 1,
       transition: {
         duration: 0.6,
-        ease: "easeOut"
+        ease: [0.4, 0, 0.2, 1] as const
       }
     }
   };
@@ -38,7 +38,7 @@ const LibraryPage = () => {
       opacity: 1,
       transition: {
         duration: 1.2,
-        ease: "easeOut"
+        ease: easeOut
       }
     }
   };
@@ -111,7 +111,7 @@ const LibraryPage = () => {
       opacity: 1, 
       y: 0,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         stiffness: 100,
         damping: 20
       }
@@ -123,7 +123,7 @@ const LibraryPage = () => {
       scale: 1.05,
       transition: {
         duration: 0.7,
-        ease: "easeInOut"
+        ease: easeInOut
       }
     }
   };
@@ -132,7 +132,8 @@ const LibraryPage = () => {
     hover: {
       opacity: 1,
       transition: {
-        duration: 0.3
+        duration: 0.3,
+        ease: easeOut
       }
     }
   };
@@ -144,7 +145,7 @@ const LibraryPage = () => {
       opacity: 1,
       transition: {
         duration: 0.3,
-        ease: "easeOut"
+        ease: easeOut
       }
     }
   };

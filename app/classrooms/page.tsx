@@ -90,7 +90,7 @@ export default function Classrooms() {
       transition: {
         duration: 6,
         repeat: Infinity,
-        ease: "easeInOut"
+        ease: [0.4, 0, 0.6, 1] as const
       }
     }
   };
