@@ -219,7 +219,7 @@ const HeroSection = () => {
             whileTap={{ scale: 0.95 }}
             className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-sm md:text-sm shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
           >
-            Apply for Online Admission Form 2025-2026
+            <a href='https://nattarajvidyalaya.com/admission-form' target='_blank' rel='noopener noreferrer'>Apply for Online Admission Form 2025-2026</a>
           </motion.button>
         </motion.div>
 
