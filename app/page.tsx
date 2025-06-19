@@ -94,6 +94,14 @@ const ModernCardsSection = dynamic(() => import('./components/ModernCardsSection
   loading: () => <GenericSkeleton />
 });
 
+const AboutSection = dynamic(() => import('./components/AboutSection').catch(err => {
+  console.error('Failed to load AboutSection:', err);
+  return { default: () => <ComponentErrorFallback error={err} /> };
+}), { 
+  ssr: false,
+  loading: () => <GenericSkeleton />
+});
+
 const AcademicsSection = dynamic(() => import('./components/AcademicsSection').catch(err => {
   console.error('Failed to load AcademicsSection:', err);
   return { default: () => <ComponentErrorFallback error={err} /> };
@@ -121,6 +129,9 @@ export default function Home() {
       </Suspense>
       <Suspense fallback={<GenericSkeleton />}>
         <EducationStorySection />
+      </Suspense>
+      <Suspense fallback={<GenericSkeleton />}>
+        <AboutSection />
       </Suspense>
       <Suspense fallback={<GenericSkeleton />}>
         <ModernCardsSection />
