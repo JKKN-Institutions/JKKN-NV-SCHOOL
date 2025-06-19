@@ -94,7 +94,6 @@ export default function Gallery() {
       </Suspense>
       <main className="pt-20">
         <div className="max-w-7xl mx-auto px-4 py-12">
-          <h1 className="text-4xl font-bold text-center mb-12">School Gallery</h1>
           <Suspense fallback={<GallerySkeleton />}>
             <GalleryGrid />
           </Suspense>

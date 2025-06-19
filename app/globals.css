@@ -147,6 +147,23 @@ body {
   animation-play-state: paused;
 }
 
+/* Enhanced loop animations */
+.animate-scroll-loop {
+  animation: scroll-loop 45s linear infinite;
+}
+
+.animate-scroll-loop:hover {
+  animation-play-state: paused;
+}
+
+.animate-scroll-reverse-loop {
+  animation: scroll-reverse-loop 45s linear infinite;
+}
+
+.animate-scroll-reverse-loop:hover {
+  animation-play-state: paused;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -201,6 +218,24 @@ body {
 @keyframes scroll-reverse {
   0% {
     transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scroll-loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-66.66%);
+  }
+}
+
+@keyframes scroll-reverse-loop {
+  0% {
+    transform: translateX(-66.66%);
   }
   100% {
     transform: translateX(0);

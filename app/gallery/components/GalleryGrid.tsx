@@ -38,6 +38,11 @@ const CategoryScrollingSections = () => {
       }
     }
     
+    // If we don't have enough images, duplicate them to ensure smooth scrolling
+    while (images.length < 8) {
+      images.push(...images.slice(0, Math.min(images.length, 8 - images.length)));
+    }
+    
     return images;
   };
 
@@ -60,11 +65,11 @@ const CategoryScrollingSections = () => {
             <div className={`relative overflow-hidden bg-gradient-to-r ${category.color} py-8 rounded-2xl`}>
               <div className="absolute inset-0 bg-white/30"></div>
               <div className="relative">
-                <div className={`flex space-x-6 ${index % 2 === 0 ? 'animate-scroll' : 'animate-scroll-reverse'}`}>
+                <div className={`flex space-x-6 ${index % 2 === 0 ? 'animate-scroll-loop' : 'animate-scroll-reverse-loop'}`}>
                   {/* First set of images */}
-                  {categoryImages.map((image) => (
+                  {categoryImages.map((image, imgIndex) => (
                     <div
-                      key={`first-${image.id}`}
+                      key={`first-${image.id}-${imgIndex}`}
                       className="flex-shrink-0 w-72 h-52 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                     >
                       <Image
@@ -77,10 +82,26 @@ const CategoryScrollingSections = () => {
                       />
                     </div>
                   ))}
-                  {/* Duplicate set for seamless loop */}
-                  {categoryImages.map((image) => (
+                  {/* Second set for seamless loop */}
+                  {categoryImages.map((image, imgIndex) => (
                     <div
-                      key={`second-${image.id}`}
+                      key={`second-${image.id}-${imgIndex}`}
+                      className="flex-shrink-0 w-72 h-52 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={288}
+                        height={208}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                  {/* Third set for extra smooth loop */}
+                  {categoryImages.map((image, imgIndex) => (
+                    <div
+                      key={`third-${image.id}-${imgIndex}`}
                       className="flex-shrink-0 w-72 h-52 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                     >
                       <Image
