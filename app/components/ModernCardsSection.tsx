@@ -4,30 +4,36 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import { typography } from '../styles/typography';
+import { useRouter } from 'next/navigation';
 
 const ModernCardsSection = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const cardData = [
     {
       id: 1,
       title: 'School News',
       image: '/images/photos/9.png',
+      link: '/school-news'
     },
     {
       id: 2,
       title: 'Past Events',
       image: '/images/photos/2.png',
+      link: '/past-events'
     },
     {
       id: 3,
       title: "Latest News",
       image: '/images/photos/3.png',
+      link: '/latest-news'
     },
     {
       id: 4,
       title: 'Events',
       image: '/images/photos/4.png',
+      link: '/events'
     }
   ];
 
@@ -55,6 +61,10 @@ const ModernCardsSection = () => {
         behavior: 'smooth'
       });
     }
+  };
+
+  const handleCardClick = (link: string) => {
+    router.push(link);
   };
 
   return (
@@ -130,6 +140,7 @@ const ModernCardsSection = () => {
                   y: -10, 
                   transition: { duration: 0.3, ease: "easeOut" }
                 }}
+                onClick={() => handleCardClick(card.link)}
                 className="group relative flex-shrink-0 w-52 h-56 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300 snap-start"
               >
                 {/* Background Image */}
@@ -221,6 +232,7 @@ const ModernCardsSection = () => {
                   zIndex: 20,
                   transition: { duration: 0.3, ease: "easeOut" }
                 }}
+                onClick={() => handleCardClick(card.link)}
                 className="group relative w-full h-64 rounded-2xl overflow-hidden cursor-pointer hover:z-20 hover:shadow-2xl transition-shadow duration-300"
               >
                 {/* Background Image */}
