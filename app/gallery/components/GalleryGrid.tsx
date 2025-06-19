@@ -11,64 +11,147 @@ interface GalleryImage {
   category: string;
 }
 
-const galleryImages: GalleryImage[] = [
-  {
-    id: 1,
-    src: 'https://picsum.photos/seed/school1/800/600',
-    alt: 'Modern classroom with interactive learning',
-    category: 'Infrastructure'
-  },
-  {
-    id: 2,
-    src: 'https://picsum.photos/seed/school2/800/600',
-    alt: 'Science laboratory with modern equipment',
-    category: 'Infrastructure'
-  },
-  {
-    id: 3,
-    src: 'https://picsum.photos/seed/school3/800/600',
-    alt: 'Students participating in sports activities',
-    category: 'Activities'
-  },
-  {
-    id: 4,
-    src: 'https://picsum.photos/seed/school4/800/600',
-    alt: 'Cultural program performance',
-    category: 'Activities'
-  },
-  {
-    id: 5,
-    src: 'https://picsum.photos/seed/school5/800/600',
-    alt: 'Well-stocked school library',
-    category: 'Infrastructure'
-  },
-  {
-    id: 6,
-    src: 'https://picsum.photos/seed/school6/800/600',
-    alt: 'Annual day celebration',
-    category: 'Events'
-  },
-  {
-    id: 7,
-    src: 'https://picsum.photos/seed/school7/800/600',
-    alt: 'Computer lab with latest technology',
-    category: 'Infrastructure'
-  },
-  {
-    id: 8,
-    src: 'https://picsum.photos/seed/school8/800/600',
-    alt: 'Art and craft workshop',
-    category: 'Activities'
-  },
-  {
-    id: 9,
-    src: 'https://picsum.photos/seed/school9/800/600',
-    alt: 'Sports day celebration',
-    category: 'Events'
-  }
-];
+// Category-based Scrolling Images Component
+const CategoryScrollingSections = () => {
+  const categories = [
+    { name: 'Campus Life', color: 'from-blue-50 to-cyan-50' },
+    { name: 'Academic Activities', color: 'from-green-50 to-emerald-50' },
+    { name: 'Sports & Recreation', color: 'from-orange-50 to-red-50' },
+    { name: 'Cultural Events', color: 'from-purple-50 to-pink-50' },
+    { name: 'Infrastructure', color: 'from-gray-50 to-slate-50' },
+    { name: 'Student Life', color: 'from-yellow-50 to-amber-50' }
+  ];
 
-const categories = ['All', 'Infrastructure', 'Activities', 'Events'];
+  // Generate images for each category
+  const getCategoryImages = (categoryName: string) => {
+    const images = [];
+    const categoryIndex = categories.findIndex(cat => cat.name === categoryName);
+    
+    // Get images that belong to this category (every 6th image starting from categoryIndex + 1)
+    for (let i = categoryIndex + 1; i <= 83; i += 6) {
+      if (i <= 83) {
+        images.push({
+          id: i,
+          src: `/images/photos/${i}.png`,
+          alt: `${categoryName} - Photo ${i}`,
+        });
+      }
+    }
+    
+    return images;
+  };
+
+  return (
+    <div className="space-y-12 mb-16">
+      {categories.map((category, index) => {
+        const categoryImages = getCategoryImages(category.name);
+        
+        return (
+          <div key={category.name} className="relative">
+            {/* Category Heading */}
+            <div className="text-center mb-6">
+              <h2 className="text-3xl font-bold text-gray-800 mb-2">
+                {category.name}
+              </h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+            
+            {/* Scrolling Images for this Category */}
+            <div className={`relative overflow-hidden bg-gradient-to-r ${category.color} py-8 rounded-2xl`}>
+              <div className="absolute inset-0 bg-white/30"></div>
+              <div className="relative">
+                <div className={`flex space-x-6 ${index % 2 === 0 ? 'animate-scroll' : 'animate-scroll-reverse'}`}>
+                  {/* First set of images */}
+                  {categoryImages.map((image) => (
+                    <div
+                      key={`first-${image.id}`}
+                      className="flex-shrink-0 w-72 h-52 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={288}
+                        height={208}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                  {/* Duplicate set for seamless loop */}
+                  {categoryImages.map((image) => (
+                    <div
+                      key={`second-${image.id}`}
+                      className="flex-shrink-0 w-72 h-52 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={288}
+                        height={208}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// Generate gallery images from the photos folder (1.png to 83.png)
+const generateGalleryImages = (): GalleryImage[] => {
+  const images: GalleryImage[] = [];
+  const categories = ['Campus Life', 'Academic Activities', 'Sports & Recreation', 'Cultural Events', 'Infrastructure', 'Student Life'];
+  
+  for (let i = 1; i <= 83; i++) {
+    // Assign categories based on image number for variety
+    const categoryIndex = (i - 1) % categories.length;
+    const category = categories[categoryIndex];
+    
+    // Generate descriptive alt text based on category and number
+    let altText = '';
+    switch (category) {
+      case 'Campus Life':
+        altText = `Campus life and daily activities - Photo ${i}`;
+        break;
+      case 'Academic Activities':
+        altText = `Academic activities and classroom learning - Photo ${i}`;
+        break;
+      case 'Sports & Recreation':
+        altText = `Sports and recreational activities - Photo ${i}`;
+        break;
+      case 'Cultural Events':
+        altText = `Cultural events and celebrations - Photo ${i}`;
+        break;
+      case 'Infrastructure':
+        altText = `School infrastructure and facilities - Photo ${i}`;
+        break;
+      case 'Student Life':
+        altText = `Student life and interactions - Photo ${i}`;
+        break;
+      default:
+        altText = `School activity - Photo ${i}`;
+    }
+    
+    images.push({
+      id: i,
+      src: `/images/photos/${i}.png`,
+      alt: altText,
+      category: category
+    });
+  }
+  
+  return images;
+};
+
+const galleryImages: GalleryImage[] = generateGalleryImages();
+
+const categories = ['All', 'Campus Life', 'Academic Activities', 'Sports & Recreation', 'Cultural Events', 'Infrastructure', 'Student Life'];
 
 export default function GalleryGrid() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -94,61 +177,14 @@ export default function GalleryGrid() {
 
   return (
     <div className="space-y-8">
-      {/* Category Filter */}
-      <div className="sticky top-20 z-40 bg-white/80 backdrop-blur-md py-4 border-b">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  selectedCategory === category
-                    ? 'bg-blue-600 text-white shadow-md scale-105'
-                    : 'bg-gray-100 hover:bg-gray-200 text-gray-700 hover:scale-105'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Category-based Scrolling Sections */}
+      <CategoryScrollingSections />
 
-      {/* Image Grid */}
-      <div className={`transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
-        <Masonry
-          breakpointCols={breakpointColumns}
-          className="flex -ml-4 w-auto"
-          columnClassName="pl-4 bg-clip-padding"
-        >
-          {filteredImages.map((image) => (
-            <div
-              key={image.id}
-              className="mb-4 group cursor-pointer"
-              onClick={() => setSelectedImage(image)}
-            >
-              <div className="relative overflow-hidden rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl">
-                <div className="aspect-w-4 aspect-h-3">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <p className="text-sm font-medium">{image.alt}</p>
-                    <p className="text-xs mt-1 text-gray-200">{image.category}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </Masonry>
-      </div>
+      
+
+      
+
+      
 
       {/* Image Modal */}
       {selectedImage && (
@@ -165,12 +201,13 @@ export default function GalleryGrid() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <div className="relative aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+            <div className="relative rounded-lg overflow-hidden">
               <Image
                 src={selectedImage.src}
                 alt={selectedImage.alt}
-                fill
-                className="object-contain"
+                width={1024}
+                height={768}
+                className="object-contain max-w-full max-h-[80vh]"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
             </div>
