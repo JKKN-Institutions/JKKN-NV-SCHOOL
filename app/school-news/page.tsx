@@ -88,7 +88,7 @@ const SchoolNewsPage = () => {
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search news by heading..."
-          className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg bg-white"
+          className="w-full max-w-md px-4 py-2 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg bg-white border border-white text-black sm:border-gray-300 sm:text-gray-900"
         />
       </div>
 
