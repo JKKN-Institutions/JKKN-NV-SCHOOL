@@ -433,7 +433,15 @@ const EducationStorySection = () => {
                   <div className={`w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full bg-gradient-to-br ${story.gradient} p-1 mb-3`}>
                     <div className="w-full h-full rounded-full bg-white p-1">
                       <div className="w-full h-full rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                        <story.icon className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 text-gray-600" />
+                        {story.id === 1 ? (
+                          <img 
+                            src="/images/educationstrory/smilethon.jpeg" 
+                            alt={story.title}
+                            className="w-full h-full object-cover rounded-full"
+                          />
+                        ) : (
+                          <story.icon className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 text-gray-600" />
+                        )}
                       </div>
                     </div>
                   </div>
