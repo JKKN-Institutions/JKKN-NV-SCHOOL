@@ -127,9 +127,9 @@ export default function Home() {
       <Suspense fallback={<GenericSkeleton />}>
         <HeroSection />
       </Suspense>
-      <Suspense fallback={<GenericSkeleton />}>
+      {/* <Suspense fallback={<GenericSkeleton />}>
         <EducationStorySection />
-      </Suspense>
+      </Suspense> */}
       <Suspense fallback={<GenericSkeleton />}>
         <AboutSection />
       </Suspense>
