@@ -61,7 +61,7 @@ const HeroSection = () => {
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="text-[54px] font-bold text-gray-900 leading-tight"
               >
-                Nattaiaja
+                Nattaraja
                 <br />
                 <span className=" text-[60px] bg-gradient-to-r from-orange-600 to-purple-600 bg-clip-text text-transparent relative">
                   Vidhyalay
