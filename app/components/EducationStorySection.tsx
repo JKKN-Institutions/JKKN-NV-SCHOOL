@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Play, Share, ChevronLeft, ChevronRight, User, GraduationCap, BookOpen, Award, Users, Microscope } from 'lucide-react';
+import { X, Play, ChevronLeft, ChevronRight, User, GraduationCap, BookOpen, Award, Users, Microscope, ChevronDown } from 'lucide-react';
 
 interface Story {
   id: number;
@@ -24,6 +24,7 @@ const EducationStorySection = () => {
   const [progress, setProgress] = useState(0);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [showShareMenu, setShowShareMenu] = useState(false);
 
   const stories: Story[] = [
     {
@@ -39,18 +40,7 @@ const EducationStorySection = () => {
           text: "Smileathon 2025 @ JKKNV",
           overlayText: "Smileathon 2025 @ JKKNV"
         },
-        {
-          type: 'image',
-          media: "https://picsum.photos/400/600?random=103",
-          text: "Students collaborating in our modern library",
-          overlayText: "📚 Knowledge sharing"
-        },
-        {
-          type: 'image',
-          media: "https://picsum.photos/400/600?random=104",
-          text: "Sports activities promoting teamwork",
-          overlayText: "⚽ Building character"
-        }
+        
       ]
     },
     {
@@ -189,6 +179,23 @@ const EducationStorySection = () => {
     };
   }, [selectedStory, currentSlide, isPlaying]);
 
+  // Close share menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (showShareMenu) {
+        const target = event.target as Element;
+        if (!target.closest('.share-menu-container')) {
+          setShowShareMenu(false);
+        }
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showShareMenu]);
+
   const handleStoryClick = (story: Story) => {
     try {
       setSelectedStory(story);
@@ -263,16 +270,94 @@ const EducationStorySection = () => {
     }
   };
 
-  const handleWhatsAppShare = (story: Story, currentSlideIndex: number) => {
+  const handleSocialShare = (platform: string, story: Story, currentSlideIndex: number) => {
     try {
       const currentContent = story.content[currentSlideIndex];
-      const shareText = `Check out this amazing story from JKKN NV School: ${story.title}\n\n${currentContent.overlayText || currentContent.text}\n\nVisit our school website to learn more!`;
-      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      window.open(whatsappUrl, '_blank');
+      const shareText = `Check out this amazing story from JKKN NV School: ${story.title} - ${currentContent.overlayText || currentContent.text}`;
+      const shareUrl = window.location.href;
+      
+      let socialUrl = '';
+      
+      switch (platform) {
+        case 'whatsapp':
+          socialUrl = `https://wa.me/?text=${encodeURIComponent(shareText + '\n\nVisit our school website: ' + shareUrl)}`;
+          break;
+        case 'facebook':
+          socialUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+          break;
+        case 'twitter':
+          socialUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+          break;
+        case 'linkedin':
+          socialUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(story.title)}&summary=${encodeURIComponent(shareText)}`;
+          break;
+        case 'telegram':
+          socialUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+          break;
+        case 'copy':
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            alert('Link copied to clipboard!');
+          });
+          setShowShareMenu(false);
+          return;
+        default:
+          // Native share API fallback
+          if (navigator.share) {
+            navigator.share({
+              title: story.title,
+              text: shareText,
+              url: shareUrl,
+            });
+            setShowShareMenu(false);
+            return;
+          }
+      }
+      
+      if (socialUrl) {
+        window.open(socialUrl, '_blank', 'width=600,height=400');
+        setShowShareMenu(false);
+      }
     } catch (error) {
-      console.error('Error sharing to WhatsApp:', error);
+      console.error('Error sharing:', error);
     }
   };
+
+  // Custom Share Icon Component
+  const CustomShareIcon = ({ className }: { className?: string }) => (
+    <svg 
+      className={className} 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path 
+        d="M7 11L12 6L17 11M12 18V7" 
+        stroke="currentColor" 
+        strokeWidth="2" 
+        strokeLinecap="round" 
+        strokeLinejoin="round"
+        transform="rotate(45 12 12)"
+      />
+      <path 
+        d="M21 12C21 13.1 20.9 14.2 20.7 15.3C20.1 19.4 16.9 22 12.4 22C7.9 22 4.7 19.4 4.1 15.3C3.9 14.2 3.9 13.1 4.1 12" 
+        stroke="currentColor" 
+        strokeWidth="2.5" 
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+
+  // WhatsApp Icon Component
+  const WhatsAppIcon = ({ className }: { className?: string }) => (
+    <svg 
+      className={className} 
+      viewBox="0 0 24 24" 
+      fill="currentColor" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.525 3.488"/>
+    </svg>
+  );
 
   return (
     <section className="py-24 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
@@ -399,8 +484,10 @@ const EducationStorySection = () => {
                     
                     {/* Content Overlay */}
                     <div className="absolute bottom-16 left-4 right-4 text-white text-center">
-                      <h3 className="text-lg font-bold mb-2">{selectedStory.content[currentSlide].overlayText}</h3>
-                      <p className="text-[10px] opacity-90">{selectedStory.content[currentSlide].text}</p>
+                      <div className="bg-black/40 backdrop-blur-sm rounded-xl px-4 py-3">
+                        <h3 className="text-lg font-bold mb-2">{selectedStory.content[currentSlide].overlayText}</h3>
+                        <p className="text-sm opacity-90">{selectedStory.content[currentSlide].text}</p>
+                      </div>
                     </div>
                   </motion.div>
                 </AnimatePresence>
@@ -413,15 +500,78 @@ const EducationStorySection = () => {
 
                 {/* Story Actions */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <button 
-                    onClick={() => handleWhatsAppShare(selectedStory, currentSlide)}
-                    className="flex items-center space-x-2 text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full transition-colors"
-                  >
-                    <Share className="w-5 h-5" />
-                    <span className="text-sm font-medium">Share</span>
-                  </button>
+                  <div className="relative share-menu-container">
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); setShowShareMenu(!showShareMenu); }}
+                      className="flex items-center space-x-2 text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-4 py-2 rounded-full transition-all duration-300 shadow-lg"
+                    >
+                      <CustomShareIcon className="w-5 h-5" />
+                      <span className="text-sm font-medium">Share</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showShareMenu ? 'rotate-180' : ''}`} />
+                    </button>
+                    
+                    {/* Share Dropdown Menu */}
+                    {showShareMenu && (
+                      <div className="absolute bottom-full mb-2 left-0 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden min-w-[200px]">
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('whatsapp', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3 border-b border-gray-100"
+                        >
+                          <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center p-1">
+                            <WhatsAppIcon className="w-full h-full text-white" />
+                          </div>
+                          <span className="text-sm">WhatsApp</span>
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('facebook', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3 border-b border-gray-100"
+                        >
+                          <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">f</span>
+                          </div>
+                          <span className="text-sm">Facebook</span>
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('twitter', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3 border-b border-gray-100"
+                        >
+                          <div className="w-5 h-5 bg-sky-500 rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">𝕏</span>
+                          </div>
+                          <span className="text-sm">Twitter</span>
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('linkedin', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3 border-b border-gray-100"
+                        >
+                          <div className="w-5 h-5 bg-blue-700 rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">in</span>
+                          </div>
+                          <span className="text-sm">LinkedIn</span>
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('telegram', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3 border-b border-gray-100"
+                        >
+                          <div className="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">T</span>
+                          </div>
+                          <span className="text-sm">Telegram</span>
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleSocialShare('copy', selectedStory, currentSlide); }}
+                          className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 flex items-center space-x-3"
+                        >
+                          <div className="w-5 h-5 bg-gray-500 rounded-full flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">📋</span>
+                          </div>
+                          <span className="text-sm">Copy Link</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
                   
-                  <button onClick={togglePlayPause} className="text-white">
+                  <button onClick={(e) => { e.stopPropagation(); togglePlayPause(); }} className="text-white">
                     {isPlaying ? (
                       <div className="w-6 h-6 flex items-center justify-center">
                         <div className="w-1 h-4 bg-white mr-1"></div>
