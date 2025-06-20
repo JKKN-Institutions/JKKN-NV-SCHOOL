@@ -122,7 +122,15 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-br from-[rgba(165,28,131,1)] via-[rgba(82,45,75,1)] to-[rgba(0,63,19,1)] text-white overflow-hidden">
+    <footer className="relative text-black overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url(/images/footerimg.png)'
+        }}
+      />
+      
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -131,41 +139,7 @@ const Footer = () => {
         }} />
       </div>
 
-      {/* Animated Counters Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        onViewportEnter={animateCounters}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-        className="relative py-16 border-b border-white/10"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="w-8 h-8 text-white" />
-                </div>
-                <motion.div
-                  className="text-4xl font-bold text-white mb-2"
-                  key={stat.count}
-                >
-                  {stat.count}+
-                </motion.div>
-                <div className="text-gray-300">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
+
 
       {/* Main Footer Content */}
       <div className="relative py-16">
@@ -185,23 +159,20 @@ const Footer = () => {
                 </div>
 
               </div>
-              <p className="text-gray-300 leading-relaxed">
-                Empowering students with innovative education, cutting-edge technology,
-                and personalized learning experiences for a bright future.
-              </p>
+              
               <div className="space-y-3">
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <MapPin className="w-14 h-14 text-blue-400" />
+                <div className="flex items-center space-x-3 text-gray-800">
+                  <MapPin className="w-10 h-10 text-blue-600" />
                   <span>Nattraja Vidhyalya,Thiruvalluvar Nagar,
                     Kumarapalayam, Namakkal District,
                     <br />Tamil Nadu – 638183.</span>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <Phone className="w-5 h-5 text-blue-400" />
+                <div className="flex items-center space-x-3 text-gray-800">
+                  <Phone className="w-5 h-5 text-blue-600" />
                   <span>+91 99658 91999</span>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <Mail className="w-5 h-5 text-blue-400" />
+                <div className="flex items-center space-x-3 text-gray-800">
+                  <Mail className="w-5 h-5 text-blue-600" />
                   <span>school@jkkn.org</span>
                 </div>
               </div>
@@ -221,7 +192,7 @@ const Footer = () => {
                     <motion.a
                       href={link.href}
                       whileHover={{ x: 5 }}
-                      className="text-gray-300 hover:text-white transition-colors duration-200 block"
+                      className="text-gray-800 hover:text-black transition-colors duration-200 block"
                     >
                       {link.name}
                     </motion.a>
@@ -244,7 +215,7 @@ const Footer = () => {
                     <motion.a
                       href={link.href}
                       whileHover={{ x: 5 }}
-                      className="text-gray-300 hover:text-white transition-colors duration-200 block"
+                      className="text-gray-800 hover:text-black transition-colors duration-200 block"
                     >
                       {link.name}
                     </motion.a>
@@ -253,41 +224,27 @@ const Footer = () => {
               </ul>
             </motion.div>
 
-            {/* Newsletter */}
+            {/* Location Map */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-xl font-semibold mb-6">Stay Connected</h4>
-              <p className="text-gray-300 mb-6">
-                Subscribe to our newsletter for updates on events, news, and achievements.
-              </p>
-
-              <form onSubmit={handleNewsletterSubmit} className="space-y-4">
-                <div className="relative">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="w-full px-4 py-3 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full text-white placeholder-gray-300 focus:outline-none focus:border-blue-400 transition-colors"
-                    required
-                    suppressHydrationWarning={true}
-                  />
-                  <motion.button
-                    type="submit"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center"
-                    suppressHydrationWarning={true}
-                  >
-                    <Send className="w-4 h-4 text-white" />
-                  </motion.button>
-                </div>
-              </form>
-
+              <h4 className="text-xl font-semibold mb-6">Find Us</h4>
+              <div className="bg-white/90 backdrop-blur-lg rounded-lg overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d62567.83681711391!2d77.706386!3d11.44453!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9427f376c42bd%3A0x565ad675223fcdc4!2sNattraja%20Vidhyalya!5e0!3m2!1sen!2sin!4v1750414936763!5m2!1sen!2sin"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0 }}
+                  allowFullScreen={true}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Nattraja Vidhyalya Location"
+                ></iframe>
+              </div>
+              
               {/* Social Links */}
               <div className="mt-8">
                 <h5 className="text-lg font-medium mb-4">Follow Us</h5>
@@ -298,7 +255,7 @@ const Footer = () => {
                       href={social.href}
                       whileHover={{ scale: 1.2, y: -2 }}
                       whileTap={{ scale: 0.9 }}
-                      className={`w-10 h-10 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center text-gray-300 ${social.color} transition-colors duration-200`}
+                      className={`w-10 h-10 bg-white/90 backdrop-blur-lg rounded-full flex items-center justify-center text-gray-800 ${social.color} transition-colors duration-200`}
                     >
                       <social.icon className="w-5 h-5" />
                     </motion.a>
@@ -320,33 +277,33 @@ const Footer = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col space-y-6 md:flex-row md:items-center md:justify-between md:space-y-0">
-            <div className="flex flex-col space-y-2 text-gray-300 md:flex-row md:items-center md:space-x-2 md:space-y-0">
+            <div className="flex flex-col space-y-2 text-gray-800 md:flex-row md:items-center md:space-x-2 md:space-y-0">
               <span>&copy; 2025 NV School. All rights reserved.</span>
-              <span className="hidden md:inline text-red-400">|</span>
+              <span className="hidden md:inline text-red-600">|</span>
               <span className="flex items-center space-x-1">
                 <span><a href='https://jicate.solutions/'>jicate solutions</a></span>
               </span>
             </div>
 
-            <div className="flex flex-col space-y-4 text-gray-300 md:flex-row md:space-x-6 md:space-y-0">
+            <div className="flex flex-col space-y-4 text-gray-800 md:flex-row md:space-x-6 md:space-y-0">
               <motion.a
                 href="#privacy"
                 whileHover={{ y: -2 }}
-                className="hover:text-white transition-colors"
+                className="hover:text-black transition-colors"
               >
                 Privacy Policy
               </motion.a>
               <motion.a
                 href="#terms"
                 whileHover={{ y: -2 }}
-                className="hover:text-white transition-colors"
+                className="hover:text-black transition-colors"
               >
                 Terms of Service
               </motion.a>
               <motion.a
                 href="#accessibility"
                 whileHover={{ y: -2 }}
-                className="hover:text-white transition-colors"
+                className="hover:text-black transition-colors"
               >
                 Accessibility
               </motion.a>
