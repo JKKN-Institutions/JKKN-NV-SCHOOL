@@ -124,7 +124,7 @@ const HeroSection = () => {
                 <div className="absolute -inset-4 md:-inset-6 lg:-inset-8 bg-gradient-to-br from-orange-100 to-purple-100 rounded-full opacity-50"></div>
                 
                 {/* Main image circle */}
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px] rounded-full overflow-hidden shadow-2xl">
+                <div className="relative w-80 h-80 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px] rounded-full overflow-hidden shadow-2xl">
                   <img
                     src="/images/students.jpg"
                     alt="Students with medals"
