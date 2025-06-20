@@ -233,7 +233,7 @@ export default function PortPage() {
                           <span className="font-medium">Evening:</span> 3:30 PM - 5:00 PM
                         </p>
                         <p>
-                          <span className="font-medium">Areas:</span> Anna Nagar → T Nagar → Mylapore
+                          <span className="font-medium">Areas:</span> bhavani → komarapalayam → nattaraja vidhyalya school
                         </p>
                       </div>
                     </div>
@@ -279,7 +279,7 @@ export default function PortPage() {
                           <span className="font-medium">Evening:</span> 3:45 PM - 5:15 PM
                         </p>
                         <p>
-                          <span className="font-medium">Areas:</span> Adyar → Besant Nagar → Thiruvanmiyur
+                          <span className="font-medium">Areas:</span> bhavani → komarapalayam → nattaraja vidhyalya school
                         </p>
                       </div>
                     </div>
@@ -325,7 +325,7 @@ export default function PortPage() {
                           <span className="font-medium">Evening:</span> 4:00 PM - 5:30 PM
                         </p>
                         <p>
-                          <span className="font-medium">Areas:</span> Velachery → Tambaram → Chromepet
+                          <span className="font-medium">Areas:</span> bhavani → komarapalayam → nattaraja vidhyalya school
                         </p>
                       </div>
                     </div>
