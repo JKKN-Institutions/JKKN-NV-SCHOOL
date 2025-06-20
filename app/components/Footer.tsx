@@ -208,7 +208,7 @@ const Footer = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-xl font-semibold mb-6">Institution</h4>
+              <h4 className="text-xl font-semibold mb-6">Our Institution</h4>
               <ul className="space-y-3">
                 {academicLinks.map((link) => (
                   <li key={link.name}>
