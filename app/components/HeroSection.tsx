@@ -14,7 +14,7 @@ const HeroSection = () => {
   
 
       return (
-      <section className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-orange-50 overflow-hidden pt-4 md:pt-16 lg:pt-20">
+      <section className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-orange-50 overflow-hidden pt-0 md:pt-16 lg:pt-20">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0">
           {/* Floating geometric shapes - Hidden on mobile for cleaner look */}
