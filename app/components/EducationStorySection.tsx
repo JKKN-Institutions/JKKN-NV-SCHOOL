@@ -37,10 +37,9 @@ const EducationStorySection = () => {
         {
           type: 'image',
           media: "/images/educationstrory/smilethon.jpeg",
-          text: "Smileathon 2025 @ JKKNV",
-          overlayText: "Smileathon 2025 @ JKKNV"
-        },
-        
+          text: "Smileathon 2025 @ JKKNV - A celebration of joy and learning at our school",
+          overlayText: "🎉 Smileathon 2025 @ JKKNV"
+        }
       ]
     },
     {
@@ -162,15 +161,20 @@ const EducationStorySection = () => {
               setCurrentSlide(currentSlide + 1);
               setProgress(0);
             } else {
-              handleCloseStory();
+              // For single-slide stories, keep showing for a bit longer before auto-closing
+              setTimeout(() => {
+                handleCloseStory();
+              }, 1000);
             }
-            return 0;
+            return 100; // Keep at 100% for single slide stories
           }
           return prev + 1;
         });
       };
 
-      progressRef.current = setInterval(handleProgress, 50);
+      // Adjust interval speed for better viewing experience
+      const interval = selectedStory.content.length === 1 ? 100 : 50; // Slower for single slides
+      progressRef.current = setInterval(handleProgress, interval);
     }
     return () => {
       if (progressRef.current) {
