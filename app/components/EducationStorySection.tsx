@@ -274,13 +274,16 @@ const EducationStorySection = () => {
     try {
       const currentContent = story.content[currentSlideIndex];
       const shareText = `Check out this amazing story from JKKN NV School: ${story.title} - ${currentContent.overlayText || currentContent.text}`;
-      const shareUrl = window.location.href;
+      
+      // Create story-specific URL with parameters
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?story=${story.id}&slide=${currentSlideIndex}`;
       
       let socialUrl = '';
       
       switch (platform) {
         case 'whatsapp':
-          socialUrl = `https://wa.me/?text=${encodeURIComponent(shareText + '\n\nVisit our school website: ' + shareUrl)}`;
+          socialUrl = `https://wa.me/?text=${encodeURIComponent(shareText + '\n\nWatch the story: ' + shareUrl)}`;
           break;
         case 'facebook':
           socialUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
@@ -296,7 +299,7 @@ const EducationStorySection = () => {
           break;
         case 'copy':
           navigator.clipboard.writeText(shareUrl).then(() => {
-            alert('Link copied to clipboard!');
+            alert('Story link copied to clipboard!');
           });
           setShowShareMenu(false);
           return;
@@ -321,6 +324,27 @@ const EducationStorySection = () => {
       console.error('Error sharing:', error);
     }
   };
+
+  // Check for shared story on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const storyId = urlParams.get('story');
+    const slideIndex = urlParams.get('slide');
+    
+    if (storyId) {
+      const sharedStory = stories.find(story => story.id === parseInt(storyId));
+      if (sharedStory) {
+        setSelectedStory(sharedStory);
+        setCurrentSlide(slideIndex ? parseInt(slideIndex) : 0);
+        setProgress(0);
+        setIsPlaying(true);
+        
+        // Clean up URL parameters after opening the story
+        const newUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, newUrl);
+      }
+    }
+  }, [stories]);
 
   // Custom Share Icon Component
   const CustomShareIcon = ({ className }: { className?: string }) => (
