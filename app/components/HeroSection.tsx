@@ -1,278 +1,165 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, Play, Star, Users, Award, BookOpen } from 'lucide-react';
+import { Play, Users, Award, BookOpen, Star } from 'lucide-react';
 
 const HeroSection = () => {
-  const [currentText, setCurrentText] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isClient, setIsClient] = useState(false);
-  const [windowDimensions, setWindowDimensions] = useState({ width: 1200, height: 800 });
-
-  const animatedTexts = [
-    "Excellence in Education",
-    "Nurturing Future Leaders",
-    "Inspiring Innovation",
-    "Building Tomorrow's Minds"
-  ];
-
-  // Memoize particle positions to ensure consistent rendering
-  const particlePositions = useMemo(() => {
-    if (!isClient) return [];
-    return Array.from({ length: 30 }, (_, i) => ({
-      id: i,
-      initialX: Math.random() * windowDimensions.width,
-      initialY: Math.random() * windowDimensions.height,
-      offsetX: (Math.random() - 0.5) * 80,
-      offsetY: (Math.random() - 0.5) * 80,
-    }));
-  }, [isClient, windowDimensions.width, windowDimensions.height]);
 
   useEffect(() => {
     setIsClient(true);
-    
-    // Set initial window dimensions
-    if (typeof window !== 'undefined') {
-      setWindowDimensions({ width: window.innerWidth, height: window.innerHeight });
-    }
-    
-    const interval = setInterval(() => {
-      setCurrentText((prev) => (prev + 1) % animatedTexts.length);
-    }, 3000);
-    return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (!isClient || typeof window === 'undefined') return;
-    
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
+  
 
-    const handleResize = () => {
-      setWindowDimensions({ width: window.innerWidth, height: window.innerHeight });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('resize', handleResize);
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [isClient]);
-
-  const scrollToNext = () => {
-    try {
-      if (typeof window !== 'undefined') {
-        const nextSection = document.querySelector('#about');
-        if (nextSection) {
-          nextSection.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          console.warn('Next section with selector "#about" not found');
-        }
-      }
-    } catch (error) {
-      console.error('Error in scrollToNext:', error);
-      // Ensure we don't throw an Event object
-      if (error && typeof error === 'object' && 'type' in error) {
-        console.error('Caught Event object in scrollToNext, converting to Error');
-        // Don't throw, just log the error to prevent app crash
-        return;
-      }
-    }
-  };
-
-  const stats = [
-    { icon: Users, label: "Student", value: "1,200+" },
-    { icon: Award, label: "Awards", value: "50+" },
-    { icon: BookOpen, label: "Programs", value: "25+" },
-    { icon: Star, label: "Rating", value: "4.9/5" },
-  ];
-
-  return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-34 pb-24 sm:pb-32">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Video Background */}
-        <motion.div
-          className="absolute top-0 left-0 w-full h-full"
-          animate={{
-            x: mousePosition.x * 0.02,
-            y: mousePosition.y * 0.02,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 50,
-            damping: 30,
-          }}
-        >
-          <video
-            className="absolute top-0 left-0 w-[120%] h-[120%] object-cover z-[-1]"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            style={{ 
-              objectFit: 'cover',
-              transform: 'scale(1.2)',
-              transformOrigin: 'center'
-            }}
-            poster="/videos/bannerbackground.mp4"
-          >
-            <source 
-              src="/videos/bannerbackground.mp4" 
-              type="video/mp4"
-            />
-            Your browser does not support the video tag.
-          </video>
-        </motion.div>
-        
-        {/* Dark Overlay Layer */}
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-[1px]">
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30"></div>
-        </div>
-        
-        {/* Floating Particles - Only render on client with stable positions */}
-        {isClient && particlePositions.map((particle) => (
-          <motion.div
-            key={particle.id}
-            className="absolute w-1 h-1 bg-white rounded-full opacity-40"
-            initial={{
-              x: particle.initialX,
-              y: particle.initialY,
-            }}
-            animate={{
-              x: mousePosition.x + particle.offsetX,
-              y: mousePosition.y + particle.offsetY,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 30,
-              damping: 25,
-              delay: particle.id * 0.02,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-12"
-        >
-          {/* <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-lg rounded-full px-4 py-2 mb-6 border border-white/20"
-          >
-            <Star className="w-4 h-4 text-yellow-400" />
-            <span className="text-white font-medium text-sm">Rated #1 School in the Region</span>
-          </motion.div> */}
+      return (
+      <section className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 overflow-hidden pt-12 md:pt-16 lg:pt-20">
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0">
+          {/* Floating geometric shapes - Hidden on mobile for cleaner look */}
+          <div className="hidden md:block absolute top-20 left-10 w-16 h-16 lg:w-20 lg:h-20 bg-blue-200 rounded-full opacity-20"></div>
+          <div className="hidden md:block absolute top-40 right-20 w-12 h-12 lg:w-16 lg:h-16 bg-purple-200 rounded-full opacity-30"></div>
+          <div className="hidden lg:block absolute bottom-32 left-20 w-8 h-8 lg:w-12 lg:h-12 bg-pink-200 rounded-full opacity-25"></div>
+          <div className="hidden lg:block absolute top-60 left-1/4 w-6 h-6 lg:w-8 lg:h-8 bg-yellow-200 rounded-full opacity-20"></div>
           
-          <h1 className="font-bold text-white mb-8 ">
-            <motion.span
+          {/* Decorative icons - Hidden on mobile */}
+          <div className="hidden lg:block absolute top-32 right-1/3 text-blue-300 opacity-30">
+            <BookOpen className="w-6 h-6 lg:w-8 lg:h-8" />
+          </div>
+          <div className="hidden md:block absolute bottom-40 right-10 text-purple-300 opacity-30">
+            <Award className="w-4 h-4 lg:w-6 lg:h-6" />
+          </div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 min-h-screen flex items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center w-full py-16 md:py-20">
+          
+                      {/* Left Content */}
+            <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="block text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl mb-4"
+              transition={{ duration: 0.8 }}
+              className="text-left lg:text-left text-center space-y-4 md:space-y-6 order-1 lg:order-1"
             >
-              Nattaraj Vidyalaya
-            </motion.span>
-            <motion.div
-              key={currentText}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.6 }}
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent leading-tight"
-            >
+              {/* Badge */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-block"
+              >
+                <span className="bg-orange-100 text-orange-600 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold uppercase tracking-wide">
+                  Best Education School
+                </span>
+              </motion.div>
+
+              {/* Main Heading */}
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="text-[54px] font-bold text-gray-900 leading-tight"
+              >
+                Nattaiaja
+                <br />
+                <span className=" text-[60px] text-blue-600 relative">
+                  Vidhyalay
+                  <div className="absolute -bottom-1 md:-bottom-2 left-0 lg:left-0 w-16 md:w-20 lg:w-24 h-0.5 md:h-1 bg-orange-400 rounded-full mx-auto lg:mx-0"></div>
+                </span>
+              </motion.h1>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="text-gray-600 text-[16px] max-w-lg lg:max-w-[450px] xl:max-w-[500px] mx-auto lg:mx-0 leading-relaxed px-2 lg:px-0"
+              >
+                Built Wicket longer admire do barton vanity itself do in it. 
+                Preferred to sportsmen it engrossed listening. Park gate 
+                sell they west hard for the.
+              </motion.p>
+
+              {/* Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+                className="flex flex-row gap-3 md:gap-4 pt-2 md:pt-4 justify-center lg:justify-start px-4 lg:px-0"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-32 h-9 md:w-40 md:h-10 lg:w-48 lg:h-12 bg-gradient-to-r from-orange-400 to-yellow-400 text-white rounded-full font-semibold text-[14px] lg:text-[16px] shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  Apply Now
+                </motion.button>
+                
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-32 h-9 md:w-40 md:h-10 lg:w-48 lg:h-12 flex items-center justify-center gap-3 text-gray-700 font-semibold text-[14px] lg:text-[16px] group"
+                >
+                  <div className="w-9 h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
+                    <Play className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] lg:w-[24px] lg:h-[24px] text-orange-500 ml-0.5" fill="currentColor" />
+                  </div>
+                  Play Demo
+                </motion.button>
+              </motion.div>
+
               
             </motion.div>
-          </h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-sm sm:text-base md:text-lg text-gray-300 max-w-4xl mx-auto leading-relaxed px-4"
-          >
-            Empowering students with innovative education, cutting-edge technology, 
-            and personalized learning experiences that prepare them for a bright future.
-          </motion.p>
-        </motion.div>
 
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)" }}
-            whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-sm md:text-sm shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
-          >
-            <a href='https://nattarajvidyalaya.com/admission-form' target='_blank' rel='noopener noreferrer'>Apply for Online Admission Form 2025-2026</a>
-          </motion.button>
-        </motion.div>
-
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 lg:gap-8"
-        >
-          {stats.map((stat, index) => (
+                      {/* Right Content - Circular Image */}
             <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.2 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -5 }}
-              className="bg-white/10 backdrop-blur-lg rounded-xl md:rounded-2xl p-4 md:p-6 border border-white/20 text-center"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="relative flex justify-center lg:justify-end order-2 lg:order-2 mb-8 lg:mb-0"
             >
-              <div className="w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
-                <stat.icon className="w-4 h-4 md:w-6 md:h-6 text-white" />
-              </div>
-              <div className="text-base md:text-xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="text-gray-300 text-xs md:text-xs">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+              {/* Main circular image container */}
+              <div className="relative">
+                {/* Background decorative circle */}
+                <div className="absolute -inset-4 md:-inset-6 lg:-inset-8 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full opacity-50"></div>
+                
+                {/* Main image circle */}
+                <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px] rounded-full overflow-hidden shadow-2xl">
+                  <img
+                    src="/images/students.jpg"
+                    alt="Students with medals"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
-      {/* Scroll Indicator */}
-      {/* <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
-        className="absolute bottom-6 md:bottom-10 left-1/2 transform -translate-x-1/2"
-      >
-        <motion.button
-          onClick={scrollToNext}
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center space-y-2 text-white/70 hover:text-white transition-colors group"
-        >
-          <span className="text-xs md:text-xs font-medium">Scroll Down</span>
-          <div className="w-5 h-8 md:w-6 md:h-10 border-2 border-white/30 rounded-full flex justify-center group-hover:border-white transition-colors">
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-0.5 md:w-1 h-2 md:h-3 bg-white/50 rounded-full mt-1.5 md:mt-2 group-hover:bg-white transition-colors"
-            />
-          </div>
-          <ChevronDown className="w-4 h-4 md:w-5 md:h-5" />
-        </motion.button>
-      </motion.div> */}
+                {/* Floating elements around the circle - Responsive sizes */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="absolute top-4 -right-2 md:top-6 md:-right-4 lg:top-10 lg:-right-6 w-10 h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 bg-yellow-400 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <Award className="w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                  className="absolute -bottom-2 -left-2 md:-bottom-3 md:-left-4 lg:-bottom-4 lg:-left-6 w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 bg-blue-500 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <BookOpen className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
+                </motion.div>
+
+                <motion.div
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                  className="absolute top-16 -left-3 md:top-24 md:-left-5 lg:top-32 lg:-left-8 w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 bg-purple-500 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <Star className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-white" />
+                </motion.div>
+              </div>
+            </motion.div>
+        </div>
+      </div>
     </section>
   );
 };
