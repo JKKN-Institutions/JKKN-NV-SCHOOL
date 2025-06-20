@@ -86,7 +86,7 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
-                className="flex flex-row gap-3 md:gap-4 pt-2 md:pt-4 justify-center lg:justify-start px-4 lg:px-0"
+                className="flex flex-row gap-3 md:gap-4 pt-2 md:pt-4 justify-center lg:justify-start pr-4 lg:px-0"
               >
                 <motion.button
                   whileHover={{ scale: 1.05 }}
