@@ -2,14 +2,12 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Play, Heart, MessageCircle, Send, ChevronLeft, ChevronRight, User, GraduationCap, BookOpen, Award, Users, Microscope } from 'lucide-react';
+import { X, Play, Share, ChevronLeft, ChevronRight, User, GraduationCap, BookOpen, Award, Users, Microscope } from 'lucide-react';
 
 interface Story {
   id: number;
   title: string;
-  subtitle: string;
   image: string;
-  category: string;
   icon: React.ElementType;
   gradient: string;
   content: {
@@ -30,18 +28,16 @@ const EducationStorySection = () => {
   const stories: Story[] = [
     {
       id: 1,
-      title: "Campus Life",
-      subtitle: "Daily moments",
-      image: "https://picsum.photos/400/600?random=102",
-      category: "Life",
+      title: "Smileathon 2025 @ JKKNV",
+      image: "/images/educationstrory/smilethon.jpeg",
       icon: Users,
       gradient: "from-pink-500 to-rose-500",
       content: [
         {
           type: 'image',
-          media: "https://picsum.photos/400/600?random=102",
-          text: "Morning assembly bringing students together",
-          overlayText: "🌅 Starting the day with unity"
+          media: "/images/educationstrory/smilethon.jpeg",
+          text: "Smileathon 2025 @ JKKNV",
+          overlayText: "Smileathon 2025 @ JKKNV"
         },
         {
           type: 'image',
@@ -60,9 +56,7 @@ const EducationStorySection = () => {
     {
       id: 2,
       title: "Science Lab",
-      subtitle: "Experiments",
       image: "https://picsum.photos/120/120?random=201",
-      category: "STEM",
       icon: Microscope,
       gradient: "from-blue-500 to-cyan-500",
       content: [
@@ -89,9 +83,7 @@ const EducationStorySection = () => {
     {
       id: 3,
       title: "Arts & Culture",
-      subtitle: "Creative expression",
       image: "https://picsum.photos/120/120?random=301",
-      category: "Arts",
       icon: BookOpen,
       gradient: "from-purple-500 to-violet-500",
       content: [
@@ -118,9 +110,7 @@ const EducationStorySection = () => {
     {
       id: 4,
       title: "Achievements",
-      subtitle: "Awards & recognition",
       image: "https://picsum.photos/120/120?random=401",
-      category: "Success",
       icon: Award,
       gradient: "from-amber-500 to-orange-500",
       content: [
@@ -147,9 +137,7 @@ const EducationStorySection = () => {
     {
       id: 5,
       title: "Graduation",
-      subtitle: "Class of 2024",
       image: "https://picsum.photos/120/120?random=501",
-      category: "Milestone",
       icon: GraduationCap,
       gradient: "from-emerald-500 to-teal-500",
       content: [
@@ -275,6 +263,17 @@ const EducationStorySection = () => {
     }
   };
 
+  const handleWhatsAppShare = (story: Story, currentSlideIndex: number) => {
+    try {
+      const currentContent = story.content[currentSlideIndex];
+      const shareText = `Check out this amazing story from JKKN NV School: ${story.title}\n\n${currentContent.overlayText || currentContent.text}\n\nVisit our school website to learn more!`;
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(whatsappUrl, '_blank');
+    } catch (error) {
+      console.error('Error sharing to WhatsApp:', error);
+    }
+  };
+
   return (
     <section className="py-24 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
       {/* Background Pattern */}
@@ -306,9 +305,9 @@ const EducationStorySection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex justify-center items-center"
+          className="flex justify-center items-start"
         >
-          <div className="flex space-x-6 overflow-x-auto pb-6 scrollbar-hide">
+          <div className="flex space-x-8 md:space-x-12 overflow-x-auto pb-6 scrollbar-hide">
             {stories.map((story, index) => (
               <motion.div
                 key={story.id}
@@ -318,30 +317,22 @@ const EducationStorySection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleStoryClick(story)}
-                className="cursor-pointer flex-shrink-0 px-1"
+                className="cursor-pointer flex-shrink-0"
               >
-                <div className="relative">
+                <div className="flex flex-col items-center">
                   {/* Story Ring */}
-                  <div className={`w-18 h-18 md:w-28 md:h-28 rounded-full bg-gradient-to-br ${story.gradient} p-1`}>
+                  <div className={`w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full bg-gradient-to-br ${story.gradient} p-1 mb-3`}>
                     <div className="w-full h-full rounded-full bg-white p-1">
                       <div className="w-full h-full rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                        <story.icon className="w-8 h-8 md:w-10 md:h-10 text-gray-600" />
+                        <story.icon className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 text-gray-600" />
                       </div>
                     </div>
                   </div>
                   
-                  {/* Category Badge */}
-                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
-                    <div className={`px-2 py-1 rounded-full text-[10px] font-medium text-white bg-gradient-to-r ${story.gradient} shadow-lg`}>
-                      {story.category}
-                    </div>
+                  {/* Story Label */}
+                  <div className="text-center max-w-[80px] md:max-w-[100px]">
+                    <h3 className="font-semibold text-gray-900 text-xs md:text-sm leading-tight">{story.title}</h3>
                   </div>
-                </div>
-                
-                {/* Story Label */}
-                <div className="text-center mt-4">
-                  <h3 className="font-semibold text-gray-900 text-xs md:text-sm">{story.title}</h3>
-                  <p className="text-gray-500 text-[10px] md:text-xs mt-0.5">{story.subtitle}</p>
                 </div>
               </motion.div>
             ))}
@@ -422,16 +413,13 @@ const EducationStorySection = () => {
 
                 {/* Story Actions */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div className="flex items-center space-x-4">
-                    <button className="flex items-center space-x-1.5 text-white">
-                      <Heart className="w-6 h-6" />
-                      <span className="text-[10px]">120</span>
-                    </button>
-                    <button className="flex items-center space-x-1.5 text-white">
-                      <MessageCircle className="w-6 h-6" />
-                      <span className="text-[10px]">45</span>
-                    </button>
-                  </div>
+                  <button 
+                    onClick={() => handleWhatsAppShare(selectedStory, currentSlide)}
+                    className="flex items-center space-x-2 text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full transition-colors"
+                  >
+                    <Share className="w-5 h-5" />
+                    <span className="text-sm font-medium">Share</span>
+                  </button>
                   
                   <button onClick={togglePlayPause} className="text-white">
                     {isPlaying ? (
