@@ -14,17 +14,17 @@ const HeroSection = () => {
   
 
       return (
-      <section className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 overflow-hidden pt-12 md:pt-16 lg:pt-20">
+      <section className="relative min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-orange-50 overflow-hidden pt-12 md:pt-16 lg:pt-20">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0">
           {/* Floating geometric shapes - Hidden on mobile for cleaner look */}
-          <div className="hidden md:block absolute top-20 left-10 w-16 h-16 lg:w-20 lg:h-20 bg-blue-200 rounded-full opacity-20"></div>
+          <div className="hidden md:block absolute top-20 left-10 w-16 h-16 lg:w-20 lg:h-20 bg-gradient-to-r from-orange-200 to-pink-200 rounded-full opacity-20"></div>
           <div className="hidden md:block absolute top-40 right-20 w-12 h-12 lg:w-16 lg:h-16 bg-purple-200 rounded-full opacity-30"></div>
           <div className="hidden lg:block absolute bottom-32 left-20 w-8 h-8 lg:w-12 lg:h-12 bg-pink-200 rounded-full opacity-25"></div>
           <div className="hidden lg:block absolute top-60 left-1/4 w-6 h-6 lg:w-8 lg:h-8 bg-yellow-200 rounded-full opacity-20"></div>
           
           {/* Decorative icons - Hidden on mobile */}
-          <div className="hidden lg:block absolute top-32 right-1/3 text-blue-300 opacity-30">
+          <div className="hidden lg:block absolute top-32 right-1/3 text-transparent bg-gradient-to-r from-orange-300 to-purple-300 bg-clip-text opacity-30">
             <BookOpen className="w-6 h-6 lg:w-8 lg:h-8" />
           </div>
           <div className="hidden md:block absolute bottom-40 right-10 text-purple-300 opacity-30">
@@ -63,9 +63,9 @@ const HeroSection = () => {
               >
                 Nattaiaja
                 <br />
-                <span className=" text-[60px] text-blue-600 relative">
+                <span className=" text-[60px] bg-gradient-to-r from-orange-600 to-purple-600 bg-clip-text text-transparent relative">
                   Vidhyalay
-                  <div className="absolute -bottom-1 md:-bottom-2 left-0 lg:left-0 w-16 md:w-20 lg:w-24 h-0.5 md:h-1 bg-orange-400 rounded-full mx-auto lg:mx-0"></div>
+                  <div className="absolute -bottom-1 md:-bottom-2 left-0 lg:left-0 w-16 md:w-20 lg:w-24 h-0.5 md:h-1 bg-gradient-to-r from-orange-400 to-purple-400 rounded-full mx-auto lg:mx-0"></div>
                 </span>
               </motion.h1>
 
@@ -121,7 +121,7 @@ const HeroSection = () => {
               {/* Main circular image container */}
               <div className="relative">
                 {/* Background decorative circle */}
-                <div className="absolute -inset-4 md:-inset-6 lg:-inset-8 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full opacity-50"></div>
+                <div className="absolute -inset-4 md:-inset-6 lg:-inset-8 bg-gradient-to-br from-orange-100 to-purple-100 rounded-full opacity-50"></div>
                 
                 {/* Main image circle */}
                 <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px] rounded-full overflow-hidden shadow-2xl">
@@ -144,7 +144,7 @@ const HeroSection = () => {
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -bottom-2 -left-2 md:-bottom-3 md:-left-4 lg:-bottom-4 lg:-left-6 w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 bg-blue-500 rounded-full flex items-center justify-center shadow-lg"
+                  className="absolute -bottom-2 -left-2 md:-bottom-3 md:-left-4 lg:-bottom-4 lg:-left-6 w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 bg-gradient-to-r from-orange-500 to-purple-500 rounded-full flex items-center justify-center shadow-lg"
                 >
                   <BookOpen className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
                 </motion.div>
