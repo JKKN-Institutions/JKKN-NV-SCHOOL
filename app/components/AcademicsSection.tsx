@@ -310,7 +310,217 @@ const AcademicsSection = () => {
           </motion.div>
         </AnimatePresence>
 
-        
+        {/* Action Cards Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12"
+        >
+          {/* Admission Card */}
+          <motion.div 
+            className="relative bg-gradient-to-br from-orange-400 to-amber-500 rounded-3xl overflow-hidden cursor-pointer group"
+            whileHover={{ 
+              scale: 1.03,
+              boxShadow: "0 25px 50px -12px rgba(251, 146, 60, 0.4)"
+            }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-row h-full min-h-[200px]">
+              {/* Content Section - Left Side */}
+              <div className="flex-1 p-4 sm:p-6 md:p-8 flex flex-col justify-center z-10 relative">
+                <motion.div 
+                  className="text-white/90 text-xs sm:text-sm font-semibold mb-2 uppercase tracking-wide"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  ADMISSION WITH SCHOLARSHIP
+                </motion.div>
+                <motion.h3 
+                  className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 leading-tight"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.8 }}
+                >
+                  OUR ADMISSION<br />PROCESS
+                </motion.h3>
+                <motion.a
+                  href="https://jkkn.in/admission-form"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-orange-600 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold shadow-lg relative overflow-hidden text-sm sm:text-base w-fit cursor-pointer"
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: "0 10px 25px rgba(0,0,0,0.2)" 
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 1 }}
+                >
+                  <motion.span
+                    className="absolute inset-0 bg-orange-50"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  <span className="relative z-10">APPLY NOW</span>
+                </motion.a>
+              </div>
+
+              {/* Image Section - Right Side */}
+              <div className="w-32 sm:w-40 md:w-48 lg:w-56 flex-shrink-0 relative">
+                <img
+                  src="/images/admisson/admission.png"
+                  alt="Child graduate with certificate"
+                  className="w-full h-full object-contain object-center transition-opacity duration-300"
+                />
+                {/* Subtle overlay to blend with card */}
+                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-orange-400/10 pointer-events-none" />
+              </div>
+            </div>
+
+            {/* Background Elements */}
+            <motion.div 
+              className="absolute right-0 bottom-0 w-32 h-32 opacity-10"
+              animate={{ 
+                rotate: [0, 360],
+                scale: [1, 1.1, 1] 
+              }}
+              transition={{ 
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              <div className="w-full h-full bg-white/10 rounded-full"></div>
+            </motion.div>
+
+            {/* Floating Dots */}
+            <motion.div
+              className="absolute top-4 left-4 w-2 h-2 bg-white/30 rounded-full"
+              animate={{
+                y: [0, -10, 0],
+                opacity: [0.3, 0.7, 0.3]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                delay: 0
+              }}
+            />
+          </motion.div>
+
+          {/* Chat Support Card */}
+          <motion.div 
+            className="relative bg-gradient-to-br from-green-500 to-emerald-600 rounded-3xl overflow-hidden cursor-pointer group"
+            whileHover={{ 
+              scale: 1.03,
+              boxShadow: "0 25px 50px -12px rgba(34, 197, 94, 0.4)"
+            }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="flex flex-row h-full min-h-[200px]">
+              {/* Content Section - Left Side */}
+              <div className="flex-1 p-4 sm:p-6 md:p-8 flex flex-col justify-center z-10 relative">
+                <motion.div 
+                  className="text-white/90 text-xs sm:text-sm font-semibold mb-2 uppercase tracking-wide"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  CHAT INSTANTLY
+                </motion.div>
+                <motion.h3 
+                  className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 leading-tight"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.8 }}
+                >
+                  GET AN EXPERT<br />ADVICE INSTANTLY
+                </motion.h3>
+                <motion.a
+                  href="https://wa.me/9965891999?text=Hello%2C%20I%20would%20like%20to%20get%20expert%20advice%20about%20JKKN%20NV%20School%20admission%20process."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white text-green-600 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold shadow-lg flex items-center gap-2 relative overflow-hidden text-sm sm:text-base w-fit cursor-pointer"
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: "0 10px 25px rgba(0,0,0,0.2)" 
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 1 }}
+                >
+                  <motion.span
+                    className="absolute inset-0 bg-green-50"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  <span className="relative z-10 flex items-center gap-2">
+                    <motion.svg 
+                      className="w-4 h-4 sm:w-5 sm:h-5" 
+                      fill="currentColor" 
+                      viewBox="0 0 24 24"
+                      animate={{ rotate: [0, 5, -5, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.515z"/>
+                    </motion.svg>
+                    CHAT NOW
+                  </span>
+                </motion.a>
+              </div>
+
+              {/* Image Section - Right Side */}
+              <div className="w-32 sm:w-40 md:w-48 lg:w-56 flex-shrink-0 relative">
+                <img
+                  src="/images/admisson/whatsapp.png"
+                  alt="Hand holding phone with WhatsApp"
+                  className="w-full h-full object-contain object-center transition-opacity duration-300"
+                />
+                {/* Subtle overlay to blend with card */}
+                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-green-500/10 pointer-events-none" />
+              </div>
+            </div>
+
+            {/* Background Elements */}
+            <motion.div
+              className="absolute inset-0 opacity-10"
+              style={{
+                backgroundImage: `radial-gradient(circle at 20% 80%, white 1px, transparent 1px),
+                                 radial-gradient(circle at 80% 20%, white 1px, transparent 1px)`,
+                backgroundSize: '20px 20px'
+              }}
+              animate={{
+                backgroundPosition: ['0px 0px', '20px 20px', '0px 0px']
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            />
+
+            {/* Floating Chat Bubbles */}
+            <motion.div
+              className="absolute top-6 left-6 w-3 h-3 bg-white/30 rounded-full"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.6, 0.3]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                delay: 0
+              }}
+            />
+          </motion.div>
+        </motion.div>
 
         {/* View Full Curriculum Button */}
         <motion.div
