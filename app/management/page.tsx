@@ -305,7 +305,7 @@ export default function SchoolManagementAndAdministration() {
       <Header />
       
       {/* Top Section with 1 Columns */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
+      <section className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Column - Animated Image */}
@@ -316,7 +316,7 @@ export default function SchoolManagementAndAdministration() {
               className="relative"
             >
               {/* Main Image Container */}
-              <div className="relative w-80 h-80 mx-auto rounded-[2.5rem] overflow-hidden">
+              <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 mx-auto rounded-[2.5rem] overflow-hidden">
                 <motion.div
                   animate={{
                     scale: [1, 1.05, 1],
@@ -410,7 +410,7 @@ export default function SchoolManagementAndAdministration() {
       </section>
 
       {/* Top Section with 2 Columns */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
+      <section className="pt-12 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
         
@@ -458,7 +458,7 @@ export default function SchoolManagementAndAdministration() {
               className="relative order-1 lg:order-2"
             >
               {/* Main Image Container */}
-              <div className="relative w-80 h-80 mx-auto rounded-[2.5rem] overflow-hidden">
+              <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 mx-auto rounded-[2.5rem] overflow-hidden">
                 <motion.div
                   animate={{
                     scale: [1, 1.05, 1],
