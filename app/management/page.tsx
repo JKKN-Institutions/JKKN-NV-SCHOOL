@@ -303,7 +303,7 @@ export default function SchoolManagementAndAdministration() {
       <style jsx>{customStyles}</style>
       
       <Header />
-      
+      <br/>
       {/* Top Section with 1 Columns */}
       <section className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
