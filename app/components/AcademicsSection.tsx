@@ -477,11 +477,11 @@ const AcademicsSection = () => {
               </div>
 
               {/* Image Section - Right Side */}
-              <div className="w-40 sm:w-48 md:w-56 lg:w-64 flex-shrink-0 relative">
+              <div className="w-48 sm:w-56 md:w-64 lg:w-72 flex-shrink-0 relative">
                 <img
                   src="/images/admisson/whatsapp.png"
                   alt="Hand holding phone with WhatsApp"
-                  className="w-full h-full object-contain object-center transition-opacity duration-300"
+                  className="w-full h-full object-contain object-bottom absolute bottom-0 transition-opacity duration-300"
                 />
                 {/* Subtle overlay to blend with card */}
                 <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-green-500/10 pointer-events-none" />
