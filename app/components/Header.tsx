@@ -148,7 +148,7 @@ const Header = () => {
             <img
               src="/images/nvlogo.png"
               alt="NV School Logo"
-              className="w-24 md:w-28 xl:w-32 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
+              className="w-28 md:w-32 xl:w-36 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
             />
           </motion.div>
 
@@ -341,12 +341,12 @@ const Header = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 xs:p-2.5 sm:p-3 md:p-3.5 rounded-full transition-all duration-300 hover:bg-gray-100 text-gray-700"
+              className="lg:hidden p-3 xs:p-3.5 sm:p-4 md:p-4 rounded-full transition-all duration-300 hover:bg-gray-100 text-gray-700"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8" />
+                <X className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9" />
               ) : (
-                <Menu className="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8" />
+                <Menu className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9" />
               )}
             </motion.button>
           </div>
