@@ -78,10 +78,10 @@ const ModernCardsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-8 sm:mb-12 lg:mb-16"
         >
-          <h4 className={`${typography.h2} bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4 sm:mb-6`}>
+          <h4 className="text-2xl sm:text-xl md:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4 sm:mb-6">
             What's Happening at NV School
           </h4>
-          <p className={`${typography.body1} text-gray-600 max-w-3xl mx-auto px-4 sm:px-0`}>
+          <p className="text-sm sm:text-sm md:text-base leading-relaxed text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
             Stay updated with the latest news, achievements, and events from our vibrant school community
           </p>
         </motion.div>
