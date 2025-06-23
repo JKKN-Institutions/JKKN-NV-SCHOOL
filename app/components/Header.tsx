@@ -148,7 +148,7 @@ const Header = () => {
             <img
               src="/images/nvlogo.png"
               alt="NV School Logo"
-              className="w-28 md:w-32 xl:w-36 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
+              className="w-28 md:w-32 xl:w-32 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
             />
           </motion.div>
 
@@ -168,7 +168,7 @@ const Header = () => {
                     transition={{ delay: index * 0.1, duration: 0.6 }}
                     whileHover={{ y: -2 }}
                     onClick={() => scrollToSection(item.href)}
-                    className={`flex items-center space-x-1 font-semibold text-base md:text-lg xl:text-xl transition-all duration-300 py-1.5 sm:py-2 px-1.5 sm:px-2 xl:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
+                    className={`flex items-center space-x-1 font-semibold text-base md:text-lg xl:text-base transition-all duration-300 py-1.5 sm:py-2 px-1.5 sm:px-2 xl:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
                   >
                     <span className="relative">
                       {item.name}
@@ -202,7 +202,7 @@ const Header = () => {
                               transition={{ duration: 0.3, delay: dropIndex * 0.05 }}
                               whileHover={{ x: 8, backgroundColor: '#f8fafc' }}
                               onClick={() => scrollToSection(dropdownItem.href)}
-                              className="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-base md:text-lg xl:text-xl text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
+                              className="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-base md:text-lg xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
                             >
                               {dropdownItem.name}
                             </motion.button>
@@ -233,7 +233,7 @@ const Header = () => {
                     transition={{ delay: index * 0.1, duration: 0.6 }}
                     whileHover={{ y: -2 }}
                     onClick={() => scrollToSection(item.href)}
-                    className={`flex items-center space-x-1 font-semibold text-lg lg:text-xl transition-all duration-300 py-2 px-2 lg:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
+                    className={`flex items-center space-x-1 font-semibold text-lg lg:text-lg transition-all duration-300 py-2 px-2 lg:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
                   >
                     <span className="relative">
                       {item.name}
@@ -267,7 +267,7 @@ const Header = () => {
                               transition={{ duration: 0.3, delay: dropIndex * 0.05 }}
                               whileHover={{ x: 8, backgroundColor: '#f8fafc' }}
                               onClick={() => scrollToSection(dropdownItem.href)}
-                              className="w-full text-left px-3 lg:px-4 py-2.5 text-lg lg:text-xl text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
+                              className="w-full text-left px-3 lg:px-4 py-2.5 text-lg lg:text-lg text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
                             >
                               {dropdownItem.name}
                             </motion.button>
@@ -287,7 +287,7 @@ const Header = () => {
               >
                 <motion.button
                   whileHover={{ y: -2 }}
-                  className={`flex items-center space-x-1 font-semibold text-lg lg:text-xl transition-all duration-300 py-2 px-2 lg:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
+                  className={`flex items-center space-x-1 font-semibold text-lg lg:text-lg transition-all duration-300 py-2 px-2 lg:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
                 >
                   <span className="relative">
                     More
@@ -318,7 +318,7 @@ const Header = () => {
                             transition={{ duration: 0.3, delay: index * 0.05 }}
                             whileHover={{ x: 8, backgroundColor: '#f8fafc' }}
                             onClick={() => scrollToSection(item.href)}
-                            className="w-full text-left px-3 lg:px-4 py-2.5 text-lg lg:text-xl text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
+                            className="w-full text-left px-3 lg:px-4 py-2.5 text-lg lg:text-lg text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
                           >
                             {item.name}
                           </motion.button>
