@@ -131,7 +131,7 @@ const Header = () => {
       transition={{ duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled 
-          ? 'bg-white backdrop-blur-xl shadow-2xl border-b border-gray-100' 
+          ? 'bg-white backdrop-blur-xl shadow-2xl' 
           : 'bg-white'
       }`}
     >
@@ -191,7 +191,7 @@ const Header = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 15, scale: 0.95 }}
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 sm:mt-3 w-56 sm:w-64 xl:w-72 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-100 py-3 sm:py-4 z-50"
+                        className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 sm:mt-3 w-56 sm:w-64 xl:w-72 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl py-3 sm:py-4 z-50"
                       >
                         <div className="px-2">
                           {item.dropdown.map((dropdownItem, dropIndex) => (
@@ -256,7 +256,7 @@ const Header = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 15, scale: 0.95 }}
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-60 lg:w-64 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-100 py-3 z-50"
+                        className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-60 lg:w-64 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl py-3 z-50"
                       >
                         <div className="px-2">
                           {item.dropdown.map((dropdownItem, dropIndex) => (
@@ -307,7 +307,7 @@ const Header = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 15, scale: 0.95 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute top-full right-0 mt-2 w-56 lg:w-60 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-100 py-3 z-50"
+                      className="absolute top-full right-0 mt-2 w-56 lg:w-60 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl py-3 z-50"
                     >
                       <div className="px-2">
                         {menuItems.slice(5).map((item, index) => (
@@ -361,7 +361,7 @@ const Header = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-white/98 backdrop-blur-xl border-t border-gray-100 shadow-2xl max-h-[calc(100vh-3.5rem)] xs:max-h-[calc(100vh-4rem)] sm:max-h-[calc(100vh-4.5rem)] md:max-h-[calc(100vh-5rem)] lg:max-h-[calc(100vh-6rem)] overflow-y-auto"
+            className="lg:hidden bg-white/98 backdrop-blur-xl shadow-2xl max-h-[calc(100vh-3.5rem)] xs:max-h-[calc(100vh-4rem)] sm:max-h-[calc(100vh-4.5rem)] md:max-h-[calc(100vh-5rem)] lg:max-h-[calc(100vh-6rem)] overflow-y-auto"
           >
             <div className="px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-3 xs:py-4 sm:py-6 space-y-1">
               {menuItems.map((item, index) => (
@@ -370,7 +370,7 @@ const Header = () => {
                   initial={{ opacity: 0, x: -50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
-                  className="border-b border-gray-100 last:border-b-0"
+                  className="last:border-b-0"
                 >
                   <button
                     onClick={() => {
