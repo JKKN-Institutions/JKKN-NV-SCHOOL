@@ -251,7 +251,7 @@ const AcademicsSection = () => {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   className="group h-full"
                 >
-                  <div className="bg-white/80 backdrop-blur-sm border border-white/50 rounded-2xl p-4 md:p-6 h-full hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer flex flex-col"
+                  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 md:p-6 h-full hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer flex flex-col"
                        onClick={() => setActiveSubject(activeSubject === subject.name ? null : subject.name)}>
                     
                     {/* Icon */}

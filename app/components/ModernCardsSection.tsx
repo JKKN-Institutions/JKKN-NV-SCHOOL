@@ -197,9 +197,6 @@ const ModernCardsSection = () => {
                     </h3>
                   </div>
                 </div>
-
-                {/* Hover Border */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-white/0 group-hover:border-white/30 transition-all duration-300" />
               </motion.div>
             ))}
           </motion.div>
@@ -314,9 +311,6 @@ const ModernCardsSection = () => {
                     </h3>
                   </div>
                 </div>
-
-                {/* Hover Border */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-white/0 group-hover:border-white/30 transition-all duration-300" />
               </motion.div>
             ))}
           </motion.div>
