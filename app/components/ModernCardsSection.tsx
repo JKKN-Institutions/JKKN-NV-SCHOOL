@@ -39,7 +39,7 @@ const ModernCardsSection = () => {
 
   const scrollLeft = () => {
     if (scrollRef.current) {
-      const cardWidth = 208; // w-52 = 208px
+      const cardWidth = 256; // w-64 = 256px (increased from 208px)
       const gap = 16; // gap-4 = 16px
       const scrollAmount = cardWidth + gap;
       
@@ -52,7 +52,7 @@ const ModernCardsSection = () => {
 
   const scrollRight = () => {
     if (scrollRef.current) {
-      const cardWidth = 208; // w-52 = 208px  
+      const cardWidth = 256; // w-64 = 256px (increased from 208px)
       const gap = 16; // gap-4 = 16px
       const scrollAmount = cardWidth + gap;
       
@@ -136,7 +136,7 @@ const ModernCardsSection = () => {
                   transition: { duration: 0.3, ease: "easeOut" }
                 }}
                 onClick={() => handleCardClick(card.link)}
-                className="group relative flex-shrink-0 w-52 h-56 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300 snap-start"
+                className="group relative flex-shrink-0 w-64 h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300 snap-start"
               >
                 {/* Background Image */}
                 <div className="absolute inset-0">
@@ -169,9 +169,9 @@ const ModernCardsSection = () => {
                     <motion.button
                       whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-14 h-14 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
+                      className="w-16 h-16 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
                     >
-                      <Eye className="w-5 h-5 text-gray-800" />
+                      <Eye className="w-6 h-6 text-gray-800" />
                     </motion.button>
                     
                     <motion.span
@@ -182,7 +182,7 @@ const ModernCardsSection = () => {
                         scale: 1,
                         transition: { duration: 0.4, delay: 0.25, ease: "easeOut" }
                       }}
-                      className="text-white font-semibold text-xs bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/40 hover:bg-black/70 hover:border-white/60 transition-all duration-300"
+                      className="text-white font-semibold text-sm bg-black/60 backdrop-blur-sm px-4 py-2 rounded-full border border-white/40 hover:bg-black/70 hover:border-white/60 transition-all duration-300"
                     >
                       View
                     </motion.span>
@@ -190,9 +190,9 @@ const ModernCardsSection = () => {
                 </motion.div>
 
                 {/* Content */}
-                <div className="absolute inset-0 flex items-end p-4">
+                <div className="absolute inset-0 flex items-end p-5">
                   <div className="text-white">
-                    <h3 className="text-lg font-bold leading-tight mb-2 group-hover:text-white transition-colors">
+                    <h3 className="text-xl font-bold leading-tight mb-2 group-hover:text-white transition-colors">
                       {card.title}
                     </h3>
                   </div>
