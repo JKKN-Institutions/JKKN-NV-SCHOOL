@@ -308,7 +308,6 @@ export default function SchoolManagementAndAdministration() {
       <section className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Animated Image */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -348,7 +347,7 @@ export default function SchoolManagementAndAdministration() {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="absolute top-10 left-10 w-16 h-16 bg-white/20 rounded-full backdrop-blur-sm"
+                  className="absolute top-6 left-6 w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16 bg-white/20 rounded-full backdrop-blur-sm"
                 ></motion.div>
                 <motion.div
                   animate={{ 
@@ -361,16 +360,11 @@ export default function SchoolManagementAndAdministration() {
                     ease: "easeInOut",
                     delay: 1
                   }}
-                  className="absolute bottom-10 right-10 w-12 h-12 bg-white/20 rounded-full backdrop-blur-sm"
+                  className="absolute bottom-6 right-6 w-6 h-6 sm:w-8 sm:h-8 lg:w-12 lg:h-12 bg-white/20 rounded-full backdrop-blur-sm"
                 ></motion.div>
               </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute -top-6 -left-6 w-24 h-24 border-t-4 border-l-4 border-indigo-200 rounded-tl-3xl"></div>
-              <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b-4 border-r-4 border-indigo-200 rounded-br-3xl"></div>
             </motion.div>
 
-            {/* Right Column - Content */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -414,7 +408,6 @@ export default function SchoolManagementAndAdministration() {
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
         
-            {/* Right Column - Content */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -450,7 +443,6 @@ export default function SchoolManagementAndAdministration() {
               </div>
             </motion.div>
 
-            {/* Left Column - Animated Image */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -490,7 +482,7 @@ export default function SchoolManagementAndAdministration() {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="absolute top-10 left-10 w-16 h-16 bg-white/20 rounded-full backdrop-blur-sm"
+                  className="absolute top-6 left-6 w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16 bg-white/20 rounded-full backdrop-blur-sm"
                 ></motion.div>
                 <motion.div
                   animate={{
@@ -503,13 +495,9 @@ export default function SchoolManagementAndAdministration() {
                     ease: "easeInOut",
                     delay: 1
                   }}
-                  className="absolute bottom-10 right-10 w-12 h-12 bg-white/20 rounded-full backdrop-blur-sm"
+                  className="absolute bottom-6 right-6 w-6 h-6 sm:w-8 sm:h-8 lg:w-12 lg:h-12 bg-white/20 rounded-full backdrop-blur-sm"
                 ></motion.div>
               </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute -top-6 -left-6 w-24 h-24 border-t-4 border-l-4 border-indigo-200 rounded-tl-3xl"></div>
-              <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b-4 border-r-4 border-indigo-200 rounded-br-3xl"></div>
             </motion.div>
           </div>
         </div>
