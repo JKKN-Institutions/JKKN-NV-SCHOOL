@@ -167,10 +167,10 @@ const AcademicsSection = () => {
             <GraduationCap className="w-4 h-4" />
             Academic Excellence
           </div>
-          <h2 className={`${typography.h2} text-gray-900 mb-6`}>
+          <h2 className="text-2xl sm:text-xl md:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4 sm:mb-6">
             Our <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Curriculum</span>
           </h2>
-          <p className={`${typography.body1} text-gray-600 max-w-3xl mx-auto`}>
+          <p className="text-sm sm:text-sm md:text-base leading-relaxed text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
             Comprehensive education programs designed to nurture intellectual growth, 
             critical thinking, and lifelong learning at every stage of development.
           </p>
