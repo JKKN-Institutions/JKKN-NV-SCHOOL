@@ -371,7 +371,7 @@ const AcademicsSection = () => {
               </div>
 
               {/* Image Section - Right Side */}
-              <div className="w-32 sm:w-40 md:w-48 lg:w-56 flex-shrink-0 relative">
+              <div className="w-40 sm:w-48 md:w-56 lg:w-64 flex-shrink-0 relative">
                 <img
                   src="/images/admisson/admission.png"
                   alt="Child graduate with certificate"
@@ -477,7 +477,7 @@ const AcademicsSection = () => {
               </div>
 
               {/* Image Section - Right Side */}
-              <div className="w-32 sm:w-40 md:w-48 lg:w-56 flex-shrink-0 relative">
+              <div className="w-40 sm:w-48 md:w-56 lg:w-64 flex-shrink-0 relative">
                 <img
                   src="/images/admisson/whatsapp.png"
                   alt="Hand holding phone with WhatsApp"
