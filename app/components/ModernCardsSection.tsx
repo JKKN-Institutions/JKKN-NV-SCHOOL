@@ -68,53 +68,66 @@ const ModernCardsSection = () => {
   };
 
   return (
-    <section id="school-news" className="py-8 md:py-12 xl:py-16 bg-gray-100">
-      <div className="max-w-7xl mx-auto px-4 md:px-10 xl:px-20">
+    <section id="school-news" className="py-20 bg-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
+          className="text-center mb-16"
         >
-          <h4 className="text-3xl md:text-4xl xl:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+          <h4 className={`${typography.h2} bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6`}>
             What's Happening at NV School
           </h4>
-          <p className="text-sm md:text-base xl:text-base text-gray-600 max-w-3xl mx-auto">
+          <p className={`${typography.body1} text-gray-600 max-w-3xl mx-auto`}>
             Stay updated with the latest news, achievements, and events from our vibrant school community
           </p>
         </motion.div>
 
-        {/* Mobile Scroll Buttons - Only visible on mobile */}
+        {/* Mobile Scroll Buttons - Only visible on mobile (Top positioned) */}
         <div className="md:hidden flex justify-end gap-2 mb-4">
+          {/* Left Scroll Button */}
           <button
             onClick={scrollLeft}
-            className="w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-200"
+            className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-200"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-5 h-5 text-gray-700" />
           </button>
 
+          {/* Right Scroll Button */}
           <button
             onClick={scrollRight}
-            className="w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-200"
+            className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-200"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-5 h-5 text-gray-700" />
           </button>
         </div>
 
-        {/* Cards Container */}
+        {/* Cards Container with Navigation */}
         <div className="relative">
-          {/* Mobile: Horizontal scroll */}
+
+          {/* Cards Grid/Scroll Container */}
           <motion.div
             ref={scrollRef}
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
-            className="md:hidden overflow-x-auto scroll-smooth flex gap-4 pb-4 px-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory"
+            className="
+              /* Mobile: Horizontal scroll */
+              md:hidden overflow-x-auto scroll-smooth flex gap-4 pb-4 px-4
+              /* Hide scrollbar but keep functionality */
+              scrollbar-hide
+              [&::-webkit-scrollbar]:hidden
+              [-ms-overflow-style:none]
+              [scrollbar-width:none]
+              /* Snap scrolling for better mobile experience */
+              snap-x snap-mandatory
+            "
           >
             {cardData.map((card, index) => (
               <motion.div
@@ -163,11 +176,12 @@ const ModernCardsSection = () => {
                     <motion.button
                       whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-12 h-12 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
+                      className="w-14 h-14 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
                     >
                       <Eye className="w-5 h-5 text-gray-800" />
                     </motion.button>
                     
+                    {/* Animated View Text */}
                     <motion.span
                       initial={{ opacity: 0, y: 15, scale: 0.8 }}
                       animate={{ 
@@ -184,27 +198,27 @@ const ModernCardsSection = () => {
                 </motion.div>
 
                 {/* Content */}
-                <div className="relative z-20 p-6 h-full flex flex-col justify-end">
-                  <motion.h3
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                    className="text-white font-bold text-lg leading-tight"
-                  >
-                    {card.title}
-                  </motion.h3>
+                <div className="absolute inset-0 flex items-end p-4">
+                  <div className="text-white">
+                    <h3 className="text-lg font-bold leading-tight mb-2 group-hover:text-white transition-colors">
+                      {card.title}
+                    </h3>
+                  </div>
                 </div>
+
+                {/* Hover Effect Border */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-white/0 group-hover:border-white/30 transition-all duration-300" />
               </motion.div>
             ))}
           </motion.div>
 
-          {/* Tablet and Desktop: Grid Layout */}
+          {/* Desktop Grid - Hidden on mobile */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
-            className="hidden md:grid md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8"
+            className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {cardData.map((card, index) => (
               <motion.div
@@ -213,19 +227,20 @@ const ModernCardsSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ 
-                  scale: 1.05, 
-                  y: -10, 
+                  scale: 1.08, 
+                  y: -15, 
+                  zIndex: 20,
                   transition: { duration: 0.3, ease: "easeOut" }
                 }}
                 onClick={() => handleCardClick(card.link)}
-                className="group relative h-64 xl:h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300"
+                className="group relative w-full h-64 rounded-2xl overflow-hidden cursor-pointer hover:z-20 hover:shadow-2xl transition-shadow duration-300"
               >
                 {/* Background Image */}
                 <div className="absolute inset-0">
                   <img 
                     src={card.image} 
                     alt={card.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-115"
                   />
                 </div>
 
@@ -253,11 +268,12 @@ const ModernCardsSection = () => {
                     <motion.button
                       whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-16 h-16 xl:w-20 xl:h-20 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
+                      className="w-16 h-16 bg-white/95 backdrop-blur-lg rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/60 hover:border-white/80"
                     >
-                      <Eye className="w-6 h-6 xl:w-8 xl:h-8 text-gray-800" />
+                      <Eye className="w-6 h-6 text-gray-800" />
                     </motion.button>
                     
+                    {/* Animated View Text */}
                     <motion.span
                       initial={{ opacity: 0, y: 15, scale: 0.8 }}
                       animate={{ 
@@ -266,7 +282,7 @@ const ModernCardsSection = () => {
                         scale: 1,
                         transition: { duration: 0.4, delay: 0.25, ease: "easeOut" }
                       }}
-                      className="text-white font-semibold text-sm xl:text-base bg-black/60 backdrop-blur-sm px-4 py-2 rounded-full border border-white/40 hover:bg-black/70 hover:border-white/60 transition-all duration-300"
+                      className="text-white font-semibold text-sm bg-black/60 backdrop-blur-sm px-4 py-2 rounded-full border border-white/40 hover:bg-black/70 hover:border-white/60 transition-all duration-300"
                     >
                       View
                     </motion.span>
@@ -274,16 +290,16 @@ const ModernCardsSection = () => {
                 </motion.div>
 
                 {/* Content */}
-                <div className="relative z-20 p-6 h-full flex flex-col justify-end">
-                  <motion.h3
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                    className="text-white font-bold text-xl xl:text-2xl leading-tight"
-                  >
-                    {card.title}
-                  </motion.h3>
+                <div className="absolute inset-0 flex items-end p-6">
+                  <div className="text-white">
+                    <h3 className="text-xl font-bold leading-tight mb-2 group-hover:text-white transition-colors">
+                      {card.title}
+                    </h3>
+                  </div>
                 </div>
+
+                {/* Hover Effect Border */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-white/0 group-hover:border-white/30 transition-all duration-300" />
               </motion.div>
             ))}
           </motion.div>
