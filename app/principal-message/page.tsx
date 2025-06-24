@@ -408,7 +408,7 @@ export default function PrincipalMessage() {
               Thank you for being a part of the Nattraja Vidhyalya family. Together, let us inspire and empower our students to achieve greatness.
               </p>
 
-              <div className="border-t border-gray-200 pt-6">
+              <div className="pt-6">
                 <p className="text-base font-semibold text-gray-800 mb-2">With warm regards,</p>
                 <p className="text-lg font-bold text-blue-600">M Koshi Priya <small>M.A (Eng)., M.A (His)., Diploma in M.T.T., B.Ed., TESOL</small></p>
                 <p className="text-sm text-gray-600">Principal</p>
