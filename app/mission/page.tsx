@@ -355,7 +355,7 @@ export default function MissionAndCoreValues() {
                   </defs>
                 </svg>
               </div>
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl -z-10"></div>
+              {/* <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl -z-10"></div> */}
             </motion.div>
 
             {/* Right Column - Content */}
@@ -377,14 +377,14 @@ export default function MissionAndCoreValues() {
 
               <div className="space-y-4">
                 <h2 className="text-lg md:text-xl font-bold text-gray-800">What We Stand For</h2>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {missionPoints.slice(0, 2).map((point, index) => (
                     <div key={point.title} className="bg-white rounded-xl p-4 shadow-md">
                       <div className={`w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br ${point.color} flex items-center justify-center mb-3`}>
                         {React.cloneElement(point.icon, { className: "w-5 h-5 md:w-6 md:h-6 text-white" })}
                       </div>
-                      <h3 className="font-semibold text-gray-800 mb-1 text-xs md:text-sm">{point.title}</h3>
-                      <p className="text-[10px] md:text-xs text-gray-600">{point.description}</p>
+                      <h3 className="font-semibold text-gray-800 mb-1 text-sm md:text-base">{point.title}</h3>
+                      <p className="text-xs md:text-sm text-gray-600">{point.description}</p>
                     </div>
                   ))}
                 </div>
@@ -417,20 +417,20 @@ export default function MissionAndCoreValues() {
 
               <div className="space-y-4">
                 <h2 className="text-lg md:text-xl font-bold text-gray-800">Looking Forward</h2>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-white rounded-xl p-4 shadow-md">
                     <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center mb-3">
                       <Globe className="w-5 h-5 md:w-6 md:h-6 text-white" />
                     </div>
-                    <h3 className="font-semibold text-gray-800 mb-1 text-xs md:text-sm">Global Impact</h3>
-                    <p className="text-[10px] md:text-xs text-gray-600">Creating leaders who will shape the future of our world.</p>
+                    <h3 className="font-semibold text-gray-800 mb-1 text-sm md:text-base">Global Impact</h3>
+                    <p className="text-xs md:text-sm text-gray-600">Creating leaders who will shape the future of our world.</p>
                   </div>
                   <div className="bg-white rounded-xl p-4 shadow-md">
                     <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center mb-3">
                       <Lightbulb className="w-5 h-5 md:w-6 md:h-6 text-white" />
                     </div>
-                    <h3 className="font-semibold text-gray-800 mb-1 text-xs md:text-sm">Innovation</h3>
-                    <p className="text-[10px] md:text-xs text-gray-600">Fostering creativity and forward-thinking solutions.</p>
+                    <h3 className="font-semibold text-gray-800 mb-1 text-sm md:text-base">Innovation</h3>
+                    <p className="text-xs md:text-sm text-gray-600">Fostering creativity and forward-thinking solutions.</p>
                   </div>
                 </div>
               </div>
@@ -621,7 +621,7 @@ export default function MissionAndCoreValues() {
                   </defs>
                 </svg>
               </div>
-              <div className="absolute -bottom-6 -right-6 w-24 h-24 md:w-32 md:h-32 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl -z-10"></div>
+              {/* <div className="absolute -bottom-6 -right-6 w-24 h-24 md:w-32 md:h-32 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl -z-10"></div> */}
             </motion.div>
           </div>
         </div>
