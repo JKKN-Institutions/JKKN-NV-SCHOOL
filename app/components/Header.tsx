@@ -360,17 +360,14 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-white/98 backdrop-blur-xl shadow-2xl max-h-[calc(100vh-3.5rem)] xs:max-h-[calc(100vh-4rem)] sm:max-h-[calc(100vh-4.5rem)] md:max-h-[calc(100vh-5rem)] lg:max-h-[calc(100vh-6rem)] overflow-y-auto"
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto"
           >
-            <div className="px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-3 xs:py-4 sm:py-6 space-y-1">
+            <div className="px-4 py-4 space-y-1">
               {menuItems.map((item, index) => (
-                <motion.div
+                <div
                   key={item.name}
-                  initial={{ opacity: 0, x: -50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  className="last:border-b-0"
+                  className="border-b border-gray-50 last:border-b-0"
                 >
                   <button
                     onClick={() => {
@@ -380,12 +377,12 @@ const Header = () => {
                         scrollToSection(item.href);
                       }
                     }}
-                    className="w-full text-left py-2.5 xs:py-3 sm:py-4 px-3 xs:px-4 sm:px-6 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-200 font-semibold text-base md:text-lg flex justify-between items-center"
+                    className="w-full text-left py-3 px-2 text-gray-800 hover:text-blue-600 hover:bg-gray-50 transition-colors duration-200 font-medium text-base flex justify-between items-center rounded-lg"
                   >
                     {item.name}
                     {item.dropdown && (
                       <ChevronDown 
-                        className={`w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 transition-transform duration-300 ${
+                        className={`w-4 h-4 transition-transform duration-200 text-gray-500 ${
                           activeMobileDropdown === item.name ? 'rotate-180' : ''
                         }`} 
                       />
@@ -394,29 +391,27 @@ const Header = () => {
                   <AnimatePresence>
                     {item.dropdown && activeMobileDropdown === item.name && (
                       <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="pb-2 pl-4 xs:pl-6 sm:pl-8"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="bg-gray-50 rounded-lg mb-2"
                       >
-                        {item.dropdown.map((dropdownItem, dropIndex) => (
-                          <motion.button
-                            key={dropdownItem.name}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.3, delay: dropIndex * 0.05 }}
-                            whileHover={{ x: 8 }}
-                            onClick={() => scrollToSection(dropdownItem.href)}
-                            className="w-full text-left py-2 px-3 xs:px-4 text-base md:text-lg text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-200 font-medium"
-                          >
-                            {dropdownItem.name}
-                          </motion.button>
-                        ))}
+                        <div className="py-2 pl-4 space-y-1">
+                          {item.dropdown.map((dropdownItem) => (
+                            <button
+                              key={dropdownItem.name}
+                              onClick={() => scrollToSection(dropdownItem.href)}
+                              className="w-full text-left py-2 px-3 text-sm text-gray-600 hover:text-blue-600 hover:bg-white transition-colors duration-150 rounded font-normal"
+                            >
+                              {dropdownItem.name}
+                            </button>
+                          ))}
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </motion.div>
+                </div>
               ))}
             </div>
           </motion.div>
