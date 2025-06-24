@@ -263,7 +263,7 @@ export default function PrincipalMessage() {
                 <button className="bg-white text-blue-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-50 transform hover:scale-105 transition-all duration-300 shadow-lg">
                   Meet Our Team
                 </button>
-                <button className="text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300">
+                <button className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300">
                   Schedule a Visit
                 </button>
               </motion.div>
