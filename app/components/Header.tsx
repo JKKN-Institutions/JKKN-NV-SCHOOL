@@ -361,13 +361,12 @@ const Header = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto"
+            className="lg:hidden bg-white shadow-lg max-h-[80vh] overflow-y-auto"
           >
             <div className="px-4 py-4 space-y-1">
               {menuItems.map((item, index) => (
                 <div
                   key={item.name}
-                  className="border-b border-gray-50 last:border-b-0"
                 >
                   <button
                     onClick={() => {
