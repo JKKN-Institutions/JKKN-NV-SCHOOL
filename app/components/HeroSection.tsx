@@ -86,13 +86,16 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 0.7 }}
               className="flex flex-row gap-3 md:gap-4 pt-2 md:pt-4  lg:justify-start pr-4 md:pl-0 lg:px-0"
             >
-              <motion.button
+              <motion.a
+                href="https://jkkn.in/admission-form"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-32 h-9 md:w-40 md:h-10 lg:w-48 lg:h-12 bg-gradient-to-r from-orange-400 to-yellow-400 text-white rounded-full font-semibold text-[14px] lg:text-[16px] shadow-lg hover:shadow-xl transition-all duration-300"
+                className="w-32 h-9 md:w-40 md:h-10 lg:w-48 lg:h-12 bg-gradient-to-r from-orange-400 to-yellow-400 text-white rounded-full font-semibold text-[14px] lg:text-[16px] shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center"
               >
                 Apply Now
-              </motion.button>
+              </motion.a>
               
               <motion.button
                 whileHover={{ scale: 1.05 }}
