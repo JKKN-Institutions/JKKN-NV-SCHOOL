@@ -235,7 +235,7 @@ export default function PrincipalMessage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="bg-white/20 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/30"
+                className="bg-white/20 backdrop-blur-md rounded-2xl p-4 sm:p-6"
               >
                 <div className="flex items-center mb-3 sm:mb-4">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/30 rounded-full flex items-center justify-center mr-3 sm:mr-4">
@@ -263,7 +263,7 @@ export default function PrincipalMessage() {
                 <button className="bg-white text-blue-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-blue-50 transform hover:scale-105 transition-all duration-300 shadow-lg">
                   Meet Our Team
                 </button>
-                <button className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300">
+                <button className="text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-xs sm:text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300">
                   Schedule a Visit
                 </button>
               </motion.div>
