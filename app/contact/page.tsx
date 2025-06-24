@@ -43,15 +43,16 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold text-green-900">Admissions Open</h2>
               <p className="text-lg text-gray-600">Academic Year 2025 - 2026</p>
               <div className="pt-4">
-                <div 
-                  role="button"
-                  tabIndex={0}
-                  className="group relative bg-gradient-to-r from-green-600 to-green-700 text-white font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                <a
+                  href="https://jkkn.in/admission-form"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative inline-block bg-gradient-to-r from-green-600 to-green-700 text-white font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
                   suppressHydrationWarning
                 >
                   <span className="relative z-10">Apply Now</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-green-700 to-green-800 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
+                </a>
               </div>
               <p className="text-xs text-gray-500 mt-4">Limited seats available for the upcoming academic year</p>
             </div>
