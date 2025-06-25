@@ -29,7 +29,7 @@ const academicLevels = [
   {
     id: 'elementary' as AcademicLevel,
     title: 'Elementary',
-    grade: 'Grades K-5',
+    grade: 'Grades 1-5',
     description: 'Foundation learning with creative exploration',
     color: 'from-pink-400 to-red-400',
     textColor: 'text-pink-600',
