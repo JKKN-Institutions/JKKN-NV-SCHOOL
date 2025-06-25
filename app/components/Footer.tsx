@@ -84,14 +84,14 @@ const Footer = () => {
   };
 
   const quickLinks = [
-    { name: 'About Us', href: '#about' },
-    { name: 'Academics', href: '#academics' },
-    { name: 'Admissions', href: '#admissions' },
-    { name: 'Faculty', href: '#faculty' },
-    { name: 'Student Life', href: '#student-life' },
-    { name: 'Events', href: '#events' },
-    { name: 'Contact', href: '#contact' },
-    { name: 'Blog', href: '#blog' }
+    { name: 'About Us', href: '/our-trust' },
+    { name: 'Academics', href: '/curriculum' },
+    { name: 'Admissions', href: '/contact' },
+    { name: 'Faculty', href: '/management' },
+    { name: 'Student Life', href: '/why-jkkn' },
+    { name: 'Events', href: '/events' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'Gallery', href: '/gallery' }
   ];
 
   const academicLinks = [
@@ -172,7 +172,7 @@ const Footer = () => {
       {/* Main Footer Content */}
       <div className="relative py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {/* School Info */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -190,7 +190,7 @@ const Footer = () => {
               
               <div className="space-y-3">
                 <div className="flex items-center space-x-3 text-gray-800">
-                  <MapPin className="w-10 h-10 text-blue-600" />
+                  <MapPin className="w-8 h-8 text-blue-600" />
                   <span>Nattraja Vidhyalya,Thiruvalluvar Nagar,
                     Kumarapalayam, Namakkal District,
                     <br />Tamil Nadu – 638183.</span>
@@ -206,34 +206,11 @@ const Footer = () => {
               </div>
             </motion.div>
 
-            {/* Quick Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <h4 className="text-xl font-semibold mb-6">Quick Links</h4>
-              <ul className="space-y-3">
-                {quickLinks.map((link) => (
-                  <li key={link.name}>
-                    <motion.a
-                      href={link.href}
-                      whileHover={{ x: 5 }}
-                      className="text-gray-800 hover:text-black transition-colors duration-200 block"
-                    >
-                      {link.name}
-                    </motion.a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-
             {/* Academic Partners */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
             >
               <h4 className="text-xl font-semibold mb-6">Our Institution</h4>
@@ -256,7 +233,7 @@ const Footer = () => {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
               <h4 className="text-xl font-semibold mb-6">Find Us</h4>
