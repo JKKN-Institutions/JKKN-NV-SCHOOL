@@ -314,7 +314,7 @@ export default function SchoolHistoryAndVision() {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="grid grid-cols-2 gap-4"
               >
-                <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6 border border-white/30">
+                <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6">
                   <div className="flex items-center mb-2">
                     <Clock className="w-6 h-6 text-white mr-2" />
                     <span className="text-white/80 text-sm font-medium">Established</span>
@@ -323,7 +323,7 @@ export default function SchoolHistoryAndVision() {
                   <div className="text-white/70 text-sm">55+ Years</div>
                 </div>
                 
-                <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6 border border-white/30">
+                <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6">
                   <div className="flex items-center mb-2">
                     <Users className="w-6 h-6 text-white mr-2" />
                     <span className="text-white/80 text-sm font-medium">Institutions</span>
@@ -363,7 +363,7 @@ export default function SchoolHistoryAndVision() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                    className="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30"
+                    className="bg-white/20 backdrop-blur-md rounded-xl p-4"
                   >
                     <div className="text-white mb-2">{institution.icon}</div>
                     <h3 className="text-white font-semibold mb-1">{institution.title}</h3>
@@ -556,7 +556,7 @@ export default function SchoolHistoryAndVision() {
                   <div className={`w-full md:w-5/12 ${
                     index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
                   }`}>
-                    <div className="bg-white rounded-2xl p-4 md:p-6 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300">
+                    <div className="bg-white rounded-2xl p-4 md:p-6 shadow-xl hover:shadow-2xl transition-all duration-300">
                       <div className="flex items-center mb-4">
                         <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white mr-3 md:mr-4">
                           {milestone.icon}
