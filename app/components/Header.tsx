@@ -58,7 +58,7 @@ const Header = () => {
   };
 
   const menuItems = [
-    { name: 'Home', href: '#home' },
+    // { name: 'Home', href: '#home' },
     { 
       name: 'About Us', 
       href: '#about',
