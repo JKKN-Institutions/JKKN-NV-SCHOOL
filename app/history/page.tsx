@@ -343,7 +343,10 @@ export default function SchoolHistoryAndVision() {
                 <button className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-sm hover:bg-blue-50 transform hover:scale-105 transition-all duration-300 shadow-lg">
                   Explore Our Journey
                 </button>
-                <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300">
+                <button 
+                  onClick={() => document.getElementById('our-institutions')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-sm hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300"
+                >
                   View Institutions
                 </button>
               </motion.div>
@@ -439,7 +442,7 @@ export default function SchoolHistoryAndVision() {
       </section>
 
       {/* Institutions Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="our-institutions" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
