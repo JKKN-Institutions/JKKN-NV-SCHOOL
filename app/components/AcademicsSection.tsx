@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { typography, spacing, grid } from '../styles/typography';
 
-type AcademicLevel = 'elementary' | 'middle' | 'high';
+type AcademicLevel = 'elementary' | 'middle';
 
 interface Subject {
   name: string;
@@ -38,20 +38,11 @@ const academicLevels = [
   {
     id: 'middle' as AcademicLevel,
     title: 'Middle School',
-    grade: 'Grades 6-8',
+    grade: 'Grades 6-10',
     description: 'Critical thinking and skill development',
     color: 'from-blue-400 to-indigo-400',
     textColor: 'text-blue-600',
     bgColor: 'bg-blue-50'
-  },
-  {
-    id: 'high' as AcademicLevel,
-    title: 'High School',
-    grade: 'Grades 9-12',
-    description: 'Advanced preparation for college and careers',
-    color: 'from-purple-400 to-pink-400',
-    textColor: 'text-purple-600',
-    bgColor: 'bg-purple-50'
   }
 ];
 
@@ -114,36 +105,6 @@ const subjects: Record<AcademicLevel, Subject[]> = {
       icon: MapPin,
       duration: '85 min/day',
       highlights: ['World History', 'Geography', 'Current Events']
-    }
-  ],
-  high: [
-    {
-      name: 'Advanced English',
-      description: 'College-level writing, critical analysis, and literature',
-      icon: BookOpen,
-      duration: '90 min/day',
-      highlights: ['AP Literature', 'College Prep', 'Research Papers']
-    },
-    {
-      name: 'Advanced Mathematics',
-      description: 'Calculus, statistics, and advanced problem solving',
-      icon: Award,
-      duration: '90 min/day',
-      highlights: ['Calculus', 'AP Statistics', 'Advanced Functions']
-    },
-    {
-      name: 'Advanced Sciences',
-      description: 'Chemistry, physics, biology with intensive lab work',
-      icon: Star,
-      duration: '90 min/day',
-      highlights: ['AP Chemistry', 'Physics', 'Advanced Biology']
-    },
-    {
-      name: 'Advanced Social Studies',
-      description: 'Government, economics, and advanced history courses',
-      icon: MapPin,
-      duration: '90 min/day',
-      highlights: ['AP History', 'Government', 'Economics']
     }
   ]
 };
