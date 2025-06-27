@@ -14,20 +14,20 @@ const SchoolNewsPage = () => {
   const newsData = [
     {
       id: 1,
-      title: 'Annual Science Exhibition 2024',
-      description: 'Our students showcased innovative projects in the annual science exhibition. Over 200 projects were displayed covering various scientific domains.',
-      image: '/images/photos/1.png',
-      date: '2024-03-15',
-      author: 'Science Department',
+      title: 'Sparkle Day 2025 at Nattraja Vidhyalya',
+      description: 'On January 25, 2025, Nattraja Vidhyalya hosted its much-anticipated Sparkle Day, an event that truly lived up to its name by illuminating the talents and creativity of our students. The festivities commenced at 2:30 PM on our school campus, drawing an enthusiastic gathering of parents, faculty, and students.',
+      image: '/images/photos/1.jpeg',
+      date: '2024-01-25',
+      author: 'Admin',
       category: 'Academic'
     },
     {
       id: 2,
-      title: 'Sports Day Celebration',
-      description: 'NV School celebrated its annual sports day with great enthusiasm. Students participated in various athletic events and competitions.',
-      image: '/images/photos/2.png',
-      date: '2024-03-10',
-      author: 'Sports Committee',
+      title: 'Atal Community Day',
+      description: 'On Thursday, April 27th, 2023, we had an incredible time commemorating Atal Community Day alongside 45 enthusiastic students from neighboring schools.',
+      image: '/images/photos/2.webp',
+      date: '2023-06-20',
+      author: 'Admin',
       category: 'Sports'
     },
     {
@@ -36,16 +36,16 @@ const SchoolNewsPage = () => {
       description: 'The annual cultural program was a grand success with performances by students from all grades. Traditional and modern performances mesmerized the audience.',
       image: '/images/photos/3.png',
       date: '2024-03-05',
-      author: 'Cultural Committee',
+      author: 'Admin',
       category: 'Cultural'
     },
     {
       id: 4,
-      title: 'New Laboratory Inauguration',
-      description: 'State-of-the-art computer and science laboratories were inaugurated to enhance the learning experience of our students.',
-      image: '/images/photos/4.png',
-      date: '2024-02-28',
-      author: 'Management',
+      title: 'Achievements of our 12th-grade students in the recent public examinations.',
+      description: 'Our J.K.K.N. Higher Secondary School is proud to announce the exceptional achievements of our 12th-grade students in the recent public examinations',
+      image: '/images/photos/4.webp',
+      date: '2023-06-20',
+      author: 'Admin',
       category: 'Infrastructure'
     },
     {
@@ -54,7 +54,7 @@ const SchoolNewsPage = () => {
       description: 'Our students excelled in district-level competitions and brought laurels to the school. Special recognition ceremony was held.',
       image: '/images/photos/5.png',
       date: '2024-02-20',
-      author: 'Principal Office',
+      author: 'Admin',
       category: 'Achievement'
     },
     {
@@ -63,7 +63,7 @@ const SchoolNewsPage = () => {
       description: 'Students and teachers participated in a tree plantation drive as part of our environmental conservation initiative.',
       image: '/images/photos/6.png',
       date: '2024-02-15',
-      author: 'Eco Club',
+      author: 'Admin',
       category: 'Environment'
     }
   ];
@@ -159,7 +159,11 @@ const SchoolNewsPage = () => {
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <div className="flex items-center space-x-1">
                       <Calendar className="w-4 h-4" />
-                      <span>{new Date(news.date).toLocaleDateString()}</span>
+                      <span>{new Date(news.date).toLocaleDateString('en-GB', { 
+                        day: '2-digit', 
+                        month: '2-digit', 
+                        year: 'numeric' 
+                      })}</span>
                     </div>
                     <div className="flex items-center space-x-1">
                       <User className="w-4 h-4" />
