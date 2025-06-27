@@ -458,9 +458,11 @@ export default function AcademicCalendarPage() {
     return () => clearInterval(timer);
   }, []);
 
-  // Handle hydration
+  // Handle hydration and ensure current month is shown
   useEffect(() => {
     setIsClient(true);
+    // Always start with current month/year
+    setViewDate(new Date());
   }, []);
 
   // Generate calendar days for a specific month
@@ -989,9 +991,18 @@ export default function AcademicCalendarPage() {
                 >
                   ⬅️
                 </button>
-                <h2 className="text-xl font-semibold text-gray-800 min-w-48 text-center">
-                  {monthNames[viewDate.getMonth()]} {viewDate.getFullYear()}
-                </h2>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-semibold text-gray-800 min-w-48 text-center">
+                    {monthNames[viewDate.getMonth()]} {viewDate.getFullYear()}
+                  </h2>
+                  <button
+                    onClick={() => setViewDate(new Date())}
+                    className="px-3 py-1 text-sm bg-blue-100 text-blue-800 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
+                    title="Go to Current Month"
+                  >
+                    📍 Today
+                  </button>
+                </div>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1))}
                   className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
@@ -1011,9 +1022,18 @@ export default function AcademicCalendarPage() {
                 >
                   ⬅️
                 </button>
-                <h2 className="text-xl font-semibold text-gray-800 min-w-32 text-center">
-                  {viewDate.getFullYear()}
-                </h2>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-semibold text-gray-800 min-w-32 text-center">
+                    {viewDate.getFullYear()}
+                  </h2>
+                  <button
+                    onClick={() => setViewDate(new Date())}
+                    className="px-3 py-1 text-sm bg-blue-100 text-blue-800 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
+                    title="Go to Current Year"
+                  >
+                    📍 Today
+                  </button>
+                </div>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear() + 1, viewDate.getMonth()))}
                   className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
