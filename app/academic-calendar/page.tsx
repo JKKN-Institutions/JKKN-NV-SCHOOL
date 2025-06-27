@@ -430,7 +430,6 @@ export default function AcademicCalendarPage() {
   const [viewDate, setViewDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
-  const [darkMode, setDarkMode] = useState(false);
   const [showTooltip, setShowTooltip] = useState<{ 
     show: boolean; 
     x: number; 
@@ -462,24 +461,7 @@ export default function AcademicCalendarPage() {
   // Handle hydration
   useEffect(() => {
     setIsClient(true);
-    // Check for saved dark mode preference
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode) {
-      setDarkMode(JSON.parse(savedDarkMode));
-    }
   }, []);
-
-  // Save dark mode preference
-  useEffect(() => {
-    if (isClient) {
-      localStorage.setItem('darkMode', JSON.stringify(darkMode));
-      if (darkMode) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-  }, [darkMode, isClient]);
 
   // Generate calendar days for a specific month
   const generateCalendarDays = (year: number, month: number): CalendarDay[] => {
@@ -591,35 +573,35 @@ export default function AcademicCalendarPage() {
     const baseClasses = 'px-2 py-1 rounded-md text-xs font-medium border';
     switch (type) {
       case 'holiday':
-        return `${baseClasses} bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-600`;
+        return `${baseClasses} bg-red-100 text-red-800 border-red-200`;
       case 'event':
-        return `${baseClasses} bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-600`;
+        return `${baseClasses} bg-blue-100 text-blue-800 border-blue-200`;
       case 'exam':
-        return `${baseClasses} bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-600`;
+        return `${baseClasses} bg-yellow-100 text-yellow-800 border-yellow-200`;
       case 'break':
-        return `${baseClasses} bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-600`;
+        return `${baseClasses} bg-purple-100 text-purple-800 border-purple-200`;
       case 'sports':
-        return `${baseClasses} bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-600`;
+        return `${baseClasses} bg-green-100 text-green-800 border-green-200`;
       case 'cultural':
-        return `${baseClasses} bg-pink-100 text-pink-800 border-pink-200 dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-600`;
+        return `${baseClasses} bg-pink-100 text-pink-800 border-pink-200`;
       default:
-        return `${baseClasses} bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600`;
+        return `${baseClasses} bg-gray-100 text-gray-800 border-gray-200`;
     }
   };
 
   const getDayStyle = (day: CalendarDay) => {
-    const baseStyle = 'h-24 lg:h-32 border border-gray-200 dark:border-gray-700 p-1 lg:p-2 cursor-pointer transition-all duration-200 hover:shadow-lg relative overflow-hidden rounded-lg';
+    const baseStyle = 'h-24 lg:h-32 border border-gray-200 p-1 lg:p-2 cursor-pointer transition-all duration-200 hover:shadow-lg relative overflow-hidden rounded-lg';
     
     if (!day.isCurrentMonth) {
-      return `${baseStyle} bg-gray-50 dark:bg-gray-800/50 text-gray-400 dark:text-gray-600`;
+      return `${baseStyle} bg-gray-50 text-gray-400`;
     } else if (day.isToday) {
-      return `${baseStyle} bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/50 dark:to-blue-800/50 border-blue-300 dark:border-blue-600 ring-2 ring-blue-400 dark:ring-blue-500 shadow-md`;
+      return `${baseStyle} bg-gradient-to-br from-blue-100 to-blue-200 border-blue-300 ring-2 ring-blue-400 shadow-md`;
     } else if (day.isHoliday) {
-      return `${baseStyle} bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 border-red-300 dark:border-red-600`;
+      return `${baseStyle} bg-gradient-to-br from-red-50 to-red-100 border-red-300`;
     } else if (day.isWeekend) {
-      return `${baseStyle} bg-gray-50 dark:bg-gray-800/30`;
+      return `${baseStyle} bg-gray-50`;
     } else {
-      return `${baseStyle} bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700`;
+      return `${baseStyle} bg-white hover:bg-gray-50`;
     }
   };
 
@@ -652,11 +634,9 @@ export default function AcademicCalendarPage() {
   const calendarDays = generateCalendarDays(viewDate.getFullYear(), viewDate.getMonth());
   const upcomingEvents = getUpcomingEvents();
 
-  const themeClasses = darkMode ? 'dark' : '';
-
   return (
-    <div className={themeClasses}>
-      <main className="min-h-screen bg-gradient-to-br from-[#FDF9F3] to-[#E8F5E9] dark:from-gray-900 dark:to-gray-800 pt-16 transition-colors duration-300">
+    <div>
+      <main className="min-h-screen bg-gradient-to-br from-[#FDF9F3] to-[#E8F5E9] pt-16">
       <Header />
       <br /><br /><br /><br />
       
@@ -668,20 +648,20 @@ export default function AcademicCalendarPage() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-            <h1 className="text-3xl md:text-4xl font-bold text-green-900 dark:text-green-300 mb-4">
+            <h1 className="text-3xl md:text-4xl font-bold text-green-900 mb-4">
               📅 Academic Calendar 2024-25
             </h1>
-            <p className="text-lg text-gray-600 dark:text-gray-400">
+            <p className="text-lg text-gray-600">
               Stay updated with important dates and events throughout the academic year
             </p>
         </motion.div>
 
           {/* Live Digital Clock & Controls */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
+                  <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
           >
             <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
               {/* Analog Clock */}
@@ -973,14 +953,7 @@ export default function AcademicCalendarPage() {
                 
                 
 
-                {/* Dark Mode Toggle */}
-                <button
-                  onClick={() => setDarkMode(!darkMode)}
-                  className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                  title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                >
-                  {darkMode ? '☀️' : '🌙'}
-                </button>
+                
 
             {/* View Mode Toggle */}
                 <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
@@ -1011,17 +984,17 @@ export default function AcademicCalendarPage() {
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1))}
-                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
                   title="Previous Month"
                 >
                   ⬅️
                 </button>
-                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 min-w-48 text-center">
+                <h2 className="text-xl font-semibold text-gray-800 min-w-48 text-center">
                   {monthNames[viewDate.getMonth()]} {viewDate.getFullYear()}
                 </h2>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1))}
-                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
                   title="Next Month"
                 >
                   ➡️
@@ -1033,17 +1006,17 @@ export default function AcademicCalendarPage() {
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear() - 1, viewDate.getMonth()))}
-                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
                   title="Previous Year"
                 >
                   ⬅️
                 </button>
-                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 min-w-32 text-center">
+                <h2 className="text-xl font-semibold text-gray-800 min-w-32 text-center">
                   {viewDate.getFullYear()}
                 </h2>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear() + 1, viewDate.getMonth()))}
-                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
                   title="Next Year"
                 >
                   ➡️
@@ -1059,9 +1032,9 @@ export default function AcademicCalendarPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
+            className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
           >
-            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">🏷️ Event Types</h3>
+            <h3 className="text-lg font-semibold text-gray-700 mb-4">🏷️ Event Types</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
               {[
                 { type: 'holiday', icon: '🏖️', label: 'Holidays' },
@@ -1086,10 +1059,10 @@ export default function AcademicCalendarPage() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
+                className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
               >
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                     ⚙️ Event Management Panel
                   </h3>
                   <button
