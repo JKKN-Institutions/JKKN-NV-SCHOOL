@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
-
-
 interface CalendarDay {
   date: Date;
   isCurrentMonth: boolean;
@@ -16,261 +14,415 @@ interface CalendarDay {
   isHoliday: boolean;
 }
 
-// Types for calendar events with image support
 interface CalendarEvent {
   id: string;
   title: string;
-  type: 'holiday' | 'event' | 'exam' | 'break';
+  type: 'holiday' | 'event' | 'exam' | 'break' | 'sports' | 'cultural';
   description?: string;
-  image?: string;
+  time?: string;
   emoji?: string;
+  priority: 'high' | 'medium' | 'low';
 }
 
-// Sample academic calendar data for 2024-2025 with images and enhanced emojis
+// Enhanced academic events data
 const academicEvents: Record<string, CalendarEvent[]> = {
-  // 2024 Events
+  // January 2024
   '2024-01-01': [{ 
     id: '1', 
-    title: 'New Year', 
+    title: 'New Year\'s Day', 
     type: 'holiday', 
     description: 'Public Holiday - School Closed',
-    image: '/images/holidays/new-year.jpg',
-    emoji: '🎊'
+    emoji: '🎊',
+    priority: 'high'
+  }],
+  '2024-01-14': [{ 
+    id: '2', 
+    title: 'Pongal Festival', 
+    type: 'holiday', 
+    description: 'Tamil Harvest Festival - 3 Days Holiday',
+    emoji: '🌾',
+    priority: 'high'
   }],
   '2024-01-26': [{ 
-    id: '2', 
+    id: '3', 
     title: 'Republic Day', 
     type: 'holiday', 
     description: 'National Holiday - Flag Hoisting Ceremony',
-    image: '/images/holidays/republic-day.jpg',
-    emoji: '🇮🇳'
+    emoji: '🇮🇳',
+    priority: 'high'
   }],
+  
+  // February 2024
   '2024-02-14': [{ 
-    id: '3', 
-    title: 'Valentine\'s Day Celebration', 
-    type: 'event', 
-    description: 'School celebration event',
-    image: '/images/events/valentines-day.jpg',
-    emoji: '💕'
-  }],
-  '2024-03-08': [{ 
     id: '4', 
-    title: 'Women\'s Day', 
+    title: 'Valentine\'s Day Celebration', 
+    type: 'cultural', 
+    description: 'Cultural program and friendship activities',
+    time: '10:00 AM',
+    emoji: '💕',
+    priority: 'medium'
+  }],
+  '2024-02-20': [{ 
+    id: '5', 
+    title: 'Annual Sports Day', 
+    type: 'sports', 
+    description: 'Inter-house sports competition',
+    time: '8:00 AM',
+    emoji: '🏆',
+    priority: 'high'
+  }],
+  
+  // March 2024
+  '2024-03-08': [{ 
+    id: '6', 
+    title: 'International Women\'s Day', 
     type: 'event', 
-    description: 'Special assembly and celebrations',
-    image: '/images/events/womens-day.jpg',
-    emoji: '👩‍🎓'
+    description: 'Special assembly celebrating women achievers',
+    time: '9:30 AM',
+    emoji: '👩‍🎓',
+    priority: 'medium'
   }],
   '2024-03-15': [{ 
-    id: '5', 
-    title: 'Annual Exams Begin', 
+    id: '7', 
+    title: 'Final Exams Begin', 
     type: 'exam', 
-    description: 'Final examinations start for all classes',
-    image: '/images/events/exam.jpg',
-    emoji: '📚'
+    description: 'Annual final examinations start for all classes',
+    time: '9:00 AM',
+    emoji: '📚',
+    priority: 'high'
   }],
   '2024-03-25': [{ 
-    id: '6', 
-    title: 'Annual Exams End', 
+    id: '8', 
+    title: 'Final Exams End', 
     type: 'exam', 
-    description: 'Final examinations conclude',
-    image: '/images/events/exam-end.jpg',
-    emoji: '🎯'
+    description: 'Annual final examinations conclude',
+    emoji: '🎯',
+    priority: 'high'
   }],
+  
+  // April 2024
   '2024-04-01': [{ 
-    id: '7', 
+    id: '9', 
     title: 'Summer Break Begins', 
     type: 'break', 
     description: 'Summer vacation starts - School closed',
-    image: '/images/holidays/summer-break.jpg',
-    emoji: '☀️'
+    emoji: '☀️',
+    priority: 'high'
   }],
   '2024-04-13': [{ 
-    id: '8', 
+    id: '10', 
     title: 'Tamil New Year', 
     type: 'holiday', 
-    description: 'Regional Holiday',
-    image: '/images/holidays/tamil-new-year.jpg',
-    emoji: '🌺'
+    description: 'Regional Holiday - Puthuvarusham',
+    emoji: '🌺',
+    priority: 'high'
   }],
+  
+  // May 2024
   '2024-05-01': [{ 
-    id: '9', 
+    id: '11', 
     title: 'Labour Day', 
     type: 'holiday', 
-    description: 'Public Holiday',
-    image: '/images/holidays/labour-day.jpg',
-    emoji: '⚒️'
+    description: 'International Workers\' Day - Public Holiday',
+    emoji: '⚒️',
+    priority: 'high'
   }],
+  
+  // June 2024
   '2024-06-01': [{ 
-    id: '10', 
+    id: '12', 
     title: 'New Academic Year', 
     type: 'event', 
-    description: 'School reopens for new session 2024-25',
-    image: '/images/events/new-academic-year.jpg',
-    emoji: '🎓'
+    description: 'School reopens for session 2024-25',
+    time: '8:00 AM',
+    emoji: '🎓',
+    priority: 'high'
   }],
   '2024-06-15': [{ 
-    id: '11', 
+    id: '13', 
     title: 'Admission Process', 
     type: 'event', 
-    description: 'New student admissions',
-    image: '/images/events/admission.jpg',
-    emoji: '📝'
+    description: 'New student admissions and orientation',
+    time: '10:00 AM',
+    emoji: '📝',
+    priority: 'medium'
   }],
+  
+  // August 2024
   '2024-08-15': [{ 
-    id: '12', 
+    id: '14', 
     title: 'Independence Day', 
     type: 'holiday', 
-    description: 'National Holiday - Flag Hoisting',
-    image: '/images/holidays/independence-day.jpg',
-    emoji: '🏁'
+    description: 'National Holiday - Flag Hoisting & Cultural Program',
+    time: '8:00 AM',
+    emoji: '🏁',
+    priority: 'high'
   }],
+  
+  // September 2024
   '2024-09-05': [{ 
-    id: '13', 
+    id: '15', 
     title: 'Teachers\' Day', 
     type: 'event', 
-    description: 'Special celebration for teachers',
-    image: '/images/events/teachers-day.jpg',
-    emoji: '👨‍🏫'
+    description: 'Special celebration honoring our teachers',
+    time: '9:00 AM',
+    emoji: '👨‍🏫',
+    priority: 'high'
   }],
   '2024-09-15': [{ 
-    id: '14', 
-    title: 'First Term Exams', 
+    id: '16', 
+    title: 'Mid-Term Exams', 
     type: 'exam', 
-    description: 'First terminal examinations',
-    image: '/images/events/first-term-exam.jpg',
-    emoji: '📖'
+    description: 'First semester examinations',
+    time: '9:00 AM',
+    emoji: '📖',
+    priority: 'high'
   }],
+  
+  // October 2024
   '2024-10-02': [{ 
-    id: '15', 
+    id: '17', 
     title: 'Gandhi Jayanti', 
     type: 'holiday', 
-    description: 'National Holiday',
-    image: '/images/holidays/gandhi-jayanti.jpg',
-    emoji: '🕊️'
+    description: 'National Holiday - Birth anniversary of Mahatma Gandhi',
+    emoji: '🕊️',
+    priority: 'high'
   }],
   '2024-10-15': [{ 
-    id: '16', 
+    id: '18', 
     title: 'Dussehra', 
     type: 'holiday', 
-    description: 'Festival Holiday - 3 days',
-    image: '/images/holidays/dussehra.jpg',
-    emoji: '🏹'
+    description: 'Festival Holiday - Victory of good over evil',
+    emoji: '🏹',
+    priority: 'high'
   }],
+  
+  // November 2024
   '2024-11-01': [{ 
-    id: '17', 
+    id: '19', 
     title: 'Diwali', 
     type: 'holiday', 
-    description: 'Festival Holiday - 2 days',
-    image: '/images/holidays/diwali.jpg',
-    emoji: '🪔'
+    description: 'Festival of Lights - 2 days holiday',
+    emoji: '🪔',
+    priority: 'high'
   }],
   '2024-11-14': [{ 
-    id: '18', 
+    id: '20', 
     title: 'Children\'s Day', 
     type: 'event', 
-    description: 'Special programs for students',
-    image: '/images/events/childrens-day.jpg',
-    emoji: '🧒'
+    description: 'Special programs and activities for students',
+    time: '10:00 AM',
+    emoji: '🧒',
+    priority: 'high'
   }],
+  
+  // December 2024
   '2024-12-15': [{ 
-    id: '19', 
+    id: '21', 
     title: 'Second Term Exams', 
     type: 'exam', 
-    description: 'Second terminal examinations',
-    image: '/images/events/second-term-exam.jpg',
-    emoji: '📊'
+    description: 'Second semester examinations',
+    time: '9:00 AM',
+    emoji: '📊',
+    priority: 'high'
   }],
   '2024-12-25': [{ 
-    id: '20', 
+    id: '22', 
     title: 'Christmas', 
     type: 'holiday', 
-    description: 'Public Holiday',
-    image: '/images/holidays/christmas.jpg',
-    emoji: '🎄'
+    description: 'Christmas Day - Public Holiday',
+    emoji: '🎄',
+    priority: 'high'
   }],
   '2024-12-31': [{ 
-    id: '21', 
+    id: '23', 
     title: 'Winter Break Begins', 
     type: 'break', 
     description: 'Winter vacation starts',
-    image: '/images/holidays/winter-break.jpg',
-    emoji: '❄️'
+    emoji: '❄️',
+    priority: 'high'
   }],
-  
-  // 2025 Events
-  '2025-01-01': [{ 
-    id: '22', 
-    title: 'New Year', 
-    type: 'holiday', 
-    description: 'Public Holiday',
-    image: '/images/holidays/new-year.jpg',
-    emoji: '🎊'
-  }],
-  '2025-01-15': [{ 
-    id: '23', 
-    title: 'School Reopens', 
-    type: 'event', 
-    description: 'Classes resume after winter break',
-    image: '/images/events/school-reopens.jpg',
-    emoji: '🏫'
-  }],
-  '2025-01-26': [{ 
-    id: '24', 
-    title: 'Republic Day', 
-    type: 'holiday', 
-    description: 'National Holiday',
-    image: '/images/holidays/republic-day.jpg',
-    emoji: '🇮🇳'
-  }],
-  '2025-02-14': [{ 
-    id: '25', 
-    title: 'Valentine\'s Day', 
-    type: 'event', 
-    description: 'Love and friendship celebration',
-    image: '/images/events/valentines-day.jpg',
-    emoji: '💕'
-  }],
-  '2025-03-01': [{ 
-    id: '26', 
-    title: 'Annual Sports Day', 
-    type: 'event', 
-    description: 'School sports competition',
-    image: '/images/events/sports-day.jpg',
-    emoji: '🏆'
-  }],
-  '2025-03-08': [{ 
-    id: '27', 
-    title: 'Women\'s Day', 
-    type: 'event', 
-    description: 'Women empowerment programs',
-    image: '/images/events/womens-day.jpg',
-    emoji: '👩‍🎓'
-  }],
-  '2025-03-15': [{ 
-    id: '28', 
-    title: 'Final Exams Begin', 
-    type: 'exam', 
-    description: 'Annual final examinations',
-    image: '/images/events/final-exam.jpg',
-    emoji: '📚'
-  }],
-  '2025-03-30': [{ 
-    id: '29', 
-    title: 'Results Declaration', 
-    type: 'event', 
-    description: 'Annual results announced',
-    image: '/images/events/results.jpg',
-    emoji: '🎉'
-  }],
-  '2025-04-01': [{ 
-    id: '30', 
-    title: 'Summer Break', 
-    type: 'break', 
-    description: 'Summer vacation 2025',
-    image: '/images/holidays/summer-break.jpg',
-    emoji: '☀️'
-  }],
+};
+
+// Event Form Component
+interface EventFormProps {
+  selectedDate: Date | null;
+  editingEvent: CalendarEvent | null;
+  onSave: (eventData: CalendarEvent) => void;
+  onCancel: () => void;
+}
+
+const EventForm: React.FC<EventFormProps> = ({ selectedDate, editingEvent, onSave, onCancel }) => {
+  const [title, setTitle] = useState(editingEvent?.title || '');
+  const [type, setType] = useState<CalendarEvent['type']>(editingEvent?.type || 'event');
+  const [description, setDescription] = useState(editingEvent?.description || '');
+  const [time, setTime] = useState(editingEvent?.time || '');
+  const [emoji, setEmoji] = useState(editingEvent?.emoji || '🎉');
+  const [priority, setPriority] = useState<CalendarEvent['priority']>(editingEvent?.priority || 'medium');
+
+  const eventEmojis = {
+    holiday: '🏖️',
+    event: '🎉',
+    exam: '📝',
+    break: '🌴',
+    sports: '🏆',
+    cultural: '🎭'
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+
+    const eventData: CalendarEvent = {
+      id: editingEvent?.id || Date.now().toString(),
+      title: title.trim(),
+      type,
+      description: description.trim() || undefined,
+      time: time.trim() || undefined,
+      emoji: emoji || eventEmojis[type],
+      priority
+    };
+
+    onSave(eventData);
+  };
+
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200">
+          {editingEvent ? '✏️ Edit Event' : '➕ Add New Event'}
+        </h3>
+        <button
+          onClick={onCancel}
+          className="text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 text-2xl"
+        >
+          ×
+        </button>
+      </div>
+
+      {selectedDate && (
+        <div className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
+          <p className="text-blue-800 dark:text-blue-300 font-medium">
+            📅 {selectedDate.toLocaleDateString('en-US', { 
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}
+          </p>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Event Title
+          </label>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+            placeholder="Enter event title"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Event Type
+          </label>
+          <select
+            value={type}
+            onChange={(e) => {
+              const newType = e.target.value as CalendarEvent['type'];
+              setType(newType);
+              setEmoji(eventEmojis[newType]);
+            }}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+          >
+            <option value="event">Event</option>
+            <option value="holiday">Holiday</option>
+            <option value="exam">Exam</option>
+            <option value="break">Break</option>
+            <option value="sports">Sports</option>
+            <option value="cultural">Cultural</option>
+          </select>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Time (Optional)
+            </label>
+            <input
+              type="time"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Priority
+            </label>
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value as CalendarEvent['priority'])}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Emoji
+          </label>
+          <input
+            type="text"
+            value={emoji}
+            onChange={(e) => setEmoji(e.target.value)}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+            placeholder="🎉"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Description (Optional)
+          </label>
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={3}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
+            placeholder="Enter event description"
+          />
+        </div>
+
+        <div className="flex justify-end gap-3 pt-4">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+          >
+            {editingEvent ? 'Update Event' : 'Create Event'}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
 };
 
 export default function AcademicCalendarPage() {
@@ -278,6 +430,7 @@ export default function AcademicCalendarPage() {
   const [viewDate, setViewDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
+  const [darkMode, setDarkMode] = useState(false);
   const [showTooltip, setShowTooltip] = useState<{ 
     show: boolean; 
     x: number; 
@@ -285,16 +438,16 @@ export default function AcademicCalendarPage() {
     event: CalendarEvent | null 
   }>({ show: false, x: 0, y: 0, event: null });
   const [isClient, setIsClient] = useState(false);
-  const [timeKey, setTimeKey] = useState(0); // For animation key
-  const [currentTime, setCurrentTime] = useState(new Date());
+  const [showEventModal, setShowEventModal] = useState(false);
+  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [events, setEvents] = useState(academicEvents);
+  const [showAdminPanel, setShowAdminPanel] = useState(false);
 
-  // Update time every second
+  // Update current time every second with more precision
   useEffect(() => {
     const updateTime = () => {
-      const now = new Date();
-      setCurrentTime(now);
-      setCurrentDate(now);
-      setTimeKey(prev => prev + 1); // Trigger animation on time change
+      setCurrentDate(new Date());
     };
 
     // Update immediately
@@ -309,7 +462,24 @@ export default function AcademicCalendarPage() {
   // Handle hydration
   useEffect(() => {
     setIsClient(true);
+    // Check for saved dark mode preference
+    const savedDarkMode = localStorage.getItem('darkMode');
+    if (savedDarkMode) {
+      setDarkMode(JSON.parse(savedDarkMode));
+    }
   }, []);
+
+  // Save dark mode preference
+  useEffect(() => {
+    if (isClient) {
+      localStorage.setItem('darkMode', JSON.stringify(darkMode));
+      if (darkMode) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+  }, [darkMode, isClient]);
 
   // Generate calendar days for a specific month
   const generateCalendarDays = (year: number, month: number): CalendarDay[] => {
@@ -345,119 +515,130 @@ export default function AcademicCalendarPage() {
 
   const createCalendarDay = (date: Date, isCurrentMonth: boolean): CalendarDay => {
     const dateKey = date.toISOString().split('T')[0];
-    const events = academicEvents[dateKey] || [];
+    const dayEvents = events[dateKey] || [];
     const isToday = isClient && date.toDateString() === currentDate.toDateString();
     const isWeekend = date.getDay() === 0 || date.getDay() === 6;
-    const isHoliday = events.some(event => event.type === 'holiday');
+    const isHoliday = dayEvents.some(event => event.type === 'holiday');
 
     return {
       date,
       isCurrentMonth,
       isToday,
       isWeekend,
-      events,
+      events: dayEvents,
       isHoliday
     };
   };
 
-  // Calculate working days and holidays for current month
-  const calculateMonthStats = (year: number, month: number) => {
-    const days = generateCalendarDays(year, month);
-    const currentMonthDays = days.filter(day => day.isCurrentMonth);
+  // Get upcoming events (next 7 days)
+  const getUpcomingEvents = () => {
+    const upcoming: Array<{ date: Date; event: CalendarEvent }> = [];
+    const today = new Date();
     
-    const workingDays = currentMonthDays.filter(day => 
-      !day.isWeekend && !day.isHoliday
-    ).length;
+    for (let i = 0; i <= 7; i++) {
+      const checkDate = new Date(today);
+      checkDate.setDate(today.getDate() + i);
+      const dateKey = checkDate.toISOString().split('T')[0];
+      
+      if (events[dateKey]) {
+        events[dateKey].forEach(event => {
+          upcoming.push({ date: checkDate, event });
+        });
+      }
+    }
     
-    const holidays = currentMonthDays.filter(day => day.isHoliday).length;
-    const weekends = currentMonthDays.filter(day => day.isWeekend).length;
-    const events = currentMonthDays.filter(day => 
-      day.events.some(event => event.type === 'event')
-    ).length;
-    
-    return { workingDays, holidays, weekends, events, totalDays: currentMonthDays.length };
+    return upcoming.sort((a, b) => a.date.getTime() - b.date.getTime());
   };
 
-  const monthStats = calculateMonthStats(viewDate.getFullYear(), viewDate.getMonth());
+  // Event management functions
+  const addEvent = (dateKey: string, newEvent: CalendarEvent) => {
+    setEvents(prev => ({
+      ...prev,
+      [dateKey]: [...(prev[dateKey] || []), newEvent]
+    }));
+  };
+
+  const editEvent = (dateKey: string, eventId: string, updatedEvent: CalendarEvent) => {
+    setEvents(prev => ({
+      ...prev,
+      [dateKey]: prev[dateKey]?.map(event => 
+        event.id === eventId ? updatedEvent : event
+      ) || []
+    }));
+  };
+
+  const deleteEvent = (dateKey: string, eventId: string) => {
+    setEvents(prev => ({
+      ...prev,
+      [dateKey]: prev[dateKey]?.filter(event => event.id !== eventId) || []
+    }));
+  };
+
+  const openEventModal = (date?: Date, event?: CalendarEvent) => {
+    setSelectedDate(date || null);
+    setEditingEvent(event || null);
+    setShowEventModal(true);
+  };
+
+  const closeEventModal = () => {
+    setShowEventModal(false);
+    setEditingEvent(null);
+    setSelectedDate(null);
+  };
 
   // Event type styling
   const getEventTypeStyle = (type: string) => {
+    const baseClasses = 'px-2 py-1 rounded-md text-xs font-medium border';
     switch (type) {
       case 'holiday':
-        return 'bg-red-100 text-red-800 border-red-200';
+        return `${baseClasses} bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-600`;
       case 'event':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return `${baseClasses} bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-600`;
       case 'exam':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return `${baseClasses} bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-600`;
       case 'break':
-        return 'bg-purple-100 text-purple-800 border-purple-200';
+        return `${baseClasses} bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-600`;
+      case 'sports':
+        return `${baseClasses} bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-600`;
+      case 'cultural':
+        return `${baseClasses} bg-pink-100 text-pink-800 border-pink-200 dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-600`;
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return `${baseClasses} bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600`;
     }
-  };
-
-  const getEventIcon = (event: CalendarEvent) => {
-    return event.emoji || (() => {
-      switch (event.type) {
-        case 'holiday':
-          return '🏖️';
-        case 'event':
-          return '🎉';
-        case 'exam':
-          return '📝';
-        case 'break':
-          return '🌴';
-        default:
-          return '📅';
-      }
-    })();
-  };
-
-  const getEventImage = (event: CalendarEvent) => {
-    return event.image || `/images/default-${event.type}.jpg`;
   };
 
   const getDayStyle = (day: CalendarDay) => {
-    let baseStyle = 'h-32 border border-gray-200 p-2 cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105 relative overflow-hidden rounded-lg';
+    const baseStyle = 'h-24 lg:h-32 border border-gray-200 dark:border-gray-700 p-1 lg:p-2 cursor-pointer transition-all duration-200 hover:shadow-lg relative overflow-hidden rounded-lg';
     
     if (!day.isCurrentMonth) {
-      baseStyle += ' bg-gray-50 text-gray-400';
+      return `${baseStyle} bg-gray-50 dark:bg-gray-800/50 text-gray-400 dark:text-gray-600`;
     } else if (day.isToday) {
-      baseStyle += ' bg-gradient-to-br from-blue-50 to-blue-100 border-blue-300 ring-2 ring-blue-200 shadow-md';
+      return `${baseStyle} bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/50 dark:to-blue-800/50 border-blue-300 dark:border-blue-600 ring-2 ring-blue-400 dark:ring-blue-500 shadow-md`;
     } else if (day.isHoliday) {
-      baseStyle += ' bg-gradient-to-br from-red-100 to-red-200 border-red-300 ring-2 ring-red-200 shadow-lg';
+      return `${baseStyle} bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 border-red-300 dark:border-red-600`;
     } else if (day.isWeekend) {
-      baseStyle += ' bg-gradient-to-br from-gray-50 to-gray-100';
+      return `${baseStyle} bg-gray-50 dark:bg-gray-800/30`;
     } else {
-      baseStyle += ' bg-white hover:bg-gray-50';
-    }
-    
-    return baseStyle;
-  };
-
-  const handlePrint = () => {
-    const printStyles = `
-      <style>
-        @media print {
-          body * { visibility: hidden; }
-          .calendar-container, .calendar-container * { visibility: visible; }
-          .calendar-container { position: absolute; left: 0; top: 0; width: 100%; }
-          .no-print { display: none !important; }
-        }
-      </style>
-    `;
-    
-    const originalContents = document.body.innerHTML;
-    const calendarElement = document.querySelector('.calendar-container');
-    
-    if (calendarElement) {
-      document.head.insertAdjacentHTML('beforeend', printStyles);
-      window.print();
+      return `${baseStyle} bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700`;
     }
   };
 
-  const handleExportPDF = () => {
-    alert('PDF export feature would integrate with libraries like jsPDF or Puppeteer for server-side generation. This would create a downloadable PDF with the current calendar view.');
+  const formatTime = (date: Date) => {
+    return date.toLocaleTimeString('en-US', {
+      hour12: true,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   };
 
   const monthNames = [
@@ -469,45 +650,50 @@ export default function AcademicCalendarPage() {
   const weekDaysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   const calendarDays = generateCalendarDays(viewDate.getFullYear(), viewDate.getMonth());
+  const upcomingEvents = getUpcomingEvents();
+
+  const themeClasses = darkMode ? 'dark' : '';
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#FDF9F3] to-[#E8F5E9] pt-16">
+    <div className={themeClasses}>
+      <main className="min-h-screen bg-gradient-to-br from-[#FDF9F3] to-[#E8F5E9] dark:from-gray-900 dark:to-gray-800 pt-16 transition-colors duration-300">
       <Header />
       <br /><br /><br /><br />
       
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl calendar-container">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-8"
         >
-          <h1 className="text-3xl md:text-4xl font-bold text-green-900 mb-4">📅 Academic Calendar</h1>
-          <p className="text-lg text-gray-600">Stay updated with important dates and events throughout the academic year</p>
+            <h1 className="text-3xl md:text-4xl font-bold text-green-900 dark:text-green-300 mb-4">
+              📅 Academic Calendar 2024-25
+            </h1>
+            <p className="text-lg text-gray-600 dark:text-gray-400">
+              Stay updated with important dates and events throughout the academic year
+            </p>
         </motion.div>
 
-        {/* Live Clock and Stats Section */}
+          {/* Live Digital Clock & Controls */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
-            {/* Live Analog Clock */}
-            <div className="text-center lg:col-span-1">
-              <motion.h3 
-                className="text-lg font-semibold text-gray-700 mb-3"
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                🕐 Current Time
-              </motion.h3>
-              
+            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
+          >
+            <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
               {/* Analog Clock */}
-              <div className="flex flex-col items-center">
+              <div className="text-center lg:text-left">
+                <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                🕐 Current Time
+                </h3>
+                <div className="flex flex-col items-center lg:items-start">
+              {/* Analog Clock */}
+                  <div className="relative w-40 h-40 md:w-48 md:h-48">
                 <motion.div 
-                  className="relative w-32 h-32 md:w-40 md:h-40"
+                      className="relative w-full h-full"
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
@@ -526,7 +712,7 @@ export default function AcademicCalendarPage() {
                       fill="white"
                       stroke="#374151"
                       strokeWidth="4"
-                      className="filter drop-shadow-md"
+                          className="filter drop-shadow-md dark:fill-gray-800"
                     />
                     
                     {/* Inner Circle */}
@@ -537,19 +723,22 @@ export default function AcademicCalendarPage() {
                       fill="white"
                       stroke="#E5E7EB"
                       strokeWidth="1"
+                          className="dark:fill-gray-800 dark:stroke-gray-600"
                     />
 
                     {/* Hour Markers */}
+                        <g suppressHydrationWarning>
                     {Array.from({ length: 12 }, (_, i) => {
                       const angle = (i * 30) - 90;
                       const isMainHour = i % 3 === 0;
                       const innerRadius = isMainHour ? 75 : 82;
                       const outerRadius = 90;
                       
-                      const x1 = 100 + innerRadius * Math.cos(angle * Math.PI / 180);
-                      const y1 = 100 + innerRadius * Math.sin(angle * Math.PI / 180);
-                      const x2 = 100 + outerRadius * Math.cos(angle * Math.PI / 180);
-                      const y2 = 100 + outerRadius * Math.sin(angle * Math.PI / 180);
+                            // Round to avoid floating point precision issues
+                            const x1 = Math.round((100 + innerRadius * Math.cos(angle * Math.PI / 180)) * 1000) / 1000;
+                            const y1 = Math.round((100 + innerRadius * Math.sin(angle * Math.PI / 180)) * 1000) / 1000;
+                            const x2 = Math.round((100 + outerRadius * Math.cos(angle * Math.PI / 180)) * 1000) / 1000;
+                            const y2 = Math.round((100 + outerRadius * Math.sin(angle * Math.PI / 180)) * 1000) / 1000;
                       
                       return (
                         <line
@@ -559,23 +748,26 @@ export default function AcademicCalendarPage() {
                           x2={x2}
                           y2={y2}
                           stroke="#374151"
-                          strokeWidth={isMainHour ? "2" : "1"}
-                          className="opacity-70"
+                                strokeWidth={isMainHour ? "3" : "1"}
+                                className="opacity-70 dark:stroke-gray-300"
                         />
                       );
                     })}
+                        </g>
 
                     {/* Minute Markers */}
+                        <g suppressHydrationWarning>
                     {Array.from({ length: 60 }, (_, i) => {
                       if (i % 5 !== 0) { // Skip hour positions
                         const angle = (i * 6) - 90;
                         const innerRadius = 87;
                         const outerRadius = 90;
                         
-                        const x1 = 100 + innerRadius * Math.cos(angle * Math.PI / 180);
-                        const y1 = 100 + innerRadius * Math.sin(angle * Math.PI / 180);
-                        const x2 = 100 + outerRadius * Math.cos(angle * Math.PI / 180);
-                        const y2 = 100 + outerRadius * Math.sin(angle * Math.PI / 180);
+                              // Round to avoid floating point precision issues
+                              const x1 = Math.round((100 + innerRadius * Math.cos(angle * Math.PI / 180)) * 1000) / 1000;
+                              const y1 = Math.round((100 + innerRadius * Math.sin(angle * Math.PI / 180)) * 1000) / 1000;
+                              const x2 = Math.round((100 + outerRadius * Math.cos(angle * Math.PI / 180)) * 1000) / 1000;
+                              const y2 = Math.round((100 + outerRadius * Math.sin(angle * Math.PI / 180)) * 1000) / 1000;
                         
                         return (
                           <line
@@ -586,21 +778,24 @@ export default function AcademicCalendarPage() {
                             y2={y2}
                             stroke="#9CA3AF"
                             strokeWidth="0.5"
-                            className="opacity-50"
+                                  className="opacity-50 dark:stroke-gray-500"
                           />
                         );
                       }
                       return null;
                     })}
+                        </g>
 
                     {/* Hour Numbers */}
+                        <g suppressHydrationWarning>
                     {Array.from({ length: 12 }, (_, i) => {
                       const hour = i === 0 ? 12 : i;
                       const angle = (i * 30) - 90;
                       const radius = 65;
                       
-                      const x = 100 + radius * Math.cos(angle * Math.PI / 180);
-                      const y = 100 + radius * Math.sin(angle * Math.PI / 180);
+                            // Round to avoid floating point precision issues
+                            const x = Math.round((100 + radius * Math.cos(angle * Math.PI / 180)) * 1000) / 1000;
+                            const y = Math.round((100 + radius * Math.sin(angle * Math.PI / 180)) * 1000) / 1000;
                       
                       return (
                         <text
@@ -609,66 +804,129 @@ export default function AcademicCalendarPage() {
                           y={y}
                           textAnchor="middle"
                           dominantBaseline="central"
-                          className="fill-gray-800 text-sm font-bold"
-                          style={{ fontSize: '14px' }}
+                                className="fill-gray-800 dark:fill-gray-200 text-lg font-bold"
+                                style={{ fontSize: '16px' }}
                         >
                           {hour}
                         </text>
                       );
                     })}
+                        </g>
 
-                    {/* Clock Hands */}
-                    {isClient && (
-                      <>
+                                                {/* Professional Clock Hands - Client Side Only */}
+                        {isClient ? (() => {
+                          // Get current time values
+                          const hours = currentDate.getHours() % 12;
+                          const minutes = currentDate.getMinutes();
+                          const seconds = currentDate.getSeconds();
+                          
+                          // Professional clock calculations (rounded to avoid floating point precision issues)
+                          const hourAngle = Math.round(((hours * 30) + (minutes * 0.5)) * 100) / 100;
+                          const minuteAngle = Math.round(((minutes * 6) + (seconds * 0.1)) * 100) / 100;
+                          const secondAngle = seconds * 6;
+                          
+                          return (
+                            <g suppressHydrationWarning>
                         {/* Hour Hand */}
-                        <motion.line
+                              <g transform={`rotate(${hourAngle} 100 100)`}>
+                                <line
                           x1="100"
                           y1="100"
                           x2="100"
-                          y2="50"
-                          stroke="#374151"
+                                  y2="55"
+                                  stroke="#2D3748"
                           strokeWidth="6"
                           strokeLinecap="round"
-                          initial={{ rotate: 0 }}
-                          animate={{ 
-                            rotate: (currentDate.getHours() % 12) * 30 + (currentDate.getMinutes() * 0.5)
-                          }}
-                          transition={{ duration: 0.5, ease: "easeOut" }}
-                          style={{ originX: "100px", originY: "100px" }}
-                        />
+                                  className="dark:stroke-gray-200"
+                                />
+                              </g>
 
                         {/* Minute Hand */}
-                        <motion.line
+                              <g transform={`rotate(${minuteAngle} 100 100)`}>
+                                <line
                           x1="100"
                           y1="100"
                           x2="100"
-                          y2="25"
-                          stroke="#374151"
+                                  y2="35"
+                                  stroke="#2D3748"
                           strokeWidth="4"
                           strokeLinecap="round"
-                          initial={{ rotate: 0 }}
-                          animate={{ 
-                            rotate: currentDate.getMinutes() * 6 + (currentDate.getSeconds() * 0.1)
-                          }}
-                          transition={{ duration: 0.5, ease: "easeOut" }}
-                          style={{ originX: "100px", originY: "100px" }}
-                        />
+                                  className="dark:stroke-gray-200"
+                                />
+                              </g>
 
                         {/* Second Hand */}
-                        <motion.line
+                              <g transform={`rotate(${secondAngle} 100 100)`}>
+                                <line
                           x1="100"
                           y1="100"
                           x2="100"
-                          y2="20"
-                          stroke="#EF4444"
+                                  y2="25"
+                                  stroke="#DC2626"
                           strokeWidth="2"
                           strokeLinecap="round"
-                          initial={{ rotate: 0 }}
-                          animate={{ rotate: currentDate.getSeconds() * 6 }}
-                          transition={{ duration: 0.1, ease: "easeOut" }}
-                          style={{ originX: "100px", originY: "100px" }}
-                        />
-                      </>
+                                />
+                                {/* Second hand tail */}
+                                <line
+                                  x1="100"
+                                  y1="100"
+                                  x2="100"
+                                  y2="115"
+                                  stroke="#DC2626"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                />
+                              </g>
+                            </g>
+                          );
+                        })() : (
+                          // Static hands for SSR (pointing to 12:00)
+                          <g suppressHydrationWarning>
+                            <g transform="rotate(0 100 100)">
+                              <line
+                                x1="100"
+                                y1="100"
+                                x2="100"
+                                y2="55"
+                                stroke="#2D3748"
+                                strokeWidth="6"
+                                strokeLinecap="round"
+                                className="dark:stroke-gray-200"
+                              />
+                            </g>
+                            <g transform="rotate(0 100 100)">
+                              <line
+                                x1="100"
+                                y1="100"
+                                x2="100"
+                                y2="35"
+                                stroke="#2D3748"
+                                strokeWidth="4"
+                                strokeLinecap="round"
+                                className="dark:stroke-gray-200"
+                              />
+                            </g>
+                            <g transform="rotate(0 100 100)">
+                              <line
+                                x1="100"
+                                y1="100"
+                                x2="100"
+                                y2="25"
+                                stroke="#DC2626"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                              />
+                              <line
+                                x1="100"
+                                y1="100"
+                                x2="100"
+                                y2="115"
+                                stroke="#DC2626"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                              />
+                            </g>
+                          </g>
                     )}
 
                     {/* Center Logo Background */}
@@ -679,39 +937,22 @@ export default function AcademicCalendarPage() {
                       fill="white"
                       stroke="#10B981"
                       strokeWidth="2"
-                      className="drop-shadow-md"
+                          className="drop-shadow-md dark:fill-gray-700 dark:stroke-green-400"
                     />
                     
-                    {/* JKKN School Logo */}
+                        {/* NV School Logo */}
                     <image
                       x="78"
                       y="78"
                       width="44"
                       height="44"
-                      href="/images/jkkn-logo.png"
+                          href="/images/nvlogo.png"
                       className="opacity-100"
                       onError={(e) => {
-                        // Fallback to nvlogo.png if JKKN logo fails
-                        e.currentTarget.href.baseVal = '/images/nvlogo.png';
-                        e.currentTarget.setAttribute('width', '38');
-                        e.currentTarget.setAttribute('height', '38');
-                        e.currentTarget.setAttribute('x', '81');
-                        e.currentTarget.setAttribute('y', '81');
-                      }}
-                    />
-                    
-                    {/* Fallback JKKN text if both logos fail */}
-                    <text
-                      x="100"
-                      y="105"
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      className="fill-green-600 text-sm font-bold"
-                      style={{ fontSize: '12px', display: 'none' }}
-                      id="fallback-text"
-                    >
-                      JKKN
-                    </text>
+                            // Fallback to JKKN logo if NV logo fails
+                            e.currentTarget.href.baseVal = '/images/jkkn-logo.png';
+                          }}
+                        />
 
                     {/* Center Hub/Dot */}
                     <circle
@@ -719,79 +960,55 @@ export default function AcademicCalendarPage() {
                       cy="100"
                       r="4"
                       fill="#374151"
-                      className="drop-shadow-sm"
+                          className="drop-shadow-sm dark:fill-gray-200"
                     />
                   </svg>
                 </motion.div>
-
-
               </div>
             </div>
-
-            {/* Month Stats */}
-            <div className="text-center">
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">💼 Working Days</h3>
-              <div className="text-2xl md:text-3xl font-bold text-blue-600 bg-blue-50 rounded-lg p-2">
-                {monthStats.workingDays}
-              </div>
-              <div className="text-sm text-gray-500">This Month</div>
             </div>
 
-            <div className="text-center">
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">🏖️ Holidays</h3>
-              <div className="text-2xl md:text-3xl font-bold text-red-600 bg-red-50 rounded-lg p-2">
-                {monthStats.holidays}
-              </div>
-              <div className="text-sm text-gray-500">This Month</div>
-            </div>
+              {/* View Mode & Navigation */}
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                {/* Admin Panel Toggle */}
+                <button
+                  onClick={() => setShowAdminPanel(!showAdminPanel)}
+                  className={`p-3 rounded-lg transition-colors ${showAdminPanel ? 'bg-green-600 text-white' : 'bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                  title="Event Management"
+                >
+                  ⚙️
+                </button>
 
-            <div className="text-center">
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">🎉 Events</h3>
-              <div className="text-2xl md:text-3xl font-bold text-purple-600 bg-purple-50 rounded-lg p-2">
-                {monthStats.events}
-              </div>
-              <div className="text-sm text-gray-500">This Month</div>
-            </div>
+                {/* Dark Mode Toggle */}
+                <button
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                >
+                  {darkMode ? '☀️' : '🌙'}
+                </button>
 
-            <div className="text-center">
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">📊 Total Days</h3>
-              <div className="text-2xl md:text-3xl font-bold text-gray-600 bg-gray-50 rounded-lg p-2">
-                {monthStats.totalDays}
-              </div>
-              <div className="text-sm text-gray-500">In {monthNames[viewDate.getMonth()]}</div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Controls Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
-        >
-          <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
             {/* View Mode Toggle */}
-            <div className="flex bg-gray-100 rounded-lg p-1">
+                <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
               <button
                 onClick={() => setViewMode('monthly')}
                 className={`px-4 py-2 rounded-md transition-all duration-200 font-medium ${
                   viewMode === 'monthly'
-                    ? 'bg-green-600 text-white shadow-md transform scale-105'
-                    : 'text-gray-600 hover:text-gray-800 hover:bg-gray-200'
+                        ? 'bg-green-600 text-white shadow-md'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
-                📅 Monthly View
+                    📅 Monthly
               </button>
               <button
                 onClick={() => setViewMode('yearly')}
                 className={`px-4 py-2 rounded-md transition-all duration-200 font-medium ${
                   viewMode === 'yearly'
-                    ? 'bg-green-600 text-white shadow-md transform scale-105'
-                    : 'text-gray-600 hover:text-gray-800 hover:bg-gray-200'
+                        ? 'bg-green-600 text-white shadow-md'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
-                📊 Yearly View
+                    📊 Yearly
               </button>
             </div>
 
@@ -800,17 +1017,17 @@ export default function AcademicCalendarPage() {
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1))}
-                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors hover:scale-110 transform"
+                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                   title="Previous Month"
                 >
                   ⬅️
                 </button>
-                <h2 className="text-xl font-semibold text-gray-800 min-w-48 text-center">
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 min-w-48 text-center">
                   {monthNames[viewDate.getMonth()]} {viewDate.getFullYear()}
                 </h2>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1))}
-                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors hover:scale-110 transform"
+                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                   title="Next Month"
                 >
                   ➡️
@@ -822,40 +1039,23 @@ export default function AcademicCalendarPage() {
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear() - 1, viewDate.getMonth()))}
-                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors hover:scale-110 transform"
+                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                   title="Previous Year"
                 >
                   ⬅️
                 </button>
-                <h2 className="text-xl font-semibold text-gray-800 min-w-32 text-center">
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 min-w-32 text-center">
                   {viewDate.getFullYear()}
                 </h2>
                 <button
                   onClick={() => setViewDate(new Date(viewDate.getFullYear() + 1, viewDate.getMonth()))}
-                  className="p-3 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors hover:scale-110 transform"
+                      className="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
                   title="Next Year"
                 >
                   ➡️
                 </button>
               </div>
             )}
-
-            {/* Action Buttons */}
-            <div className="flex gap-2 no-print">
-              <button
-                onClick={handlePrint}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors transform hover:scale-105 shadow-md"
-                title="Print Calendar"
-              >
-                🖨️ Print
-              </button>
-              <button
-                onClick={handleExportPDF}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors transform hover:scale-105 shadow-md"
-                title="Export as PDF"
-              >
-                📄 Export PDF
-              </button>
             </div>
           </div>
         </motion.div>
@@ -864,202 +1064,108 @@ export default function AcademicCalendarPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
-        >
-          <h3 className="text-lg font-semibold text-gray-700 mb-4">🏷️ Legend</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-red-50 border border-red-200">
-              <div className="w-4 h-4 bg-red-100 border border-red-200 rounded flex items-center justify-center">
-                🏖️
-              </div>
-              <span className="text-sm font-medium text-red-800">Holidays</span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-blue-50 border border-blue-200">
-              <div className="w-4 h-4 bg-blue-100 border border-blue-200 rounded flex items-center justify-center">
-                🎉
-              </div>
-              <span className="text-sm font-medium text-blue-800">Events</span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-yellow-50 border border-yellow-200">
-              <div className="w-4 h-4 bg-yellow-100 border border-yellow-200 rounded flex items-center justify-center">
-                📝
-              </div>
-              <span className="text-sm font-medium text-yellow-800">Exams</span>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-purple-50 border border-purple-200">
-              <div className="w-4 h-4 bg-purple-100 border border-purple-200 rounded flex items-center justify-center">
-                🌴
-              </div>
-              <span className="text-sm font-medium text-purple-800">Breaks</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Monthly Events Summary */}
-        {viewMode === 'monthly' && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8"
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
           >
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
-              <h3 className="text-xl font-bold text-gray-800">
-                📅 {monthNames[viewDate.getMonth()]} {viewDate.getFullYear()} - Special Events & Holidays
-              </h3>
-              
-              {/* Holiday Quick Navigation */}
-              <div className="flex flex-wrap gap-2">
-                <span className="text-sm text-gray-600 mr-2">Quick jump to holidays:</span>
-                {[0, 1, 2, 3, 7, 9, 11].map(monthIndex => {
-                  const monthHolidays = Object.keys(academicEvents).filter(dateKey => {
-                    const date = new Date(dateKey);
-                    return date.getFullYear() === viewDate.getFullYear() && 
-                           date.getMonth() === monthIndex &&
-                           academicEvents[dateKey].some(event => event.type === 'holiday');
-                  }).length;
-                  
-                  return monthHolidays > 0 ? (
-                    <button
-                      key={monthIndex}
-                      onClick={() => setViewDate(new Date(viewDate.getFullYear(), monthIndex))}
-                      className={`px-2 py-1 text-xs rounded-lg transition-colors ${
-                        viewDate.getMonth() === monthIndex
-                          ? 'bg-red-600 text-white'
-                          : 'bg-red-100 text-red-700 hover:bg-red-200'
-                      }`}
-                      title={`${monthHolidays} holiday(s) in ${monthNames[monthIndex]}`}
-                    >
-                      {monthNames[monthIndex].substring(0, 3)} ({monthHolidays})
-                    </button>
-                  ) : null;
-                })}
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* Holidays */}
-              <div className="bg-red-50 rounded-lg p-4 border border-red-200">
-                <h4 className="font-semibold text-red-800 mb-3 flex items-center gap-2">
-                  🏖️ Holidays ({monthStats.holidays})
-                </h4>
-                <div className="space-y-2">
-                  {calendarDays
-                    .filter(day => day.isCurrentMonth && day.isHoliday)
-                    .map(day => day.events.filter(event => event.type === 'holiday'))
-                    .flat()
-                    .map(event => (
-                      <div key={event.id} className="text-sm flex items-center gap-2 p-2 rounded-lg hover:bg-red-100 transition-colors cursor-pointer"
-                           onClick={() => setSelectedEvent(event)}>
-                        {event.image && (
-                          <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-red-200 flex-shrink-0">
-                            <img 
-                              src={getEventImage(event)} 
-                              alt={event.title}
-                              className="w-full h-full object-cover"
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                              }}
-                            />
-                          </div>
-                        )}
-                        <div className="flex-1">
-                          <div className="font-medium text-red-700 flex items-center gap-1">
-                            <span>{getEventIcon(event)}</span>
-                            {event.title}
-                          </div>
-                          <div className="text-red-600 text-xs">
-                            {calendarDays.find(day => day.events.some(e => e.id === event.id))?.date.getDate()}{' '}
-                            {monthNames[viewDate.getMonth()].substring(0, 3)}
-                          </div>
-                        </div>
+            <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">🏷️ Event Types</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {[
+                { type: 'holiday', icon: '🏖️', label: 'Holidays' },
+                { type: 'event', icon: '🎉', label: 'Events' },
+                { type: 'exam', icon: '📝', label: 'Exams' },
+                { type: 'break', icon: '🌴', label: 'Breaks' },
+                { type: 'sports', icon: '🏆', label: 'Sports' },
+                { type: 'cultural', icon: '🎭', label: 'Cultural' }
+              ].map(({ type, icon, label }) => (
+                <div key={type} className={`flex items-center gap-2 p-3 rounded-lg ${getEventTypeStyle(type)}`}>
+                  <span>{icon}</span>
+                  <span className="text-sm font-medium">{label}</span>
                       </div>
                     ))}
-                  {monthStats.holidays === 0 && (
-                    <div className="text-red-600 text-sm italic">No holidays this month</div>
-                  )}
-                </div>
-              </div>
-
-              {/* Events */}
-              <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
-                  🎉 Events ({monthStats.events})
-                </h4>
-                <div className="space-y-2">
-                  {calendarDays
-                    .filter(day => day.isCurrentMonth && day.events.some(event => event.type === 'event'))
-                    .map(day => day.events.filter(event => event.type === 'event'))
-                    .flat()
-                    .map(event => (
-                      <div key={event.id} className="text-sm">
-                        <div className="font-medium text-blue-700">{event.title}</div>
-                        <div className="text-blue-600 text-xs">
-                          {calendarDays.find(day => day.events.some(e => e.id === event.id))?.date.getDate()}{' '}
-                          {monthNames[viewDate.getMonth()].substring(0, 3)}
-                        </div>
-                      </div>
-                    ))}
-                  {monthStats.events === 0 && (
-                    <div className="text-blue-600 text-sm italic">No events this month</div>
-                  )}
-                </div>
-              </div>
-
-              {/* Exams */}
-              <div className="bg-yellow-50 rounded-lg p-4 border border-yellow-200">
-                <h4 className="font-semibold text-yellow-800 mb-3 flex items-center gap-2">
-                  📝 Exams
-                </h4>
-                <div className="space-y-2">
-                  {calendarDays
-                    .filter(day => day.isCurrentMonth && day.events.some(event => event.type === 'exam'))
-                    .map(day => day.events.filter(event => event.type === 'exam'))
-                    .flat()
-                    .map(event => (
-                      <div key={event.id} className="text-sm">
-                        <div className="font-medium text-yellow-700">{event.title}</div>
-                        <div className="text-yellow-600 text-xs">
-                          {calendarDays.find(day => day.events.some(e => e.id === event.id))?.date.getDate()}{' '}
-                          {monthNames[viewDate.getMonth()].substring(0, 3)}
-                        </div>
-                      </div>
-                    ))}
-                  {!calendarDays.some(day => day.isCurrentMonth && day.events.some(event => event.type === 'exam')) && (
-                    <div className="text-yellow-600 text-sm italic">No exams this month</div>
-                  )}
-                </div>
-              </div>
-
-              {/* Breaks */}
-              <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
-                <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
-                  🌴 Breaks
-                </h4>
-                <div className="space-y-2">
-                  {calendarDays
-                    .filter(day => day.isCurrentMonth && day.events.some(event => event.type === 'break'))
-                    .map(day => day.events.filter(event => event.type === 'break'))
-                    .flat()
-                    .map(event => (
-                      <div key={event.id} className="text-sm">
-                        <div className="font-medium text-purple-700">{event.title}</div>
-                        <div className="text-purple-600 text-xs">
-                          {calendarDays.find(day => day.events.some(e => e.id === event.id))?.date.getDate()}{' '}
-                          {monthNames[viewDate.getMonth()].substring(0, 3)}
-                        </div>
-                      </div>
-                    ))}
-                  {!calendarDays.some(day => day.isCurrentMonth && day.events.some(event => event.type === 'break')) && (
-                    <div className="text-purple-600 text-sm italic">No breaks this month</div>
-                  )}
-                </div>
-              </div>
             </div>
           </motion.div>
-        )}
 
+          {/* Admin Panel */}
+          <AnimatePresence>
+            {showAdminPanel && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 mb-8 transition-colors duration-300"
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+                    ⚙️ Event Management Panel
+                  </h3>
+                  <button
+                    onClick={() => openEventModal(new Date())}
+                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                  >
+                    ➕ Add New Event
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {Object.entries(events).slice(0, 12).map(([dateKey, dayEvents]) => (
+                    <div key={dateKey} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                      <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                        📅 {new Date(dateKey).toLocaleDateString('en-US', { 
+                          month: 'short', 
+                          day: 'numeric',
+                          year: 'numeric'
+                        })}
+                      </h4>
+                      <div className="space-y-2">
+                        {dayEvents.map((event) => (
+                          <div key={event.id} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-2 rounded">
+                            <div className="flex items-center gap-2">
+                              <span>{event.emoji}</span>
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                {event.title}
+                              </span>
+                              <span className={`text-xs px-2 py-1 rounded ${getEventTypeStyle(event.type)}`}>
+                                {event.type}
+                              </span>
+                            </div>
+                            <div className="flex gap-1">
+                              <button
+                                onClick={() => openEventModal(new Date(dateKey), event)}
+                                className="text-blue-500 hover:text-blue-700 text-sm"
+                                title="Edit Event"
+                              >
+                                ✏️
+                              </button>
+                              <button
+                                onClick={() => deleteEvent(dateKey, event.id)}
+                                className="text-red-500 hover:text-red-700 text-sm"
+                                title="Delete Event"
+                              >
+                                🗑️
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                        {dayEvents.length === 0 && (
+                          <p className="text-gray-500 text-sm">No events on this date</p>
+                        )}
+                      </div>
+                      <button
+                        onClick={() => openEventModal(new Date(dateKey))}
+                        className="mt-2 text-green-600 hover:text-green-800 text-sm flex items-center gap-1"
+                      >
+                        ➕ Add Event
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
         {/* Calendar Views */}
+            <div className="xl:col-span-3">
         <AnimatePresence mode="wait">
           {viewMode === 'monthly' ? (
             <motion.div
@@ -1068,12 +1174,12 @@ export default function AcademicCalendarPage() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-xl overflow-hidden"
+                    className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden transition-colors duration-300"
             >
               {/* Calendar Header */}
-              <div className="grid grid-cols-7 bg-gradient-to-r from-green-600 to-green-700 text-white">
+                    <div className="grid grid-cols-7 bg-gradient-to-r from-green-600 to-green-700 dark:from-green-700 dark:to-green-800 text-white">
                 {weekDaysShort.map((day, index) => (
-                  <div key={day} className="p-3 md:p-4 text-center font-semibold border-r border-green-500 last:border-r-0">
+                        <div key={day} className="p-3 md:p-4 text-center font-semibold border-r border-green-500 dark:border-green-600 last:border-r-0">
                     <div className="hidden md:block">{weekDays[index]}</div>
                     <div className="md:hidden">{day}</div>
                   </div>
@@ -1081,7 +1187,7 @@ export default function AcademicCalendarPage() {
               </div>
 
               {/* Calendar Grid */}
-              <div className="grid grid-cols-7 gap-1 p-1 bg-gray-100">
+                    <div className="grid grid-cols-7 gap-1 p-1 bg-gray-100 dark:bg-gray-900">
                 {calendarDays.map((day, index) => (
                   <motion.div
                     key={index}
@@ -1101,64 +1207,130 @@ export default function AcademicCalendarPage() {
                       }
                     }}
                     onMouseLeave={() => setShowTooltip({ show: false, x: 0, y: 0, event: null })}
-                    onClick={() => {
-                      if (day.events.length > 0) {
-                        setSelectedEvent(day.events[0]);
-                      }
-                    }}
-                  >
-                    {/* Holiday Corner Banner */}
-                    {day.isHoliday && (
-                      <div className="absolute top-0 right-0 w-0 h-0 border-l-[20px] border-l-transparent border-t-[20px] border-t-red-500">
-                        <span className="absolute -top-4 -right-3 text-white text-xs rotate-45 transform">🏖️</span>
-                      </div>
-                    )}
-                    
-                    <div className={`font-bold mb-1 flex items-center justify-between ${day.isToday ? 'text-blue-700' : day.isCurrentMonth ? 'text-gray-800' : 'text-gray-400'}`}>
-                      <span className={day.isHoliday ? 'text-red-700' : ''}>{day.date.getDate()}</span>
-                      <div className="flex items-center gap-1">
-                        {day.isToday && <span className="text-blue-500">⭐</span>}
-                        {day.isHoliday && <span className="text-red-600 text-sm">HOLIDAY</span>}
-                        {day.events.some(e => e.type === 'exam') && <span className="text-yellow-500">📝</span>}
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      {day.events.slice(0, day.isHoliday ? 3 : 2).map((event) => (
-                        <div
-                          key={event.id}
-                          className={`text-xs px-1 py-0.5 rounded border ${getEventTypeStyle(event.type)} flex items-center gap-1 font-medium ${
-                            event.type === 'holiday' ? 'font-bold shadow-sm relative' : ''
-                          }`}
-                          title={event.description || event.title}
-                        >
-                          {/* Event Image for holidays */}
-                          {event.type === 'holiday' && event.image && (
-                            <div className="w-4 h-4 rounded-full overflow-hidden border">
-                              <img 
-                                src={getEventImage(event)} 
-                                alt={event.title}
-                                className="w-full h-full object-cover"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
-                            </div>
-                          )}
-                          <span>{getEventIcon(event)}</span>
-                          <span className="truncate">
-                            {event.type === 'holiday' 
-                              ? event.title.length > 8 ? `${event.title.substring(0, 6)}...` : event.title
-                              : event.title.length > 8 ? `${event.title.substring(0, 6)}...` : event.title
+                                              onClick={() => {
+                            if (showAdminPanel) {
+                              openEventModal(day.date);
+                            } else if (day.events.length > 0) {
+                              setSelectedEvent(day.events[0]);
                             }
-                          </span>
-                        </div>
-                      ))}
-                      {day.events.length > (day.isHoliday ? 3 : 2) && (
-                        <div className="text-xs text-gray-500 font-medium bg-gray-100 rounded px-1 py-0.5">
-                          +{day.events.length - (day.isHoliday ? 3 : 2)} more
-                        </div>
-                      )}
-                    </div>
+                          }}
+                  >
+                                                    <div className={`font-bold mb-1 flex items-center justify-between text-sm ${
+                            day.isToday 
+                              ? 'text-blue-700 dark:text-blue-300' 
+                              : day.isCurrentMonth 
+                                ? 'text-gray-800 dark:text-gray-200' 
+                                : 'text-gray-400 dark:text-gray-600'
+                          }`}>
+                            <div className="flex items-center gap-1">
+                              <span>{day.date.getDate()}</span>
+                              {/* Pinned Holiday Indicator */}
+                              {day.events.some(event => event.type === 'holiday') && (
+                                <span className="text-red-600 text-xs animate-pulse" title="Holiday Date">📌</span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1">
+                              {day.isToday && <span className="text-blue-500 text-xs">●</span>}
+                              {/* Holiday Counter */}
+                              {(() => {
+                                const holidayCount = day.events.filter(event => event.type === 'holiday').length;
+                                const specialEventCount = day.events.filter(event => 
+                                  event.type === 'event' || event.type === 'sports' || event.type === 'cultural'
+                                ).length;
+                                
+                                return (
+                                  <div className="flex items-center gap-1">
+                                    {holidayCount > 0 && (
+                                      <span className="bg-red-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold shadow-lg border-2 border-red-200" title={`📌 ${holidayCount} Pinned Holiday${holidayCount > 1 ? 's' : ''}`}>
+                                        {holidayCount}
+                                      </span>
+                                    )}
+                                    {specialEventCount > 0 && (
+                                      <span className="bg-blue-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold" title={`${specialEventCount} Special Event${specialEventCount > 1 ? 's' : ''}`}>
+                                        {specialEventCount}
+                                      </span>
+                                    )}
+                                  </div>
+                                );
+                              })()}
+                            </div>
+                          </div>
+                          
+                                              <div className="space-y-1">
+                            {/* Pinned Holidays - Always Show First */}
+                            {day.events
+                              .filter(event => event.type === 'holiday')
+                              .map((event) => (
+                                <div
+                                  key={event.id}
+                                  className={`text-xs px-1 py-0.5 rounded ${getEventTypeStyle(event.type)} flex items-center gap-1 truncate relative`}
+                                  title={`📌 PINNED HOLIDAY: ${event.title}${event.time ? ` at ${event.time}` : ''}`}
+                                >
+                                  <span className="text-red-600 text-xs">📌</span>
+                                  <span className="text-xs">{event.emoji}</span>
+                                  <span className="truncate text-xs font-bold">
+                                    {event.title.length > 6 ? `${event.title.substring(0, 6)}...` : event.title}
+                                  </span>
+                                  <div className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border border-white dark:border-gray-800"></div>
+                                </div>
+                              ))}
+                            
+                            {/* Other Events */}
+                            {day.events
+                              .filter(event => event.type !== 'holiday')
+                              .slice(0, day.events.filter(event => event.type === 'holiday').length > 0 ? 1 : 2)
+                              .map((event) => (
+                                <div
+                                  key={event.id}
+                                  className={`text-xs px-1 py-0.5 rounded ${getEventTypeStyle(event.type)} flex items-center gap-1 truncate`}
+                                  title={`${event.title}${event.time ? ` at ${event.time}` : ''}`}
+                                >
+                                  <span className="text-xs">{event.emoji}</span>
+                                  <span className="truncate text-xs">
+                                    {event.title.length > 8 ? `${event.title.substring(0, 8)}...` : event.title}
+                                  </span>
+                                </div>
+                              ))}
+                            
+                            {/* More Events Counter */}
+                            {(() => {
+                              const holidayCount = day.events.filter(event => event.type === 'holiday').length;
+                              const otherEventsCount = day.events.filter(event => event.type !== 'holiday').length;
+                              const shownOtherEvents = holidayCount > 0 ? 1 : 2;
+                              const remainingEvents = otherEventsCount - shownOtherEvents;
+                              
+                              return remainingEvents > 0 && (
+                                <div className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 rounded px-1 py-0.5">
+                                  +{remainingEvents} more
+                                </div>
+                              );
+                            })()}
+                            
+                            {/* Event Summary Counts */}
+                            {day.events.length > 0 && (
+                              <div className="flex flex-wrap gap-1 mt-1">
+                                {(() => {
+                                  const examCount = day.events.filter(event => event.type === 'exam').length;
+                                  const breakCount = day.events.filter(event => event.type === 'break').length;
+                                  
+                                  return (
+                                    <>
+                                      {examCount > 0 && (
+                                        <span className="bg-yellow-500 text-white text-xs rounded-full px-1 py-0.5 font-bold flex items-center gap-1" title={`${examCount} Exam${examCount > 1 ? 's' : ''}`}>
+                                          📝{examCount}
+                                        </span>
+                                      )}
+                                      {breakCount > 0 && (
+                                        <span className="bg-purple-500 text-white text-xs rounded-full px-1 py-0.5 font-bold flex items-center gap-1" title={`${breakCount} Break${breakCount > 1 ? 's' : ''}`}>
+                                          🌴{breakCount}
+                                        </span>
+                                      )}
+                                    </>
+                                  );
+                                })()}
+                              </div>
+                            )}
+                          </div>
                   </motion.div>
                 ))}
               </div>
@@ -1170,36 +1342,29 @@ export default function AcademicCalendarPage() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-xl p-4 md:p-6"
+                    className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 transition-colors duration-300"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {Array.from({ length: 12 }, (_, monthIndex) => {
                   const monthDays = generateCalendarDays(viewDate.getFullYear(), monthIndex);
-                  const monthWorkingDays = monthDays.filter(day => 
-                    day.isCurrentMonth && !day.isWeekend && !day.isHoliday
-                  ).length;
-                  const monthHolidays = monthDays.filter(day => 
-                    day.isCurrentMonth && day.isHoliday
-                  ).length;
-                  
                   return (
                     <motion.div 
                       key={monthIndex}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: monthIndex * 0.1 }}
-                      className="border-2 border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-green-300 transition-all duration-300 cursor-pointer transform hover:scale-105"
+                            transition={{ duration: 0.5, delay: monthIndex * 0.05 }}
+                            className="border-2 border-gray-200 dark:border-gray-700 rounded-xl p-4 hover:shadow-lg hover:border-green-300 dark:hover:border-green-600 transition-all duration-300 cursor-pointer"
                       onClick={() => {
                         setViewDate(new Date(viewDate.getFullYear(), monthIndex));
                         setViewMode('monthly');
                       }}
                     >
-                      <h3 className="font-bold text-center mb-3 text-gray-700 text-lg">
+                            <h3 className="font-bold text-center mb-3 text-gray-700 dark:text-gray-300 text-lg">
                         {monthNames[monthIndex]}
                       </h3>
                       <div className="grid grid-cols-7 gap-1 text-xs mb-3">
                         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, dayIndex) => (
-                          <div key={`${monthIndex}-header-${dayIndex}`} className="text-center font-bold text-gray-600 p-1">
+                                <div key={`${monthIndex}-header-${dayIndex}`} className="text-center font-bold text-gray-600 dark:text-gray-400 p-1">
                             {day}
                           </div>
                         ))}
@@ -1209,30 +1374,20 @@ export default function AcademicCalendarPage() {
                             className={`text-center p-1 text-xs rounded transition-colors ${
                               day.isCurrentMonth
                                 ? day.isToday
-                                  ? 'bg-blue-200 text-blue-800 font-bold'
+                                        ? 'bg-blue-200 dark:bg-blue-800 text-blue-800 dark:text-blue-200 font-bold'
                                   : day.isHoliday
-                                  ? 'bg-red-100 text-red-600 font-semibold'
+                                        ? 'bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400'
                                   : day.events.length > 0
-                                  ? 'bg-green-100 text-green-600'
+                                        ? 'bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400'
                                   : day.isWeekend
-                                  ? 'text-gray-400'
-                                  : 'text-gray-700 hover:bg-gray-100'
-                                : 'text-gray-300'
+                                        ? 'text-gray-400 dark:text-gray-600'
+                                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                                      : 'text-gray-300 dark:text-gray-700'
                             }`}
                           >
                             {day.date.getDate()}
                           </div>
                         ))}
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs">
-                        <div className="text-center p-2 bg-blue-50 rounded">
-                          <div className="font-bold text-blue-600">{monthWorkingDays}</div>
-                          <div className="text-blue-500">Working</div>
-                        </div>
-                        <div className="text-center p-2 bg-red-50 rounded">
-                          <div className="font-bold text-red-600">{monthHolidays}</div>
-                          <div className="text-red-500">Holidays</div>
-                        </div>
                       </div>
                     </motion.div>
                   );
@@ -1241,6 +1396,62 @@ export default function AcademicCalendarPage() {
             </motion.div>
           )}
         </AnimatePresence>
+            </div>
+
+            {/* Upcoming Events Sidebar */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="xl:col-span-1"
+            >
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-4 md:p-6 sticky top-4 transition-colors duration-300">
+                <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
+                  🗓️ Upcoming Events
+                </h3>
+                
+                <div className="space-y-3 max-h-96 overflow-y-auto">
+                  {upcomingEvents.length > 0 ? (
+                    upcomingEvents.map(({ date, event }, index) => (
+                      <motion.div
+                        key={`${event.id}-${index}`}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.1 }}
+                        className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow cursor-pointer"
+                        onClick={() => setSelectedEvent(event)}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="text-2xl">{event.emoji}</div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-gray-800 dark:text-gray-200 text-sm mb-1">
+                              {event.title}
+                            </h4>
+                            <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                              {date.toLocaleDateString('en-US', { 
+                                month: 'short', 
+                                day: 'numeric',
+                                weekday: 'short'
+                              })}
+                              {event.time && ` at ${event.time}`}
+                            </p>
+                            <span className={`inline-block ${getEventTypeStyle(event.type)}`}>
+                              {event.type.charAt(0).toUpperCase() + event.type.slice(1)}
+                            </span>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))
+                  ) : (
+                    <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                      <div className="text-4xl mb-2">📅</div>
+                      <p className="text-sm">No upcoming events in the next 7 days</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
         {/* Tooltip */}
         <AnimatePresence>
@@ -1249,119 +1460,132 @@ export default function AcademicCalendarPage() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
-              className="fixed z-50 bg-gray-800 text-white px-4 py-3 rounded-lg shadow-2xl pointer-events-none max-w-xs"
+                className="fixed z-50 bg-gray-800 dark:bg-gray-900 text-white px-4 py-3 rounded-lg shadow-2xl pointer-events-none max-w-xs"
               style={{
                 left: Math.min(showTooltip.x - 100, window.innerWidth - 250),
                 top: showTooltip.y - 60,
               }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <span>{getEventIcon(showTooltip.event)}</span>
+                  <span>{showTooltip.event.emoji}</span>
                 <div className="font-semibold">{showTooltip.event.title}</div>
               </div>
+                {showTooltip.event.time && (
+                  <div className="text-sm text-gray-300 mb-1">🕐 {showTooltip.event.time}</div>
+                )}
               {showTooltip.event.description && (
                 <div className="text-sm text-gray-300">{showTooltip.event.description}</div>
               )}
               <div className="absolute bottom-0 left-1/2 transform translate-y-1 -translate-x-1/2">
-                <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-800"></div>
+                  <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-800 dark:border-t-gray-900"></div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Event Modal */}
-        <AnimatePresence>
-          {selectedEvent && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-              onClick={() => setSelectedEvent(null)}
-            >
+                  {/* Event Modal */}
+          <AnimatePresence>
+            {selectedEvent && (
               <motion.div
-                initial={{ scale: 0.7, opacity: 0, y: 50 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.7, opacity: 0, y: 50 }}
-                className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl overflow-hidden"
-                onClick={(e) => e.stopPropagation()}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+                onClick={() => setSelectedEvent(null)}
               >
-                {/* Event Image Header */}
-                {selectedEvent.image && (
-                  <div className="relative h-40 -m-6 mb-6 overflow-hidden">
-                    <img 
-                      src={getEventImage(selectedEvent)} 
-                      alt={selectedEvent.title}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.parentElement!.style.display = 'none';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    <div className="absolute top-4 right-4">
-                      <button
-                        onClick={() => setSelectedEvent(null)}
-                        className="text-white hover:text-gray-300 text-2xl w-8 h-8 flex items-center justify-center rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-sm transition-colors"
-                      >
-                        ×
-                      </button>
-                    </div>
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="text-3xl">{getEventIcon(selectedEvent)}</span>
-                        <h3 className="text-xl font-bold">{selectedEvent.title}</h3>
-                      </div>
-                      <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium bg-white/20 backdrop-blur-sm border border-white/30`}>
-                        <span>{getEventIcon(selectedEvent)}</span>
-                        {selectedEvent.type.charAt(0).toUpperCase() + selectedEvent.type.slice(1)}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Fallback header when no image */}
-                {!selectedEvent.image && (
+                <motion.div
+                  initial={{ scale: 0.7, opacity: 0, y: 50 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.7, opacity: 0, y: 50 }}
+                  className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-md w-full shadow-2xl transition-colors duration-300"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">{getEventIcon(selectedEvent)}</span>
-                      <h3 className="text-xl font-bold text-gray-800">{selectedEvent.title}</h3>
+                      <span className="text-3xl">{selectedEvent.emoji}</span>
+                      <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200">{selectedEvent.title}</h3>
                     </div>
                     <button
                       onClick={() => setSelectedEvent(null)}
-                      className="text-gray-400 hover:text-gray-600 text-2xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+                      className="text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 text-2xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                     >
                       ×
                     </button>
                   </div>
-                )}
 
-                {!selectedEvent.image && (
                   <div className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium mb-4 ${getEventTypeStyle(selectedEvent.type)}`}>
-                    <span>{getEventIcon(selectedEvent)}</span>
+                    <span>{selectedEvent.emoji}</span>
                     {selectedEvent.type.charAt(0).toUpperCase() + selectedEvent.type.slice(1)}
                   </div>
-                )}
 
-                {selectedEvent.description && (
-                  <p className="text-gray-600 leading-relaxed mb-4">{selectedEvent.description}</p>
-                )}
+                  {selectedEvent.time && (
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-3">
+                      <span>🕐</span>
+                      <span>{selectedEvent.time}</span>
+                    </div>
+                  )}
 
-                <div className="flex justify-end">
-                  <button
-                    onClick={() => setSelectedEvent(null)}
-                    className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                  >
-                    Close
-                  </button>
-                </div>
+                  {selectedEvent.description && (
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{selectedEvent.description}</p>
+                  )}
+
+                  <div className="flex justify-end">
+                    <button
+                      onClick={() => setSelectedEvent(null)}
+                      className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            )}
+          </AnimatePresence>
+
+          {/* Event Creation/Edit Modal */}
+          <AnimatePresence>
+            {showEventModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+                onClick={closeEventModal}
+              >
+                <motion.div
+                  initial={{ scale: 0.7, opacity: 0, y: 50 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.7, opacity: 0, y: 50 }}
+                  className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-md w-full shadow-2xl transition-colors duration-300"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <EventForm
+                    selectedDate={selectedDate}
+                    editingEvent={editingEvent}
+                    onSave={(eventData) => {
+                      const dateKey = (selectedDate || new Date()).toISOString().split('T')[0];
+                      if (editingEvent) {
+                        editEvent(dateKey, editingEvent.id, eventData);
+                      } else {
+                        const newEvent = {
+                          ...eventData,
+                          id: Date.now().toString()
+                        };
+                        addEvent(dateKey, newEvent);
+                      }
+                      closeEventModal();
+                    }}
+                    onCancel={closeEventModal}
+                  />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
       </div>
 
       <br /><br /><br /><br />
       <Footer />
     </main>
+    </div>
   );
 } 

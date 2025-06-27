@@ -87,7 +87,7 @@ const Header = () => {
       dropdown: [
         { name: 'Faculty', href: 'academics/faculty' },
         { name: 'Assessment & Evaluation', href: 'academics/assessment' },
-        { name: 'Academic Calendar', href: '' },
+        { name: 'Academic Calendar', href: '/academic-calendar' },
       ]
     },
     { 
