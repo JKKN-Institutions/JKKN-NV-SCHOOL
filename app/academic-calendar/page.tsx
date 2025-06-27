@@ -970,14 +970,8 @@ export default function AcademicCalendarPage() {
 
               {/* View Mode & Navigation */}
               <div className="flex flex-col sm:flex-row items-center gap-4">
-                {/* Admin Panel Toggle */}
-                <button
-                  onClick={() => setShowAdminPanel(!showAdminPanel)}
-                  className={`p-3 rounded-lg transition-colors ${showAdminPanel ? 'bg-green-600 text-white' : 'bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
-                  title="Event Management"
-                >
-                  ⚙️
-                </button>
+                
+                
 
                 {/* Dark Mode Toggle */}
                 <button
