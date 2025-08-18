@@ -131,7 +131,7 @@ const ActivitiesPage = () => {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pt-20">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pt-0 md:pt-16 lg:pt-20">
                  {/* Hero Section */}
          <motion.div 
            className="relative overflow-hidden bg-white py-8 md:py-16 lg:py-20"
@@ -148,23 +148,15 @@ const ActivitiesPage = () => {
                  animate={{ x: 0, opacity: 1 }}
                  transition={{ duration: 0.8, delay: 0.2 }}
                >
-                 {/* Try It Now Label */}
-                 <motion.div
-                   className="inline-flex items-center px-4 py-2 bg-green-100 text-green-700 text-sm font-semibold rounded-full mb-6"
-                   initial={{ y: 20, opacity: 0 }}
-                   animate={{ y: 0, opacity: 1 }}
-                   transition={{ duration: 0.6, delay: 0.3 }}
-                 >
-                   TRY IT NOW!
-                 </motion.div>
-
-                 {/* Main Heading */}
-                 <motion.h1 
-                   className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight"
-                   initial={{ y: 30, opacity: 0 }}
-                   animate={{ y: 0, opacity: 1 }}
-                   transition={{ duration: 0.8, delay: 0.4 }}
-                 >
+                                   
+                  
+                   {/* Main Heading */}
+                   <motion.h1 
+                     className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight pt-8 md:pt-0"
+                     initial={{ y: 30, opacity: 0 }}
+                     animate={{ y: 0, opacity: 1 }}
+                     transition={{ duration: 0.8, delay: 0.4 }}
+                   >
                    Extracurricular Activities
                  </motion.h1>
 
