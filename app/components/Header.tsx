@@ -66,9 +66,11 @@ const Header = () => {
         { name: 'Our Trust', href: '/our-trust' },
         { name: 'Our History', href: '/history' },
         { name: 'Our Management', href: '/management' },
+        { name: 'Our Team', href: '/our-team' },
         { name: 'The Principal', href: '/principal-message' },
         { name: 'Vision & Mission', href: '/mission' },
         { name: 'Why JKKN?', href: '/why-jkkn' },
+        { name: 'Our Team', href: '/our-team' },
       ]
     },
     { 
