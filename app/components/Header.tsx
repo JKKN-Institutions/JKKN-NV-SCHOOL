@@ -69,8 +69,7 @@ const Header = () => {
         { name: 'Our Team', href: '/our-team' },
         { name: 'The Principal', href: '/principal-message' },
         { name: 'Vision & Mission', href: '/mission' },
-        { name: 'Why JKKN?', href: '/why-jkkn' },
-        { name: 'Our Team', href: '/our-team' },
+        { name: 'Why JKKN?', href: '/why-jkkn' }
       ]
     },
     { 
@@ -114,17 +113,27 @@ const Header = () => {
         { name: 'Lab', href: '/lab' },
       ]
     },
-    // { 
-    //   name: 'Infrastructure', 
-    //   href: '#infrastructure',
-    //   dropdown: [
-    //     { name: 'Staffs Details', href: 'infrastructure/staff' },
-    //     { name: 'Committees & Clubs', href: 'infrastructure/committees' },
-    //   ]
-    // },
-    { name: 'Activities', href: '/activities' },
-    { name: 'Gallery', href: 'gallery' },
-    { name: 'Contact', href: 'contact' }
+    { 
+      name: 'Parents', 
+      href: '',
+      dropdown: [
+        { name: 'Parent-Teacher Association', href: '/pt-association' },
+        { name: 'Parental Involvement', href: '/parental-involvement' },
+        { name: 'Communication', href: '/communication' },
+        { name: 'Resources', href: '/resources' },
+      ]
+    },
+    { 
+      name: 'Events', 
+      href: '',
+      dropdown: [
+        { name: 'School News', href: '/news' },
+        { name: 'Upcoming Events', href: '/events' },
+        { name: 'Event Highlights', href: '/highlights' },
+      ]
+    },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Contact', href: '/contact' }
   ];
 
   return (
@@ -155,8 +164,8 @@ const Header = () => {
             />
           </motion.div>
 
-          {/* Navigation Menu - Center (Hidden on mobile/tablet) */}
-          <div className="hidden xl:flex items-center justify-center flex-1 max-w-4xl 2xl:max-w-5xl mx-2 sm:mx-3 md:mx-4">
+          {/* Navigation Menu - Center (Visible from lg) */}
+          <div className="hidden lg:flex items-center justify-center flex-1 max-w-5xl 2xl:max-w-6xl mx-2 sm:mx-3 md:mx-4">
             <div className="flex items-center space-x-2 sm:space-x-3 xl:space-x-4 2xl:space-x-6">
               {menuItems.map((item, index) => (
                 <div
@@ -219,8 +228,8 @@ const Header = () => {
             </div>
           </div>
 
-          {/* Compact Navigation for Large screens (lg to xl) */}
-          <div className="hidden lg:flex xl:hidden items-center justify-center flex-1 mx-2 lg:mx-4">
+          {/* Compact Navigation for Large screens (disabled to show full menu) */}
+          <div className="hidden">
             <div className="flex items-center space-x-2 lg:space-x-4">
               {/* Show only essential menu items */}
               {menuItems.slice(0, 5).map((item, index) => (
