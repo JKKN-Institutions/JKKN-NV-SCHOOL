@@ -377,7 +377,11 @@ export default function PrincipalMessage() {
             
             <div className="relative z-10">
               <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-8 first-letter:text-6xl first-letter:font-bold first-letter:text-blue-600 first-letter:float-left first-letter:mr-3 first-letter:mt-1">
-              Dear Students, Parents, and Esteemed Visitors
+              Dear Students, Parents, and Esteemed Visitors,
+              </p>
+              
+              <p className="text-base text-gray-700 leading-relaxed mb-6">
+              Welcome to Nattraja Vidhyalya , Kumarapalayam!
               </p>
               
               <p className="text-base text-gray-700 leading-relaxed mb-6">
@@ -389,7 +393,7 @@ export default function PrincipalMessage() {
               </p>
               
               <p className="text-base text-gray-700 leading-relaxed mb-6">
-              We offer a curriculum that is designed to meet the highest standards of the board, ensuring that our students are well-prepared for the challenges of the future. Our focus is on fostering critical thinking, creativity, and a lifelong love for learning. Beyond academics, we provide ample opportunities for our students to explore their interests and talents through a wide range of extracurricular activities
+              We offer a curriculum that is designed to meet the highest standards of the  board, ensuring that our students are well-prepared for the challenges of the future. Our focus is on fostering critical thinking, creativity, and a lifelong love for learning. Beyond academics, we provide ample opportunities for our students to explore their interests and talents through a wide range of extracurricular activities.
               </p>
               
               <p className="text-base text-gray-700 leading-relaxed mb-8">
