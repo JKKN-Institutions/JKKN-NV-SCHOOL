@@ -41,6 +41,7 @@ export default function AdmissionPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
+              className="order-1 lg:order-none"
               initial="hidden"
               animate="visible"
               variants={fadeIn}
@@ -74,7 +75,7 @@ export default function AdmissionPage() {
             </motion.div>
 
             <motion.div
-              className="relative order-first lg:order-none"
+              className="relative order-2 lg:order-none"
               initial="hidden"
               animate="visible"
               variants={scaleIn}
