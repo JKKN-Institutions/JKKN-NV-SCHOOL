@@ -370,8 +370,7 @@ export default function MissionAndCoreValues() {
                   Our Mission
                 </h1>
                 <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                  To empower students with knowledge, skills, and values for a successful future. 
-                  We believe in creating an environment where every student can thrive and reach their full potential.
+                  Cultivate a progressive learning environment that encourages students to explore new ideas, think critically, and embrace challenges.
                 </p>
               </div>
 
@@ -410,8 +409,7 @@ export default function MissionAndCoreValues() {
                   Our Vision
                 </h1>
                 <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                  To be a beacon of educational excellence, shaping future leaders who will make a positive impact on society. 
-                  We envision a world where every student has the opportunity to reach for the stars and achieve their dreams.
+                  To be a forward-thinking and innovative school that fosters critical thinking, problem-solving, and adaptability in students, equipping them to navigate and shape the future.
                 </p>
               </div>
 
