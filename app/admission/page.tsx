@@ -87,12 +87,7 @@ export default function AdmissionPage() {
                   <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-blue-300 to-purple-300 opacity-35 blur-3xl" />
                   {/* Primary gradient disc */}
                   <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-200 to-pink-200 opacity-40 blur-2xl" />
-                  {/* Concentric rings */}
-                  <div className="absolute inset-2 rounded-full border border-blue-300/40" />
-                  <div className="absolute inset-6 rounded-full border-2 border-purple-300/30" />
-                  <div className="absolute inset-10 rounded-full border-2 border-dashed border-rose-300/40 animate-spin" style={{ animationDuration: '18s' }} />
-                  <div className="absolute inset-14 rounded-full border border-dashed border-cyan-300/40 animate-spin" style={{ animationDuration: '12s' }} />
-                  {/* Inner gradient layers */}
+                  {/* Inner gradient layers (no borders) */}
                   <div className="absolute inset-16 rounded-full bg-gradient-to-br from-indigo-200/60 to-emerald-200/50 opacity-70 blur-md" />
                   <div className="absolute inset-24 rounded-full bg-gradient-to-tr from-pink-200/60 via-transparent to-blue-200/50" />
                   <div className="absolute inset-28 rounded-full bg-gradient-to-br from-emerald-200/40 to-blue-200/30 blur" />
@@ -126,8 +121,8 @@ export default function AdmissionPage() {
           <div className="relative rounded-3xl border border-blue-100 bg-white shadow-xl">
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5" />
             <div className="relative p-6 md:p-10">
-              <div className="flex items-start md:items-center gap-4">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg">
+              <div className="flex flex-col md:flex-row items-center md:items-center text-center md:text-left gap-3 md:gap-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg flex-shrink-0">
                   <GraduationCap size={26} />
                 </div>
                 <div>
