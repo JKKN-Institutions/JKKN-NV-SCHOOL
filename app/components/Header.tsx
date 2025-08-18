@@ -94,7 +94,7 @@ const Header = () => {
       name: 'Student Life', 
       href: '#student-life',
       dropdown: [
-        { name: 'Extracurricular Activities', href: 'student-life/activities' },
+        { name: 'Extracurricular Activities', href: '/activities' },
         { name: 'Student Councils & Committees', href: 'student-life/councils' },
         { name: 'Events & Celebrations', href: 'student-life/events' },
         { name: 'Student Achievements', href: 'student-life/achievements' },
@@ -120,6 +120,7 @@ const Header = () => {
     //     { name: 'Committees & Clubs', href: 'infrastructure/committees' },
     //   ]
     // },
+    { name: 'Activities', href: '/activities' },
     { name: 'Gallery', href: 'gallery' },
     { name: 'Contact', href: 'contact' }
   ];

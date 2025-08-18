@@ -59,10 +59,10 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-[54px] font-bold text-gray-900 leading-tight"
             >
-              Nattaraja
+              Nattraja
               <br />
               <span className=" text-[60px] bg-gradient-to-r from-orange-600 to-purple-600 bg-clip-text text-transparent relative">
-                Vidhyalay
+              Vidhyalya
                 <div className="absolute -bottom-1 md:-bottom-2 left-0 lg:left-0 w-16 md:w-20 lg:w-24 h-0.5 md:h-1 bg-gradient-to-r from-orange-400 to-purple-400 rounded-full mx-auto lg:mx-0"></div>
               </span>
             </motion.h1>
