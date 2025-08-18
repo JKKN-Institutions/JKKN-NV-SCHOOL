@@ -86,9 +86,11 @@ const Header = () => {
       name: 'Academics', 
       href: '#academics',
       dropdown: [
+        { name: 'Curriculum Overview', href: 'curriculum-overview' },
+        { name: 'Departments', href: 'departments' },
         { name: 'Faculty', href: 'academics/faculty' },
         { name: 'Assessment & Evaluation', href: 'academics/assessment' },
-        { name: 'Academic Calendar', href: '/academic-calendar' },
+        { name: 'Academic Calendar', href: '/pdf/Academic-Planner-2025-26.pdf' },
       ]
     },
     { 
@@ -132,7 +134,10 @@ const Header = () => {
         { name: 'Event Highlights', href: '/highlights' },
       ]
     },
-    { name: 'Gallery', href: '/gallery' },
+    { name: 'Gallery', href: '',dropdown: [
+      { name: 'Photo Gallery', href: '/gallery' },
+      { name: 'Video Gallery', href: '/video-gallery' },
+    ] },
     { name: 'Contact', href: '/contact' }
   ];
 

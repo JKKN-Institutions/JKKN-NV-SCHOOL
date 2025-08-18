@@ -16,7 +16,7 @@ export default function ContactInfo() {
           <Phone className="text-green-700 w-6 h-6" />
           <div>
             <h2 className="text-lg font-semibold text-gray-800">Phone</h2>
-            <p className="text-green-700 text-base font-medium">(91) 99658 91999</p>
+            <p className="text-green-700 text-base font-medium">(91) 99943 44986</p>
           </div>
         </div>
 
@@ -25,7 +25,7 @@ export default function ContactInfo() {
           <Mail className="text-green-700 w-6 h-6" />
           <div>
             <h2 className="text-lg font-semibold text-gray-800">Email</h2>
-            <p className="text-green-700 text-base font-medium">Email: school@jkkn.org</p>
+            <p className="text-green-700 text-base font-medium">Email: nattrajavidhyalya@jkkn.ac.in</p>
           </div>
         </div>
       </div>

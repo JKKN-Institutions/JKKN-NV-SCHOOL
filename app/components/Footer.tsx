@@ -197,11 +197,11 @@ const Footer = () => {
                 </div>
                 <div className="flex items-center space-x-3 text-gray-800">
                   <Phone className="w-5 h-5 text-blue-600" />
-                  <span>+91 99658 91999</span>
+                  <span>+91 99943 44986</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-800">
                   <Mail className="w-5 h-5 text-blue-600" />
-                  <span>school@jkkn.org</span>
+                  <span>nattrajavidhyalya@jkkn.ac.in</span>
                 </div>
               </div>
             </motion.div>
