@@ -69,7 +69,8 @@ const Header = () => {
         { name: 'Our Team', href: '/our-team' },
         { name: 'The Principal', href: '/principal-message' },
         { name: 'Vision & Mission', href: '/mission' },
-        { name: 'Why JKKN?', href: '/why-jkkn' }
+        { name: 'Why JKKN?', href: '/why-jkkn' },
+        { name: 'Mandatory Disclosures', href: '/mandatory-disclosures' }
       ]
     },
     { 
@@ -134,6 +135,7 @@ const Header = () => {
         { name: 'Event Highlights', href: '/highlights' },
       ]
     },
+    { name:'Mandatory Disclosures', href:'/mandatory-disclosures'},
     { name: 'Gallery', href: '',dropdown: [
       { name: 'Photo Gallery', href: '/gallery' },
       { name: 'Video Gallery', href: '/video-gallery' },
