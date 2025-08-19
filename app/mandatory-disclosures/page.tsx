@@ -38,12 +38,12 @@ const MandatoryDisclosures = () => {
     <div className="min-h-screen bg-[#fbfbf3]">
       <Header />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-32 pb-10">
         <h1 className="sr-only">Mandatory Public Disclosure</h1>
 
         <div className="space-y-12">
           {/* A: General Information */}
-          <section>
+          <section className="pt-6 sm:pt-8">
             <h2 className="text-xl font-semibold text-gray-800 mb-4">A: GENERAL INFORMATION:</h2>
             <div className="overflow-x-auto">
               <table className="w-full border border-gray-200 text-sm">
