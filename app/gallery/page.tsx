@@ -93,11 +93,9 @@ export default function Gallery() {
         <Header />
       </Suspense>
       <main className="pt-20">
-        <div className="max-w-7xl mx-auto px-4 py-12">
-          <Suspense fallback={<GallerySkeleton />}>
-            <GalleryGrid />
-          </Suspense>
-        </div>
+        <Suspense fallback={<GallerySkeleton />}>
+          <GalleryGrid />
+        </Suspense>
       </main>
       <Suspense fallback={<FooterSkeleton />}>
         <Footer />

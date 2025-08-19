@@ -59,7 +59,30 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-[54px] font-bold text-gray-900 leading-tight"
             >
-              Nattraja
+              <span className="relative">
+                <span className="text-[54px] bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent relative z-10">
+                  Nattraja
+                </span>
+                {/* Circular background animation */}
+                <motion.div
+                  animate={{ 
+                    scale: [1, 1.1, 1],
+                    rotate: [0, 360]
+                  }}
+                  transition={{ 
+                    duration: 8, 
+                    repeat: Infinity, 
+                    ease: "easeInOut" 
+                  }}
+                  className="absolute inset-0 -z-10 w-full h-full bg-gradient-to-r from-blue-200 to-cyan-200 rounded-full opacity-30 blur-sm"
+                  style={{
+                    width: '120%',
+                    height: '120%',
+                    left: '-10%',
+                    top: '-10%'
+                  }}
+                />
+              </span>
               <br />
               <span className=" text-[60px] bg-gradient-to-r from-orange-600 to-purple-600 bg-clip-text text-transparent relative">
               Vidhyalya

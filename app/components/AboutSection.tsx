@@ -36,7 +36,8 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-lg md:text-xl text-white max-w-2xl mx-auto leading-relaxed font-medium"
         >
-          Nattraja Vidhyalya is a prestigious school that is a part of J.K.K.N Educational Institutions, which is run by the Rangammal Charitable Trust. The school was founded in 2009 with the aim of providing quality education to children and preparing them to succeed in life.
+          At Nattraja Vidhyalya , we are dedicated to nurturing young minds and fostering a love for learning in a dynamic and inclusive environment. From Pre K.G. to Grade 10, our comprehensive education program is designed to inspire excellence, creativity, and lifelong learning.
+
         </motion.p>
       </div>
     </section>
