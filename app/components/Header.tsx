@@ -59,9 +59,9 @@ const Header = () => {
 
   const menuItems = [
     // { name: 'Home', href: '#home' },
-    { 
-      name: 'About Us', 
-      href: '#about',
+    {
+      name: 'About Us',
+      href: '',
       dropdown: [
         { name: 'Our Trust', href: '/our-trust' },
         { name: 'Our History', href: '/history' },
@@ -69,76 +69,63 @@ const Header = () => {
         { name: 'Our Team', href: '/our-team' },
         { name: 'The Principal', href: '/principal-message' },
         { name: 'Vision & Mission', href: '/mission' },
-        { name: 'Why JKKN?', href: '/why-jkkn' },
-        { name: 'Mandatory Disclosures', href: '/mandatory-disclosures' }
+        { name: 'Why JKKN?', href: '/why-jkkn' }
       ]
     },
-    { 
-      name: 'Admissions', 
-      href: '#admissions',
+    {
+      name: 'Admissions',
+      href: '',
       dropdown: [
-        { name: 'Why Choose Us', href: 'admissions/why-choose-us' },
+        { name: 'Why Choose Us', href: '/why-jkkn' },
         { name: 'Admission Process', href: '/admission' },
-        { name: 'Fee Structure', href: 'admissions/fee-structure' },
-        { name: 'Contact for Admissions', href: 'admissions/contact' },
+        { name: 'Fee Structure', href: '/pdf/MD/30.School-fees-particular.pdf' },
+        { name: 'Contact for Admissions', href: '/contact' }
       ]
     },
-    { 
-      name: 'Academics', 
-      href: '#academics',
+    {
+      name: 'Academics',
+      href: '',
       dropdown: [
-        { name: 'Curriculum Overview', href: 'curriculum-overview' },
-        { name: 'Departments', href: 'departments' },
-        { name: 'Faculty', href: 'academics/faculty' },
-        { name: 'Assessment & Evaluation', href: 'academics/assessment' },
-        { name: 'Academic Calendar', href: '/pdf/Academic-Planner-2025-26.pdf' },
+        { name: 'Curriculum Overview', href: '/curriculum' },
+        { name: 'Subjects Offered', href: '/subjects-offered' },
+        { name: 'Assessment & Evaluation', href: '/assessment-system' },
+        { name: 'Academic Calendar', href: '/pdf/Academic-Planner-2025-26.pdf' }
       ]
     },
-    { 
-      name: 'Student Life', 
-      href: '#student-life',
+    {
+      name: 'Student Life',
+      href: '',
       dropdown: [
         { name: 'Extracurricular Activities', href: '/activities' },
-        { name: 'Student Councils & Committees', href: 'student-life/councils' },
-        { name: 'Events & Celebrations', href: 'student-life/events' },
-        { name: 'Student Achievements', href: 'student-life/achievements' },
+        { name: 'Events & Celebrations', href: '/events' },
+        { name: 'Student Achievements', href: '/latest-news' }
       ]
     },
-    { 
-      name: 'Facilities', 
-      href: '#facilities',
+    {
+      name: 'Facilities',
+      href: '',
       dropdown: [
-        { name: 'Campus Overview', href: '/campus' },
+        { name: 'Campus Overview', href: '/infrastructure-overview' },
         { name: 'Classrooms & Laboratories', href: '/classrooms' },
         { name: 'Sports & Recreation', href: '/sports' },
         { name: 'Library', href: '/library' },
         { name: 'Transport', href: '/port' },
-        { name: 'Lab', href: '/lab' },
+        { name: 'Lab', href: '/lab' }
       ]
     },
-    { 
-      name: 'Parents', 
+    // Parents section removed due to missing pages
+    {
+      name: 'Events',
       href: '',
       dropdown: [
-        { name: 'Parent-Teacher Association', href: '/pt-association' },
-        { name: 'Parental Involvement', href: '/parental-involvement' },
-        { name: 'Communication', href: '/communication' },
-        { name: 'Resources', href: '/resources' },
-      ]
-    },
-    { 
-      name: 'Events', 
-      href: '',
-      dropdown: [
-        { name: 'School News', href: '/news' },
+        { name: 'School News', href: '/school-news' },
         { name: 'Upcoming Events', href: '/events' },
-        { name: 'Event Highlights', href: '/highlights' },
+        { name: 'Event Highlights', href: '/past-events' }
       ]
     },
     { name:'Mandatory Disclosures', href:'/mandatory-disclosures'},
-    { name: 'Gallery', href: '',dropdown: [
-      { name: 'Photo Gallery', href: '/gallery' },
-      { name: 'Video Gallery', href: '/video-gallery' },
+    { name: 'Gallery', href: '', dropdown: [
+      { name: 'Photo Gallery', href: '/gallery' }
     ] },
     { name: 'Contact', href: '/contact' }
   ];
@@ -155,7 +142,7 @@ const Header = () => {
       }`}
     >
       <nav className="w-full px-0">
-        <div className="flex items-center justify-between min-h-[3.5rem] xs:min-h-[4rem] sm:min-h-[4.5rem] md:min-h-[5rem] lg:min-h-[6rem] px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+        <div className="flex items-center justify-between min-h-[3.5rem] xs:min-h-[4rem] sm:min-h-[4.5rem] md:min-h-[5rem] lg:min-h-[6rem] px-3 xs:px-4 sm:px-6 md:px-8 lg:px-8 xl:px-12">
           
           {/* Logo Section - Left (No left padding) */}
           <motion.div
@@ -167,13 +154,13 @@ const Header = () => {
             <img
               src="/images/nvlogo.png"
               alt="NV School Logo"
-              className="w-28 md:w-32 xl:w-32 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
+              className="w-24 md:w-28 xl:w-28 h-auto object-contain max-h-[48px] sm:max-h-[56px] lg:max-h-[64px]"
             />
           </motion.div>
 
           {/* Navigation Menu - Center (Visible from lg) */}
-          <div className="hidden lg:flex items-center justify-center flex-1 max-w-5xl 2xl:max-w-6xl mx-2 sm:mx-3 md:mx-4">
-            <div className="flex items-center space-x-2 sm:space-x-3 xl:space-x-4 2xl:space-x-6">
+          <div className="hidden lg:flex items-center justify-center flex-1 mx-2 sm:mx-3 md:mx-4 min-w-0">
+            <div className="flex items-center justify-center w-full gap-x-1.5 sm:gap-x-2 xl:gap-x-3 2xl:gap-x-3 flex-nowrap">
               {menuItems.map((item, index) => (
                 <div
                   key={item.name}
@@ -186,8 +173,8 @@ const Header = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
                     whileHover={{ y: -2 }}
-                    onClick={() => scrollToSection(item.href)}
-                    className={`flex items-center space-x-1 font-semibold text-base md:text-lg xl:text-base transition-all duration-300 py-1.5 sm:py-2 px-1.5 sm:px-2 xl:px-3 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
+                    onClick={() => { if (!item.dropdown) scrollToSection(item.href); }}
+                    className={`flex items-center space-x-1 font-semibold text-[13px] md:text-[15px] xl:text-[15px] transition-all duration-300 py-1 sm:py-1.5 px-1 sm:px-1.5 xl:px-2 rounded-lg group whitespace-nowrap text-gray-700 hover:text-blue-600 hover:bg-blue-50/80`}
                   >
                     <span className="relative">
                       {item.name}
@@ -195,7 +182,7 @@ const Header = () => {
                     </span>
                     {item.dropdown && (
                       <ChevronDown 
-                        className={`w-3 h-3 xl:w-4 xl:h-4 transition-all duration-300 flex-shrink-0 ${
+                        className={`w-[13px] h-[13px] xl:w-[16px] xl:h-[16px] transition-all duration-300 flex-shrink-0 ${
                           activeDropdown === item.name ? 'rotate-180' : ''
                         }`} 
                       />
@@ -213,7 +200,7 @@ const Header = () => {
                         className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 sm:mt-3 w-56 sm:w-64 xl:w-72 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl py-3 sm:py-4 z-50"
                       >
                         <div className="px-2">
-                          {item.dropdown.map((dropdownItem, dropIndex) => (
+                          {item.dropdown?.map((dropdownItem, dropIndex) => (
                             <motion.button
                               key={dropdownItem.name}
                               initial={{ opacity: 0, x: -20 }}
@@ -221,7 +208,7 @@ const Header = () => {
                               transition={{ duration: 0.3, delay: dropIndex * 0.05 }}
                               whileHover={{ x: 8, backgroundColor: '#f8fafc' }}
                               onClick={() => scrollToSection(dropdownItem.href)}
-                              className="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-base md:text-lg xl:text-base text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
+                              className="w-full text-left px-3 sm:px-4 py-2.5 sm:py-3 text-[17px] md:text-[19px] xl:text-[17px] text-gray-700 hover:text-blue-600 transition-all duration-200 rounded-xl font-medium"
                             >
                               {dropdownItem.name}
                             </motion.button>
