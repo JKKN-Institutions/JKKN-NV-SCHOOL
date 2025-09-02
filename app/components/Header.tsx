@@ -127,7 +127,8 @@ const Header = () => {
     { name: 'Gallery', href: '', dropdown: [
       { name: 'Photo Gallery', href: '/gallery' }
     ] },
-    // { name: 'Contact', href: '/contact' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'Dashboard', href: '/dashboard' }
     
   ];
 
