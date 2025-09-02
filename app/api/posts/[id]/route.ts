@@ -44,7 +44,7 @@ let posts = [
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+): Promise<NextResponse> {
   try {
     const resolvedParams = await params;
     const postId = parseInt(resolvedParams.id);
@@ -70,7 +70,7 @@ export async function GET(
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+): Promise<NextResponse> {
   try {
     // Verify authentication
     const authHeader = request.headers.get('authorization');
@@ -157,7 +157,7 @@ export async function PUT(
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+): Promise<NextResponse> {
   try {
     // Verify authentication
     const authHeader = request.headers.get('authorization');
