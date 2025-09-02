@@ -43,11 +43,11 @@ let posts = [
 
 export async function GET(
   request: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse> {
   try {
-    const params = await context.params;
-    const postId = parseInt(params.id);
+    const { id } = await params;
+    const postId = parseInt(id);
     const post = posts.find(p => p.id === postId);
 
     if (!post) {
@@ -69,7 +69,7 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse> {
   try {
     // Verify authentication
@@ -90,8 +90,8 @@ export async function PUT(
       );
     }
 
-    const params = await context.params;
-    const postId = parseInt(params.id);
+    const { id } = await params;
+    const postId = parseInt(id);
     const postIndex = posts.findIndex(p => p.id === postId);
 
     if (postIndex === -1) {
@@ -156,7 +156,7 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse> {
   try {
     // Verify authentication
@@ -177,8 +177,8 @@ export async function DELETE(
       );
     }
 
-    const params = await context.params;
-    const postId = parseInt(params.id);
+    const { id } = await params;
+    const postId = parseInt(id);
     const postIndex = posts.findIndex(p => p.id === postId);
 
     if (postIndex === -1) {
