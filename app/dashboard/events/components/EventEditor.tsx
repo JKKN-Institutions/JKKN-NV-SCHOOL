@@ -11,16 +11,28 @@ import {
   TagIcon,
 } from '@heroicons/react/24/outline';
 
+interface EventFormData {
+  title: string;
+  description: string;
+  startDateTime: string;
+  endDateTime: string;
+  venue: string;
+  organizer: string;
+  capacity: string;
+  rsvpLink: string;
+  tags: string[];
+}
+
 interface EventEditorProps {
-  initialData?: any;
-  onSave: (data: any, action: 'draft' | 'publish') => Promise<void>;
+  initialData?: Partial<EventFormData>;
+  onSave: (data: EventFormData, action: 'draft' | 'publish') => Promise<void>;
   isLoading: boolean;
   mode: 'create' | 'edit';
 }
 
 export default function EventEditor({ initialData, onSave, isLoading, mode }: EventEditorProps) {
   const router = useRouter();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<EventFormData>({
     title: '',
     description: '',
     startDateTime: '',
@@ -29,7 +41,7 @@ export default function EventEditor({ initialData, onSave, isLoading, mode }: Ev
     organizer: '',
     capacity: '',
     rsvpLink: '',
-    tags: [] as string[],
+    tags: [],
     ...initialData,
   });
 
