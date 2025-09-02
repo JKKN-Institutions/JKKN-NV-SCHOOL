@@ -531,7 +531,16 @@ export default function CurriculumPage() {
                 </motion.div>
 
                 {/* Animated Particles */}
-                {[...Array(8)].map((_, i) => (
+                {[
+                  { left: '25%', top: '30%' },
+                  { left: '75%', top: '25%' },
+                  { left: '30%', top: '70%' },
+                  { left: '80%', top: '60%' },
+                  { left: '15%', top: '50%' },
+                  { left: '65%', top: '80%' },
+                  { left: '45%', top: '20%' },
+                  { left: '85%', top: '40%' }
+                ].map((position, i) => (
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, scale: 0 }}
@@ -544,8 +553,8 @@ export default function CurriculumPage() {
                     }}
                     className="absolute w-2 h-2 bg-white/70 rounded-full"
                     style={{
-                      left: `${20 + Math.random() * 60}%`,
-                      top: `${20 + Math.random() * 60}%`,
+                      left: position.left,
+                      top: position.top,
                     }}
                   />
                 ))}
