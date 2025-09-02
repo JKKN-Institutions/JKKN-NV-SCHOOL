@@ -23,9 +23,21 @@ interface EventFormData {
   tags: string[];
 }
 
+interface EventData {
+  title: string;
+  description: string;
+  startDateTime: string;
+  endDateTime: string;
+  venue: string;
+  organizer: string;
+  capacity: number | undefined;
+  rsvpLink: string;
+  tags: string[];
+}
+
 interface EventEditorProps {
   initialData?: Partial<EventFormData>;
-  onSave: (data: EventFormData, action: 'draft' | 'publish') => Promise<void>;
+  onSave: (data: EventData, action: 'draft' | 'publish') => Promise<void>;
   isLoading: boolean;
   mode: 'create' | 'edit';
 }
@@ -138,7 +150,7 @@ export default function EventEditor({ initialData, onSave, isLoading, mode }: Ev
       return;
     }
 
-    const eventData = {
+    const eventData: EventData = {
       ...formData,
       capacity: formData.capacity ? Number(formData.capacity) : undefined,
     };

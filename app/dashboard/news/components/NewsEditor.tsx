@@ -10,22 +10,31 @@ import {
 } from '@heroicons/react/24/outline';
 import RichTextEditor from '../../posts/components/RichTextEditor';
 
+interface NewsFormData {
+  title: string;
+  excerpt: string;
+  content: string;
+  priority: string;
+  featured: boolean;
+  tags: string[];
+}
+
 interface NewsEditorProps {
-  initialData?: any;
-  onSave: (data: any, action: 'draft' | 'publish') => Promise<void>;
+  initialData?: Partial<NewsFormData>;
+  onSave: (data: NewsFormData, action: 'draft' | 'publish') => Promise<void>;
   isLoading: boolean;
   mode: 'create' | 'edit';
 }
 
 export default function NewsEditor({ initialData, onSave, isLoading, mode }: NewsEditorProps) {
   const router = useRouter();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<NewsFormData>({
     title: '',
     excerpt: '',
     content: '',
     priority: 'medium',
     featured: false,
-    tags: [] as string[],
+    tags: [],
     ...initialData,
   });
 

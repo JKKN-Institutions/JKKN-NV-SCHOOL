@@ -12,22 +12,35 @@ import {
 import RichTextEditor from './RichTextEditor';
 import MediaSelector from './MediaSelector';
 
+interface PostFormData {
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  featuredImage: string;
+  tags: string[];
+  featured: boolean;
+  seoTitle: string;
+  seoDescription: string;
+  publishedAt: string;
+}
+
 interface PostEditorProps {
-  initialData?: any;
-  onSave: (data: any, action: 'draft' | 'publish' | 'schedule') => Promise<void>;
+  initialData?: Partial<PostFormData>;
+  onSave: (data: PostFormData, action: 'draft' | 'publish' | 'schedule') => Promise<void>;
   isLoading: boolean;
   mode: 'create' | 'edit';
 }
 
 export default function PostEditor({ initialData, onSave, isLoading, mode }: PostEditorProps) {
   const router = useRouter();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<PostFormData>({
     title: '',
     slug: '',
     excerpt: '',
     content: '',
     featuredImage: '',
-    tags: [] as string[],
+    tags: [],
     featured: false,
     seoTitle: '',
     seoDescription: '',
