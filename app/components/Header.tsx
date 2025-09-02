@@ -128,7 +128,7 @@ const Header = () => {
       { name: 'Photo Gallery', href: '/gallery' }
     ] },
     { name: 'Contact', href: '/contact' },
-    { name: 'Admin', href: '/dashboard' }
+    // { name: 'Admin', href: '/dashboard' }
     
   ];
 
