@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
-import LoginForm from './components/LoginForm';
 import { AuthToken } from '../lib/auth';
 
 export default function DashboardLayout({
@@ -20,10 +19,15 @@ export default function DashboardLayout({
 
   useEffect(() => {
     const checkAuth = async () => {
+      // Skip auth check for login page
+      if (pathname === '/dashboard/login') {
+        setIsLoading(false);
+        return;
+      }
+
       const token = localStorage.getItem('adminToken');
       if (!token) {
-        // No token, show login form
-        setIsLoading(false);
+        router.push('/dashboard/login');
         return;
       }
 
@@ -42,10 +46,14 @@ export default function DashboardLayout({
           setUser(data.user);
         } else {
           localStorage.removeItem('adminToken');
+          router.push('/dashboard/login');
+          return;
         }
       } catch (error) {
         console.error('Auth verification failed:', error);
         localStorage.removeItem('adminToken');
+        router.push('/dashboard/login');
+        return;
       }
 
       setIsLoading(false);
@@ -73,46 +81,9 @@ export default function DashboardLayout({
     );
   }
 
-  // If no user (not authenticated), show login form
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8">
-          <div className="bg-white rounded-2xl shadow-xl p-8">
-            {/* Header */}
-            <div className="text-center">
-              <div className="flex justify-center mb-6">
-                <img
-                  src="/images/jkkn-logo.png"
-                  alt="JKKN School Logo"
-                  width={80}
-                  height={80}
-                  className="rounded-full"
-                />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                Admin Dashboard
-              </h2>
-              <p className="text-gray-600">
-                Sign in to manage school content
-              </p>
-            </div>
-
-            {/* Login Form */}
-            <LoginForm onSuccess={(userData) => setUser(userData)} />
-
-            {/* Demo Credentials */}
-            <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <p className="text-xs text-gray-600 text-center">
-                <strong>Demo Credentials:</strong><br />
-                Email: admin@school.com<br />
-                Password: Admin@123
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+  // Show login page without layout
+  if (pathname === '/dashboard/login') {
+    return <>{children}</>;
   }
 
   // Show dashboard layout
