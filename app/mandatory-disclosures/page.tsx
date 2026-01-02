@@ -15,8 +15,8 @@ const MandatoryDisclosures = () => {
   ];
 
   const documentsAndInformationB = [
-    { label: 'NOC', url: '/pdf/MD/NOC-RECOGNITION.pdf' },
-    { label: 'RECOGNITION', url: '/pdf/MD/NOC-RECOGNITION.pdf' },
+    { label: 'NOC', url: '/pdf/MD/NOC.pdf' },
+    { label: 'RECOGNITION', url: '/pdf/MD/Recognition.pdf' },
     { label: 'TRUST', url: '/pdf/MD/Trust.pdf' },
     { label: 'BUILDING SAFETY AND STABILITY', url: '/pdf/MD/building-safty.pdf' },
     { label: 'BUILDING SAFETY', url: '/pdf/MD/BUILDING-SAFETY-CERTIFICATE.pdf' },
@@ -31,7 +31,7 @@ const MandatoryDisclosures = () => {
     { label: 'FEE STRUCTURE', url: '/pdf/MD/30.School-fees-particular.pdf' },
     { label: 'ANNUAL CALENDER', url: '/pdf/MD/Academic-Planner-2025-26-Website-1.pdf' },
     { label: 'PTA', url: '' },
-    { label: 'SCHOOL MANAGEMENT COMMITTEE', url: '/pdf/MD/List-of-members-of-school-management-committee' }
+    { label: 'SCHOOL MANAGEMENT COMMITTEE', url: '/pdf/MD/School_Management_Committee.pdf' }
   ];
 
   return (

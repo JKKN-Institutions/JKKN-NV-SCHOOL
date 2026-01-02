@@ -66,7 +66,6 @@ const Header = () => {
         { name: 'Our Trust', href: '/our-trust' },
         { name: 'Our History', href: '/history' },
         { name: 'Our Management', href: '/management' },
-        { name: 'Our Team', href: '/our-team' },
         { name: 'The Principal', href: '/principal-message' },
         { name: 'Vision & Mission', href: '/mission' },
         { name: 'Why JKKN?', href: '/why-jkkn' }
@@ -76,7 +75,7 @@ const Header = () => {
       name: 'Admissions',
       href: '',
       dropdown: [
-        { name: 'Why Choose Us', href: '/why-jkkn' },
+        { name: 'Why Choose Us', href: '/admission#why-choose-us' },
         { name: 'Admission Process', href: '/admission' },
         { name: 'Fee Structure', href: '/pdf/MD/30.School-fees-particular.pdf' },
         { name: 'Contact for Admissions', href: '/contact' }

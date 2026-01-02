@@ -580,53 +580,69 @@ export default function InfrastructureOverview() {
                     </linearGradient>
                     <filter id="glow">
                       <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                      <feMerge> 
+                      <feMerge>
                         <feMergeNode in="coloredBlur"/>
                         <feMergeNode in="SourceGraphic"/>
                       </feMerge>
                     </filter>
                   </defs>
-                  {Array.from({ length: 6 }, (_, i) => {
-                    const angle = (i * 60 * Math.PI) / 180;
-                    const x = 300 + Math.cos(angle) * 150;
-                    const y = 300 + Math.sin(angle) * 150;
-                    return (
-                      <motion.line
-                        key={i}
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: [0.3, 0.7, 0.3] }}
-                        transition={{ 
-                          pathLength: { duration: 1, delay: 1.5 + i * 0.1 },
-                          opacity: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-                        }}
-                        x1="300"
-                        y1="300"
-                        x2={x}
-                        y2={y}
-                        stroke="url(#connectionGradient)"
-                        strokeWidth="2"
-                        strokeDasharray="8,4"
-                        filter="url(#glow)"
-                      />
-                    );
-                  })}
+                  {/* Pre-calculated coordinates to avoid hydration mismatch */}
+                  {[
+                    { x2: 450, y2: 300 },
+                    { x2: 375, y2: 430 },
+                    { x2: 225, y2: 430 },
+                    { x2: 150, y2: 300 },
+                    { x2: 225, y2: 170 },
+                    { x2: 375, y2: 170 },
+                  ].map((coords, i) => (
+                    <motion.line
+                      key={i}
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: [0.3, 0.7, 0.3] }}
+                      transition={{
+                        pathLength: { duration: 1, delay: 1.5 + i * 0.1 },
+                        opacity: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                      }}
+                      x1="300"
+                      y1="300"
+                      x2={coords.x2}
+                      y2={coords.y2}
+                      stroke="url(#connectionGradient)"
+                      strokeWidth="2"
+                      strokeDasharray="8,4"
+                      filter="url(#glow)"
+                    />
+                  ))}
                 </svg>
 
-                {/* Particle Effects */}
-                {Array.from({ length: 12 }, (_, i) => (
+                {/* Particle Effects - using fixed values to avoid hydration mismatch */}
+                {[
+                  { x: 150, y: -100, duration: 4, delay: 0.5 },
+                  { x: -120, y: 80, duration: 3.5, delay: 1.2 },
+                  { x: 180, y: 120, duration: 5, delay: 0.8 },
+                  { x: -80, y: -150, duration: 4.2, delay: 1.5 },
+                  { x: 100, y: 180, duration: 3.8, delay: 0.3 },
+                  { x: -160, y: -60, duration: 4.5, delay: 1.8 },
+                  { x: 60, y: -180, duration: 3.2, delay: 0.6 },
+                  { x: -140, y: 140, duration: 4.8, delay: 1.0 },
+                  { x: 200, y: -40, duration: 3.6, delay: 1.4 },
+                  { x: -100, y: 100, duration: 4.3, delay: 0.2 },
+                  { x: 140, y: 60, duration: 3.9, delay: 1.6 },
+                  { x: -180, y: -120, duration: 4.1, delay: 0.9 },
+                ].map((particle, i) => (
                   <motion.div
                     key={`particle-${i}`}
                     initial={{ opacity: 0 }}
-                    animate={{ 
+                    animate={{
                       opacity: [0, 1, 0],
                       scale: [0, 1, 0],
-                      x: [0, Math.random() * 400 - 200],
-                      y: [0, Math.random() * 400 - 200]
+                      x: [0, particle.x],
+                      y: [0, particle.y]
                     }}
                     transition={{
-                      duration: Math.random() * 3 + 2,
+                      duration: particle.duration,
                       repeat: Infinity,
-                      delay: Math.random() * 2,
+                      delay: particle.delay,
                       ease: "easeOut"
                     }}
                     className="absolute top-1/2 left-1/2 w-2 h-2 bg-white/60 rounded-full"

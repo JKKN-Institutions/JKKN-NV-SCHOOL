@@ -10,7 +10,11 @@ import {
   Phone,
   CheckCircle2,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  BookOpen,
+  Shield,
+  Bus,
+  Smile
 } from 'lucide-react';
 
 const fadeIn = {
@@ -146,63 +150,103 @@ export default function AdmissionPage() {
         </motion.div>
       </section>
 
-      {/* Interactive highlights */}
-      <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
+      {/* Why Choose Us - Admission Focused */}
+      <section id="why-choose-us" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
           <motion.div
-            className="text-center mb-12 md:mb-16"
+            className="text-center mb-14"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeIn}
             custom={0.1}
           >
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900">Why Choose Us</h3>
-            <p className="mt-3 text-lg text-gray-600">A supportive community focused on excellence and growth.</p>
+            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+              For Parents
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              Why Parents Choose Us
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Giving your child the best start in their educational journey with a nurturing environment and complete facilities.
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {/* Features Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {[
               {
-                title: 'Holistic Development',
-                desc: 'Strong academics, co-curricular activities, and values-based education.',
-                color: 'from-blue-500 to-cyan-500'
+                icon: <BookOpen className="w-7 h-7" />,
+                title: 'Quality Curriculum',
+                desc: 'CBSE-aligned curriculum from Pre-KG to Grade 10 with focus on conceptual learning.',
+                gradient: 'from-blue-500 to-indigo-600',
+                bgLight: 'bg-blue-50'
               },
               {
-                title: 'Supportive Environment',
-                desc: 'Caring teachers and safe campus to nurture confidence and curiosity.',
-                color: 'from-purple-500 to-pink-500'
+                icon: <Shield className="w-7 h-7" />,
+                title: 'Safe Campus',
+                desc: 'Secure environment with CCTV surveillance and trained staff for child safety.',
+                gradient: 'from-emerald-500 to-teal-600',
+                bgLight: 'bg-emerald-50'
               },
               {
-                title: 'Future-Ready',
-                desc: 'Modern facilities and programs to build skills for tomorrow.',
-                color: 'from-emerald-500 to-green-600'
+                icon: <Bus className="w-7 h-7" />,
+                title: 'Transport Facility',
+                desc: 'GPS-enabled buses covering major routes with trained drivers and attendants.',
+                gradient: 'from-amber-500 to-orange-600',
+                bgLight: 'bg-amber-50'
+              },
+              {
+                icon: <Smile className="w-7 h-7" />,
+                title: 'Caring Teachers',
+                desc: 'Experienced and compassionate faculty who give personal attention to each child.',
+                gradient: 'from-pink-500 to-rose-600',
+                bgLight: 'bg-pink-50'
               }
             ].map((item, idx) => (
               <motion.div
                 key={item.title}
-                className="group relative overflow-hidden rounded-3xl bg-white p-6 md:p-8 shadow-lg ring-1 ring-gray-100"
+                className={`relative rounded-2xl p-6 ${item.bgLight} border border-gray-100 hover:shadow-xl transition-all duration-300`}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={scaleIn}
                 custom={0.1 + idx * 0.1}
-                whileHover={{ y: -6, scale: 1.02 }}
-                transition={{ duration: 0.35 }}
+                whileHover={{ y: -8 }}
               >
-                <div className={`absolute -top-16 -right-16 h-40 w-40 rounded-full bg-gradient-to-br ${item.color} opacity-10 blur-2xl transition-all duration-500 group-hover:opacity-20`} />
-                <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} text-white shadow-lg`}>
-                  <CheckCircle2 size={28} />
+                <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg mb-5`}>
+                  {item.icon}
                 </div>
-                <h4 className="mt-5 text-xl md:text-2xl font-bold text-gray-900">{item.title}</h4>
-                <p className="mt-3 text-gray-600 leading-relaxed">{item.desc}</p>
-                <div className="mt-6 inline-flex items-center text-blue-700 font-semibold">
-                  Explore
-                  <ArrowRight size={16} className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
+
+          {/* Bottom CTA */}
+          <motion.div
+            className="mt-14 text-center"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            custom={0.5}
+          >
+            <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl">
+              <div className="text-left">
+                <p className="text-gray-900 font-semibold">Ready to enroll your child?</p>
+                <p className="text-gray-600 text-sm">Schedule a campus visit or contact us for admission details.</p>
+              </div>
+              <a
+                href="/contact"
+                className="inline-flex items-center whitespace-nowrap rounded-full bg-blue-600 px-6 py-3 text-white font-semibold shadow-lg hover:bg-blue-700 transition-all duration-300"
+              >
+                Contact Us
+                <ArrowRight size={18} className="ml-2" />
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
