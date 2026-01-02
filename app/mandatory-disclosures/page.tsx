@@ -23,7 +23,7 @@ const MandatoryDisclosures = () => {
     { label: 'FIR CERTIFICATE', url: '/pdf/MD/17.safety-certificate-issued-by-fire-department.pdf' },
     { label: 'SANITARY', url: '/pdf/MD/16.Sanitary-certificate-issued-by-district-health-officer_page-0001.pdf' },
     { label: 'WATER TEST REPORT', url: '/pdf/MD/15.Facility-of-potable-water-certificate-issued-by-TWAD-Board_page-0001.pdf' },
-    { label: 'SELF CERTIFICATION', url: '/pdf/MD/9.-Self-Declaration-Final.pdf' },
+    { label: 'SELF CERTIFICATION', url: '/pdf/MD/Self_Certification.pdf' },
     { label: 'LAND AND LEASE', url: '/pdf/MD/2.-Land-and-Lease.pdf' }
   ];
 
