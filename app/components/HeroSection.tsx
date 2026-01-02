@@ -110,7 +110,7 @@ const HeroSection = () => {
               className="flex flex-row gap-3 md:gap-4 pt-2 md:pt-4  lg:justify-start pr-4 md:pl-0 lg:px-0"
             >
               <motion.a
-                href="https://jkkn.in/admission-form"
+                href="https://docs.google.com/forms/d/e/1FAIpQLScjARfAJTc5FcApDHRjwtIIH145l5P_2BfyRcyWNJAIG35NVQ/viewform?usp=header"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}

@@ -44,7 +44,7 @@ export default function ContactPage() {
               <p className="text-lg text-gray-600">Academic Year 2025 - 2026</p>
               <div className="pt-4">
                 <a
-                  href="https://jkkn.in/admission-form"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScjARfAJTc5FcApDHRjwtIIH145l5P_2BfyRcyWNJAIG35NVQ/viewform?usp=header"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-block bg-gradient-to-r from-green-600 to-green-700 text-white font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"

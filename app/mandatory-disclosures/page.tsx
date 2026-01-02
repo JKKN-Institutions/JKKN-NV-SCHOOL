@@ -30,8 +30,8 @@ const MandatoryDisclosures = () => {
   const documentsAndInformationC = [
     { label: 'FEE STRUCTURE', url: '/pdf/MD/30.School-fees-particular.pdf' },
     { label: 'ANNUAL CALENDER', url: '/pdf/MD/Academic-Planner-2025-26-Website-1.pdf' },
-    { label: 'PTA', url: '' },
-    { label: 'SCHOOL MANAGEMENT COMMITTEE', url: '/pdf/MD/School_Management_Committee.pdf' }
+    { label: 'PTA', url: '/pdf/MD/PTA.pdf' },
+    { label: 'SCHOOL MANAGEMENT COMMITTEE', url: '/pdf/MD/SMC.pdf' }
   ];
 
   return (
