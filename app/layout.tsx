@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   keywords: "school, education, curriculum, faculty, students, academics, events",
   authors: [{ name: "NV School" }],
   robots: "index, follow",
+  icons: {
+    icon: "/images/nvlogo.png",
+    shortcut: "/images/nvlogo.png",
+    apple: "/images/nvlogo.png",
+  },
   openGraph: {
     title: "NV School - Excellence in Education",
     description: "A modern, interactive school website providing quality education with innovative teaching methods.",
