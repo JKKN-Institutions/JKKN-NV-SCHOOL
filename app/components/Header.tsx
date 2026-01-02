@@ -18,10 +18,10 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on window resize
+  // Close mobile menu on window resize (xl breakpoint = 1280px)
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setIsMobileMenuOpen(false);
       }
     };
@@ -159,9 +159,9 @@ const Header = () => {
             />
           </motion.div>
 
-          {/* Navigation Menu - Center (Visible from lg) */}
-          <div className="hidden lg:flex items-center justify-center flex-1 mx-2 sm:mx-3 md:mx-4 min-w-0">
-            <div className="flex items-center justify-center w-full gap-x-1.5 sm:gap-x-2 xl:gap-x-3 2xl:gap-x-3 flex-nowrap">
+          {/* Navigation Menu - Center (Visible from xl to fit all items) */}
+          <div className="hidden xl:flex items-center justify-center flex-1 mx-2 sm:mx-3 md:mx-4 min-w-0">
+            <div className="flex items-center justify-center w-full gap-x-1 xl:gap-x-1.5 2xl:gap-x-2 flex-nowrap">
               {menuItems.map((item, index) => (
                 <div
                   key={item.name}
@@ -340,7 +340,7 @@ const Header = () => {
 
           {/* CTA Buttons - Right */}
           <div className="flex items-center space-x-2 sm:space-x-3 md:space-x-4 flex-shrink-0">
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button - visible below xl */}
             <motion.button
               initial={{ opacity: 0, rotate: -90 }}
               animate={{ opacity: 1, rotate: 0 }}
@@ -348,7 +348,7 @@ const Header = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-3 xs:p-3.5 sm:p-4 md:p-4 rounded-full transition-all duration-300 hover:bg-gray-100 text-gray-700"
+              className="xl:hidden p-3 xs:p-3.5 sm:p-4 md:p-4 rounded-full transition-all duration-300 hover:bg-gray-100 text-gray-700"
             >
               {isMobileMenuOpen ? (
                 <X className="w-7 h-7 xs:w-8 xs:h-8 sm:w-9 sm:h-9" />
@@ -360,7 +360,7 @@ const Header = () => {
         </div>
       </nav>
 
-      {/* Enhanced Mobile Menu */}
+      {/* Enhanced Mobile Menu - visible below xl */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -368,7 +368,7 @@ const Header = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-white shadow-lg max-h-[80vh] overflow-y-auto"
+            className="xl:hidden bg-white shadow-lg max-h-[80vh] overflow-y-auto"
           >
             <div className="px-4 py-4 space-y-1">
               {menuItems.map((item, index) => (
