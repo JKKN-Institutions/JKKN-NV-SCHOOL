@@ -75,7 +75,7 @@ const Header = () => {
       name: 'Admissions',
       href: '',
       dropdown: [
-        { name: 'Why Choose Us', href: '/admission#why-choose-us' },
+        { name: 'Why Choose Us', href: '/why-choose-us' },
         { name: 'Admission Process', href: '/admission' },
         { name: 'Fee Structure', href: '/pdf/MD/30.School-fees-particular.pdf' },
         { name: 'Contact for Admissions', href: '/contact' }
