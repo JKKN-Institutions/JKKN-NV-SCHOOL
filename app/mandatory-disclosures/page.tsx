@@ -20,7 +20,7 @@ const MandatoryDisclosures = () => {
     { label: 'TRUST', url: '/pdf/MD/Trust.pdf' },
     { label: 'BUILDING SAFETY AND STABILITY', url: '/pdf/MD/building-safty.pdf' },
     { label: 'BUILDING SAFETY', url: '/pdf/MD/BUILDING-SAFETY-CERTIFICATE.pdf' },
-    { label: 'FIR CERTIFICATE', url: '/pdf/MD/17.safety-certificate-issued-by-fire-department.pdf' },
+    { label: 'FIRE CERTIFICATE', url: '/pdf/MD/17.safety-certificate-issued-by-fire-department.pdf' },
     { label: 'SANITARY', url: '/pdf/MD/16.Sanitary-certificate-issued-by-district-health-officer_page-0001.pdf' },
     { label: 'WATER TEST REPORT', url: '/pdf/MD/15.Facility-of-potable-water-certificate-issued-by-TWAD-Board_page-0001.pdf' },
     { label: 'SELF CERTIFICATION', url: '/pdf/MD/Self_Certification.pdf' },
